@@ -1,5 +1,3 @@
-# Recipes
-
 Task-oriented walkthroughs. Commands assume `pip install "ambiscape[iso,ml]"`.
 
 ## Analyze an overnight home session end-to-end

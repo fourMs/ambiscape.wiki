@@ -1,5 +1,3 @@
-# ambiscape wiki
-
 Streaming analysis for long-duration first-order ambisonic soundscape
 recordings. This wiki holds the **living, research-facing material** —
 things that evolve independently of code releases.

@@ -1,5 +1,3 @@
-# Research context
-
 ambiscape is a research instrument first: it was built to answer questions
 about how rooms sound over long durations, and its feature set mirrors that
 programme.

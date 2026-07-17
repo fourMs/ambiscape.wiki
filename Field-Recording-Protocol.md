@@ -1,5 +1,3 @@
-# Field recording protocol
-
 The two-minute discipline that makes a session analyzable without detective
 work. Distilled from sessions where each item below was, at some point,
 learned the hard way.

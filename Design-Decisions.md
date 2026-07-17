@@ -1,5 +1,3 @@
-# Design decisions
-
 Why the toolbox works the way it does — the reasoning behind choices that
 would otherwise look arbitrary.
 

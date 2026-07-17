@@ -1,5 +1,3 @@
-# Roadmap
-
 Moved from the README so it can evolve without commits. Roughly ordered.
 
 ## Near term
