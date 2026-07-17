@@ -16,8 +16,9 @@ things that evolve independently of code releases.
 
 ## The ecosystem in one paragraph
 
-ambiscape is developed at [fourMs / RITMO](https://www.uio.no/ritmo/english/)
-(University of Oslo) as the streaming companion to
+ambiscape is developed in the [AMBIENT project](https://www.uio.no/ritmo/english/projects/ambient/index.html)
+at [fourMs / RITMO](https://www.uio.no/ritmo/english/) (University of Oslo),
+as the streaming companion to
 [ambiviz](https://github.com/fisheggg/ambiviz): ambiviz renders rich spatial
 visuals (AEM, anglegram, directogram) on audio it can load whole; ambiscape
 summarizes sessions of hours-to-nights and selects the excerpts worth
