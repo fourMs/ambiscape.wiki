@@ -16,9 +16,10 @@ Moved from the README so it can evolve without commits. Roughly ordered.
 - [ ] **Cyclic-machine detector** — duty-cycle finder (period, on/off
   spans, spectral fingerprint of the on-state) as a first-class module;
   currently a recipe.
-- [ ] **Tonal-event finder with schedule matching** — bells, beeps, chimes:
-  narrowband strike detection + test against periodic schedules
-  (quarter-hourly clocks and the like).
+- [x] **Tonal-event finder** — landed as the `rhythm` module (strike
+  detection from partial envelopes, point-process periodicity, phase
+  clusters, repetition-vs-variation stats). Still open: matching against
+  civic schedules (quarter-hourly clocks and the like).
 - [ ] **Wind/handling detector** for outdoor takes (LF coherence between
   channels is the usual tell).
 - [ ] **Environmental-rhythm metric** — a defensible single figure (or

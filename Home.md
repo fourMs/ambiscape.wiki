@@ -11,6 +11,7 @@ things that evolve independently of code releases.
 | How to record in the field | [[Field Recording Protocol]] |
 | Why the toolbox works the way it does | [[Design Decisions]] |
 | Step-by-step task walkthroughs | [[Recipes]] |
+| A worked field validation (bells, rhythm) | [[Case Study Haarlem Damiaatjes]] |
 | The research programme around the tool | [[Research Context]] |
 | What's planned | [[Roadmap]] |
 

@@ -68,3 +68,42 @@ pip install "ambiscape[viz]"
 Extract a short excerpt (above), then use ambiviz's `aem`, `anglegram`, or
 `directogram` on it directly — the excerpt is exactly the "loadable file"
 ambiviz is built for.
+
+## Strike-level rhythm of bells (or any periodic source)
+
+```bash
+ambiscape analyze SESSION/               # needed first (cached minspec)
+ambiscape rhythm  SESSION/               # sources, periods, phase, variation
+# read analysis/rhythm.json; look at analysis/rhythm_overview.png
+```
+
+Interpreting `rhythm.json`:
+
+- one entry per source: its partials, cycle period, phase clusters
+  (strike positions within the cycle), azimuth;
+- `cycle`: per position — hit rate, timing SD, slow wander vs
+  cycle-to-cycle jitter, lag-1 autocorrelation. Shared wander across
+  positions = a common clock; independent scatter = free clapper/mechanism;
+- `crosstalk_suspects`: phase clusters that coincide with another source's
+  strikes. Verify with `rhythm.rise_spectrum` — the artifact's rise
+  spectrum shows the *other* source's partials.
+
+Worked example: the Haarlem Damiaatjes case study
+([[Case Study Haarlem Damiaatjes]]).
+
+## Fix a wrong recorder clock
+
+Recorder clocks drift. Calibrate against any event of known wall-clock
+time captured in the recording — a scheduled bell, a radio time signal, a
+phone alarm:
+
+```json
+// SESSION/calibration.json
+{"clock_offset_s": 665.0,
+ "method": "town bells end 21:30:00 sharp; last strike at file t=1266 s"}
+```
+
+Positive = the clock was slow. Applied on `open_session`, so re-running
+`analyze`/`taxonomy`/`iso` re-labels every figure and report with
+corrected time. (Delete `analysis/features/*.npz` first — cached features
+store the uncorrected start.)
