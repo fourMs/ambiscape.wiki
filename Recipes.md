@@ -117,6 +117,26 @@ Then quantify what the machine hides with `background.masking_index`, and
 scan for schedule-bound soundmarks under/around it with
 `schedule.grid_scan` (e.g. a church clock at the 900 s grid).
 
+## Read the grid frequency (ENF) from mains hum
+
+New in v0.4.0. Indoor recordings hum at 50 Hz + harmonics; the grid's
+actual frequency wanders ±tens of mHz and the recording logs it:
+
+```python
+from ambiscape import enf
+
+tr = enf.enf_track(sess, step_s=300, win_s=60, harmonics=(1, 2))
+enf.enf_summary(tr)
+# harmonic_agreement_mhz ~1 => genuinely the grid, not a machine
+```
+
+Beware impostors: a rotor just under synchronous speed puts a stable line
+at 49.7–49.9 Hz that looks like mains in coarse spectra. The grid line
+agrees across harmonics to ~1 mHz and stays inside ±50 mHz of 50.000; a
+mechanical line does neither. Forensic bonus: matched against public
+grid-frequency archives, the trace timestamps the recording to the second
+(cross-check for `clock_offset_s`).
+
 ## Fix a wrong recorder clock
 
 Recorder clocks drift. Calibrate against any event of known wall-clock

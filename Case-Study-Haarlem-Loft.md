@@ -37,6 +37,14 @@ ambiscape function call, the interpretation is written around the cells.
   bang at 04:42:51 that was also the night's best reverberation source
   (ψ = 0.31, the most directional second of the corpus).
 
+- **The European grid, read acoustically** (`enf.enf_track`, v0.4.0): a
+  50 Hz hum line +17–25 dB above the floor in every minute of 11.7 h, whose
+  frequency (mean 49.996 Hz, SD 21 mHz) hugs the ENTSO-E ±50 mHz band and
+  agrees with the 100 Hz hum to ~1 mHz — a continuous ENF log of the
+  Continental synchronous grid. A second stable line at ~49.8 Hz (SD
+  356 mHz) is a rotor just under synchronous speed, *not* the grid — the
+  motivating example for the cross-harmonic authenticity check.
+
 ## Method notes that generalized into the toolbox
 
 - On/off segmentation needs a **bimodal threshold with hysteresis and a
