@@ -50,8 +50,10 @@ print(pd.DataFrame(rows).T[["leq_dbfs", "dynamics_L10_L90",
 
 ## Prepare excerpts for publication (e.g., Freesound)
 
-1. `asc.pick_segments(F)` or choose by ear; cut with ffmpeg (`-c copy`
-   keeps the 4-channel stream bit-exact).
+1. `asc.pick_segments(F)` or choose by ear; cut with
+   `asc.export_segment(sess, t0, dur, "seg.wav")` (bit-exact, keeps the
+   source PCM subtype) and make listenable previews with
+   `asc.stereo_preview` (v0.3.0; ffmpeg `-c copy` works too).
 2. **`ambiscape speechgate SEGMENTS/`** — every file must PASS.
 3. Convert to FLAC (`ffmpeg -i seg.wav -c:a flac seg.flac`) — lossless,
    half the size, keeps all channels.
@@ -90,6 +92,30 @@ Interpreting `rhythm.json`:
 
 Worked example: the Haarlem Damiaatjes case study
 ([[Case Study Haarlem Damiaatjes]]).
+
+## Segment a machine's on/off states and fingerprint it
+
+New in v0.3.0 (`states` module); developed on the Haarlem-loft case study
+([[Case Study Haarlem Loft]]):
+
+```python
+from ambiscape import background, states
+
+lvl  = states.band_level(F, (250, 1000))          # the machine's band
+segs = states.state_segments(lvl, min_dur_s=120)  # on/off + stability SD
+states.switch_points(segs)                        # who pressed the button when
+states.duty_cycle(segs)                           # fridge: ~24 min at ~50 %
+
+on_min  = ...   # boolean minute masks from the segments
+off_min = ...
+fp = background.source_fingerprint(F, on_min, off_min)
+# fp["rise_max_db"/"rise_max_hz"]: turbulence hump
+# fp["peaks"], fp["comb"]: stable tonal lines, blade-comb f0 candidate
+```
+
+Then quantify what the machine hides with `background.masking_index`, and
+scan for schedule-bound soundmarks under/around it with
+`schedule.grid_scan` (e.g. a church clock at the 900 s grid).
 
 ## Fix a wrong recorder clock
 

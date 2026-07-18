@@ -14,13 +14,16 @@ Moved from the README so it can evolve without commits. Roughly ordered.
 
 ## Analysis modules
 
-- [ ] **Cyclic-machine detector** — duty-cycle finder (period, on/off
-  spans, spectral fingerprint of the on-state) as a first-class module;
-  currently a recipe.
+- [x] **Cyclic-machine detector** — landed in v0.3.0 as the `states`
+  module (`band_level`, `state_segments`, `switch_points`, `duty_cycle`)
+  plus `background.source_fingerprint` for the on-state spectrum. Field
+  validation: the Haarlem-loft case study (air-pump night states, fridge
+  ~24 min duty cycle).
 - [x] **Tonal-event finder** — landed as the `rhythm` module (strike
   detection from partial envelopes, point-process periodicity, phase
-  clusters, repetition-vs-variation stats). Still open: matching against
-  civic schedules (quarter-hourly clocks and the like).
+  clusters, repetition-vs-variation stats). Civic-schedule matching landed
+  in v0.3.0 as `schedule.grid_scan` (targeted per-tick scans) alongside
+  `schedule.match_periods`.
 - [ ] **Wind/handling detector** for outdoor takes (LF coherence between
   channels is the usual tell).
 - [ ] **Environmental-rhythm metric** — a defensible single figure (or

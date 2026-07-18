@@ -12,6 +12,7 @@ things that evolve independently of code releases.
 | Why the toolbox works the way it does | [[Design Decisions]] |
 | Step-by-step task walkthroughs | [[Recipes]] |
 | A worked field validation (bells, rhythm) | [[Case Study Haarlem Damiaatjes]] |
+| A worked long-form case study (machine states, executable report) | [[Case Study Haarlem Loft]] |
 | The research programme around the tool | [[Research Context]] |
 | What's planned | [[Roadmap]] |
 
