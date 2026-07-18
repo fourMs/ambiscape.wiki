@@ -38,15 +38,25 @@ Remember the field rule: 5 s of stillness around the clap.
 
 ## Compare many sessions
 
-Every `analyze` writes `analysis/summary.json`. Aggregate:
+Every `analyze` writes `analysis/summary.json`. Aggregate the whole corpus
+with one command (v0.7.0):
+
+```bash
+ambiscape catalog CORPUS/ --sort diffuseness_median
+# -> CORPUS/analysis/catalog.csv (session-per-row) + catalog.md (transposed)
+```
+
+Or in Python, with ranking and outlier queries:
 
 ```python
-import json, pathlib, pandas as pd
-rows = {p.parent.parent.name: json.load(open(p))
-        for p in pathlib.Path(".").glob("*/analysis/summary.json")}
-print(pd.DataFrame(rows).T[["leq_dbfs", "dynamics_L10_L90",
-                            "diffuseness_median", "azimuth_R"]])
+from ambiscape import catalog
+col = catalog.collect("CORPUS/")
+catalog.rank(col, "ndsi")                    # sessions by any descriptor
+catalog.outliers(col, "azimuth_R", z=1.5)    # what stands out, as z-scores
 ```
+
+Re-run `analyze` after upgrading ambiscape so every session carries the
+same descriptor set before cataloguing.
 
 ## Prepare excerpts for publication (e.g., Freesound)
 

@@ -12,9 +12,9 @@ Moved from the README so it can evolve without commits. Roughly ordered.
   (ACI, ADI/AEI, NDSI, BI, entropy H), EDT/C50/C80/D50, and spatial
   descriptors (directional entropy, horizon fractions, fg/bg direction
   overlap) appended to every analyze summary.
-- [ ] **Catalog aggregation** — a `catalog` command collecting all
-  `summary.json` files in a corpus into one CSV for cross-session
-  statistics.
+- [x] **Catalog aggregation** (v0.7.0) — `ambiscape catalog` collects all
+  `summary.json` files in a corpus into one CSV + transposed Markdown
+  table, with `rank`/`outliers` helpers for cross-session statistics.
 - [x] **Tests + CI** — 26 pytest tests over a synthetic AmbiX fixture
   (BWF writer, plane waves, diffuse noise, phase-locked synthetic
   swinging bells); GitHub Actions on Python 3.10/3.12 (v0.2.0).
