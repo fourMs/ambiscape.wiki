@@ -51,6 +51,23 @@ Each scene becomes a catalog-ready mini-session keyed by its filename;
 `catalog` and `longitudinal` then work across them unchanged. In Python,
 `asc.open_recording(path)` opens a single file as a one-take session.
 
+## Run an always-on room logger (edge capture)
+
+New in v0.11.0. Extract features continuously and keep only those (no
+long-term audio):
+
+```bash
+pip install "ambiscape[capture]"
+ambiscape capture --list-devices
+ambiscape capture /data/room --device 2 --block-seconds 3600
+```
+
+Each block is captured to a transient WAV, extracted, and the audio deleted;
+each midnight rolls up a per-day `summary.json`. Point `longitudinal` at the
+root for the year view. A soundfield (A-format) mic needs
+`aformat_matrix=<4x4>` (library call). Full Raspberry Pi hardware + setup
+(with an optional light sensor) is in the companion **ambient-pi** repo.
+
 ## Track a place across a year (longitudinal)
 
 New in v0.10.0. Run one short session per day (as in StillStanding), then:
