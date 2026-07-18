@@ -24,8 +24,8 @@ Zoom H3-VR, AmbiX, 24.5 min from street level (2026-07-17).
 - **Timbre**: hum T60 ≈ 17 s ≫ 3.17 s cycle — the pattern rides on a
   continuous B♭+D drone; 29 Hz mode pairs in bell A add strike roughness.
 - **Both bells swing** (`rhythm.partial_fm`): partials are
-  frequency-modulated at the cycle rate (2.9 / 1.6 cents at the nominals,
-  20–70× above an off-rate control) — Doppler from the moving bells. Bell B
+  frequency-modulated at the cycle rate (2.35 / 1.26 cents at the nominals,
+  30–60× above an off-rate control) — Doppler from the moving bells. Bell B
   swings but sounds one audible strike per cycle, so the millisecond phase
   lock is synchronization of two swinging bells.
 - **Masking is frequency-selective** (`background.masking_index`): the
