@@ -37,6 +37,14 @@ Moved from the README so it can evolve without commits. Roughly ordered.
   small vector) built from envelope power spectra at minute-to-hour
   scales, duty cycles, and state-alternation periods. Research question as
   much as feature.
+- [x] **Longitudinal / seasonal analysis** (v0.10.0) — `longitudinal`
+  module: trend + seasonal decomposition of dated session summaries across
+  weeks/months/a year (the year-in-one-room path is many daily sessions →
+  365 tiny rows → inherently out-of-core).
+- [x] **Per-file scene mode** (v0.10.0) — `io.open_recording` and
+  `ambiscape scenes <folder>` for contributed corpora organized as
+  independent recordings rather than folder-sessions (validated on the
+  41-scene Transcontinental set: all descriptors physically sensible).
 
 ## Interop
 

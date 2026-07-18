@@ -36,6 +36,36 @@ print(asc.decay_time(x[:, 0], fs))   # {band: (T60, dynamic_range_dB)}
 Trust bands with ≥ 30 dB dynamic range where T20/T30-style fits agree.
 Remember the field rule: 5 s of stillness around the clap.
 
+## Analyze a contributed corpus (files ≠ sessions)
+
+New in v0.10.0. When a folder holds many independent one-off recordings
+(one per place/date, not the 2 GB splits of one session), analyze each as
+its own scene:
+
+```bash
+ambiscape scenes CONTRIB/Microphone_1/            # one summary per WAV
+ambiscape catalog CONTRIB/Microphone_1/analysis/scenes/   # compare them
+```
+
+Each scene becomes a catalog-ready mini-session keyed by its filename;
+`catalog` and `longitudinal` then work across them unchanged. In Python,
+`asc.open_recording(path)` opens a single file as a one-take session.
+
+## Track a place across a year (longitudinal)
+
+New in v0.10.0. Run one short session per day (as in StillStanding), then:
+
+```bash
+ambiscape longitudinal CORPUS/ --key ndsi --key bird_active_minute_fraction
+# per-descriptor trend/yr, seasonal amplitude, peak month + figures
+```
+
+`analyze` writes the recording date into `summary.json`; the decomposition
+splits each descriptor into trend + monthly-seasonal + residual. A year is
+365 tiny summary rows, so this is out-of-core however large the audio was —
+the supported path for year-scale study (segment a continuous capture into
+per-day sessions first).
+
 ## Compare many sessions
 
 Every `analyze` writes `analysis/summary.json`. Aggregate the whole corpus
