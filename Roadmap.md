@@ -42,8 +42,11 @@ Moved from the README so it can evolve without commits. Roughly ordered.
 
 - [ ] **AEM export adapter** — write ambiviz-compatible AEM `.npz` for a
   selected excerpt so the hand-off needs no glue code.
-- [ ] **BirdNET hook** — species-level biophony on hi-fi windows, as an
-  optional `[ml]` companion to PANNs.
+- [x] **BirdNET hook** (v0.6.0) — species-level biophony on hi-fi windows
+  (`ml.birdnet_session`, gated by diffuseness), optional `[ml]` companion
+  to PANNs, plus a cache-based `biophony` module (narrowband activity,
+  temporal entropy, band activity, spatial dispersion) for corpus-wide
+  structural biophony without ML.
 - [ ] **CLAP zero-shot search** — free-text queries ("compressor hum",
   "door slam") across a corpus's cached features/excerpts.
 

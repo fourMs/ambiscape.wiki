@@ -155,6 +155,32 @@ iso.room_criteria(spec_on)   # -> NR / NC / RC + rumble/hiss class
 Absolute ratings need `dbfs_to_dbspl` in `calibration.json`; without it
 the numbers compare rooms recorded with one recorder+gain setup only.
 
+## Find and identify birds (biophony)
+
+New in v0.6.0. First the cache-based structural measures (whole corpus,
+no ML):
+
+```python
+from ambiscape import biophony
+biophony.summarize_biophony(F)   # narrowband/temporal/spatial descriptors
+```
+
+Read them as a *combination*: biophony is narrowband **and** bursty (low
+`bird_temporal_entropy`) **and** from many elevated bearings (high
+`bird_directional_entropy` + `bird_above_horizon_fraction`). A steady
+machine tone is narrowband but fails the temporal and spatial tests — the
+peak count alone does not separate them.
+
+Then species, only where birds are legible:
+
+```bash
+ambiscape birdnet SESSION/ --lat 52.38 --lon 4.64 --hifi-max-diffuse 0.75
+```
+
+`--hifi-max-diffuse` skips masked windows (a running drone), so BirdNET
+runs on the hi-fi periods a switch-off exposes; `--lat/--lon` enable its
+location/season species filter.
+
 ## Fix a wrong recorder clock
 
 Recorder clocks drift. Calibrate against any event of known wall-clock

@@ -45,6 +45,14 @@ ambiscape function call, the interpretation is written around the cells.
   356 mHz) is a rotor just under synchronous speed, *not* the grid — the
   motivating example for the cross-harmonic authenticity check.
 
+- **Biophony created by a switch-off** (`biophony`, v0.6.0): the bird band
+  (2–11 kHz) is masked all night; within minutes of the 07:53:55 pump-off
+  it lights up with narrowband, bursty (low temporal entropy), elevated,
+  directionally-spread events — the structural signature of a dove chorus,
+  invisible to the whole-session NDSI (negative, dominated by the machine
+  hours). The motivating case for reading biophony as a *combination* of
+  structural + spatial measures rather than band energy.
+
 ## Method notes that generalized into the toolbox
 
 - On/off segmentation needs a **bimodal threshold with hysteresis and a
