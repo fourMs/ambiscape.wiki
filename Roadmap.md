@@ -8,8 +8,9 @@ Moved from the README so it can evolve without commits. Roughly ordered.
 - [ ] **Catalog aggregation** — a `catalog` command collecting all
   `summary.json` files in a corpus into one CSV for cross-session
   statistics.
-- [ ] **Tests + CI** — pytest over a bundled synthetic AmbiX fixture
-  (plane-wave + diffuse-noise generators make ground truth easy).
+- [x] **Tests + CI** — 26 pytest tests over a synthetic AmbiX fixture
+  (BWF writer, plane waves, diffuse noise, phase-locked synthetic
+  swinging bells); GitHub Actions on Python 3.10/3.12 (v0.2.0).
 
 ## Analysis modules
 
@@ -38,7 +39,7 @@ Moved from the README so it can evolve without commits. Roughly ordered.
 
 ## Publishing
 
-- [x] PyPI (v0.1.0, trusted publishing)
+- [x] PyPI (v0.2.0, trusted publishing)
 - [x] Documentation site (MkDocs → GitHub Pages)
 - [ ] Zenodo DOI per release (GitHub–Zenodo integration)
 - [ ] JOSS or similar software paper once tests + state-resolution land
