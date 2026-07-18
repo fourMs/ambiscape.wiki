@@ -157,6 +157,11 @@ ambiscape resolve SESSION/ --by machine --band 250,1000   # on/off states
 ambiscape resolve SESSION/ --by diel   --night 22,6       # day/night
 ```
 
+`ambiscape analyze` already does this automatically for genuinely
+two-state sessions (writing `states.json` + a README table); the explicit
+command is for a specific band or day/night. Aggregate the states across a
+corpus with `ambiscape catalog CORPUS/ --states`.
+
 Writes `analysis/states.json` with the full descriptor set per state. In
 Python, states can be any intervals (from a switch-off time, a schedule, or
 taxonomy annotations):
