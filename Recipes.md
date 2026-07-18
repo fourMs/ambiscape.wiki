@@ -147,6 +147,29 @@ mechanical line does neither. Forensic bonus: matched against public
 grid-frequency archives, the trace timestamps the recording to the second
 (cross-check for `clock_offset_s`).
 
+## Report a multi-state session honestly
+
+New in v0.8.0. A pooled descriptor row averages states that never
+coexisted; split them:
+
+```bash
+ambiscape resolve SESSION/ --by machine --band 250,1000   # on/off states
+ambiscape resolve SESSION/ --by diel   --night 22,6       # day/night
+```
+
+Writes `analysis/states.json` with the full descriptor set per state. In
+Python, states can be any intervals (from a switch-off time, a schedule, or
+taxonomy annotations):
+
+```python
+from ambiscape import resolve
+res = resolve.resolve(F, {"night": [(t0, t_switchoff)],
+                          "morning": [(t_switchoff, t_end)]})
+```
+
+Keep the pooled row for the cross-session catalog; use the states for
+interpretation.
+
 ## Rate a ventilation system in the HVAC idiom
 
 New in v0.5.0. Segment the machine's states, then rate each state's

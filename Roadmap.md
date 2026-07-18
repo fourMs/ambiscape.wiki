@@ -2,11 +2,11 @@ Moved from the README so it can evolve without commits. Roughly ordered.
 
 ## Near term
 
-- [ ] **State-resolved descriptors** — split multi-state sessions (machine
-  on/off, day/night) before computing summary rows, so a night under a
-  drone and a quiet morning stop averaging into one number. (The building
-  blocks landed in v0.3–0.5: `states` masks + per-mask summaries; the
-  remaining work is plumbing them through `analyze`.)
+- [x] **State-resolved descriptors** (v0.8.0) — `ambiscape resolve` /
+  `resolve.machine_states` / `diel_states` slice a multi-state session by
+  machine band or wall clock and run the full summary on each state
+  (`states.json`), so a drone night and a quiet morning stop averaging into
+  one number.
 - [x] **Standard ratings & global indices** (v0.5.0) — NR/NC/RC room
   criteria, intermittency ratio + emergence, the ecoacoustic battery
   (ACI, ADI/AEI, NDSI, BI, entropy H), EDT/C50/C80/D50, and spatial
