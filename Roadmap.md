@@ -4,7 +4,14 @@ Moved from the README so it can evolve without commits. Roughly ordered.
 
 - [ ] **State-resolved descriptors** — split multi-state sessions (machine
   on/off, day/night) before computing summary rows, so a night under a
-  drone and a quiet morning stop averaging into one number.
+  drone and a quiet morning stop averaging into one number. (The building
+  blocks landed in v0.3–0.5: `states` masks + per-mask summaries; the
+  remaining work is plumbing them through `analyze`.)
+- [x] **Standard ratings & global indices** (v0.5.0) — NR/NC/RC room
+  criteria, intermittency ratio + emergence, the ecoacoustic battery
+  (ACI, ADI/AEI, NDSI, BI, entropy H), EDT/C50/C80/D50, and spatial
+  descriptors (directional entropy, horizon fractions, fg/bg direction
+  overlap) appended to every analyze summary.
 - [ ] **Catalog aggregation** — a `catalog` command collecting all
   `summary.json` files in a corpus into one CSV for cross-session
   statistics.

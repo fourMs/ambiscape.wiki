@@ -137,6 +137,24 @@ mechanical line does neither. Forensic bonus: matched against public
 grid-frequency archives, the trace timestamps the recording to the second
 (cross-check for `clock_offset_s`).
 
+## Rate a ventilation system in the HVAC idiom
+
+New in v0.5.0. Segment the machine's states, then rate each state's
+background octave spectrum:
+
+```python
+from ambiscape import iso, states
+
+segs = states.state_segments(states.band_level(F, (250, 1000)))
+# build per-state second masks from segs, then e.g. for the on-state rows:
+spec_on = iso.background_octaves_db({k: F[k][on_mask] for k in ("oct_pow",)},
+                                    pct=50, offset_db=cal["dbfs_to_dbspl"])
+iso.room_criteria(spec_on)   # -> NR / NC / RC + rumble/hiss class
+```
+
+Absolute ratings need `dbfs_to_dbspl` in `calibration.json`; without it
+the numbers compare rooms recorded with one recorder+gain setup only.
+
 ## Fix a wrong recorder clock
 
 Recorder clocks drift. Calibrate against any event of known wall-clock
