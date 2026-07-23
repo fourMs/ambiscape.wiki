@@ -31,12 +31,25 @@ Moved from the README so it can evolve without commits. Roughly ordered.
   clusters, repetition-vs-variation stats). Civic-schedule matching landed
   in v0.3.0 as `schedule.grid_scan` (targeted per-tick scans) alongside
   `schedule.match_periods`.
-- [ ] **Wind/handling detector** for outdoor takes (LF coherence between
-  channels is the usual tell).
+- [x] **Wind/handling detector** (v0.15.0) — landed as the `geophony`
+  module's wind index (low-frequency energy weighted by ambisonic
+  diffuseness: wind on the capsules is incoherent between channels),
+  alongside a rain/water index (flat high-band hiss).
+- [x] **Source-domain detectors** (v0.15.0) — first-class `mechanical`
+  (low-freq fraction, rumble, envelope periodicity), `anthropophony`
+  (voice-band, 3–8 Hz syllabic modulation, activity) and `geophony`
+  modules, each merged into the analyze summary like biophony — the
+  Krause/Schafer source taxonomy (geophony/biophony/anthropophony/
+  technophony) made measurable.
+- [x] **Schaeffer typo-morphology from features** (v0.15.0) — `draft` now
+  proposes mass (from spectral flatness) and facture (from continuity) with
+  the evidence surfaced under `_schaeffer`, instead of leaving them "TODO".
 - [ ] **Environmental-rhythm metric** — a defensible single figure (or
   small vector) built from envelope power spectra at minute-to-hour
-  scales, duty cycles, and state-alternation periods. Research question as
-  much as feature.
+  scales, duty cycles, and state-alternation periods. The ingredients are
+  now in place (the `modulation` profile, mechanical envelope-periodicity,
+  the source decomposition); combining them into one honest figure is still
+  open. Research question as much as feature.
 - [x] **Longitudinal / seasonal analysis** (v0.10.0) — `longitudinal`
   module: trend + seasonal decomposition of dated session summaries across
   weeks/months/a year (the year-in-one-room path is many daily sessions →
@@ -45,6 +58,18 @@ Moved from the README so it can evolve without commits. Roughly ordered.
   `ambiscape scenes <folder>` for contributed corpora organized as
   independent recordings rather than folder-sessions (validated on the
   41-scene Transcontinental set: all descriptors physically sensible).
+
+## Inputs & multimodal
+
+- [x] **Mono / stereo / binaural inputs** (v0.13–v0.14) — non-ambisonic
+  recordings analysed too: a lateral left/right cue recovered from stereo,
+  first-class binaural ear-signal handling (opt-in via `calibration.json`),
+  and a FuMa/AmbiX channel-order fix in the ISO binaural path (FuMa takes
+  were decoded as AmbiX — wrong ears, wrong loudness/sharpness/roughness).
+- [x] **Visual / multimodal features** (v0.12, wired v0.14) — the `vision`
+  module (per-frame brightness / colour / light-direction / motion) and an
+  `ambiscape vision` command that timestamps the visual stream onto the
+  audio clock and folds `vis_` keys into an existing `summary.json`.
 
 ## Interop
 
@@ -60,7 +85,7 @@ Moved from the README so it can evolve without commits. Roughly ordered.
 
 ## Publishing
 
-- [x] PyPI (v0.2.0, trusted publishing)
+- [x] PyPI (trusted publishing) — currently v0.15.0
 - [x] Documentation site (MkDocs → GitHub Pages)
 - [ ] Zenodo DOI per release (GitHub–Zenodo integration)
 - [ ] JOSS or similar software paper once tests + state-resolution land
