@@ -1,6 +1,7 @@
-Streaming analysis for long-duration first-order ambisonic soundscape
-recordings. This wiki holds the **living, research-facing material** —
-things that evolve independently of code releases.
+A holistic toolbox for analysing soundscapes (sonic ambiences) from any
+recording — mono, stereo, binaural, or ambisonic — meant to be useful to
+researchers, artists, and students alike. This wiki holds the **living,
+research-facing material** — things that evolve independently of code releases.
 
 ## Where to find what
 
@@ -26,5 +27,6 @@ visuals (AEM, anglegram, directogram) on audio it can load whole; ambiscape
 summarizes sessions of hours-to-nights and selects the excerpts worth
 rendering. Both grew out of work on capturing rooms as *subjects* rather
 than containers — year-long standstill recordings, an international corpus
-of indoor environments — and both assume the same recording chain:
-first-order AmbiX B-format at 24-bit/48 kHz.
+of indoor environments. ambiviz needs first-order AmbiX B-format for its
+spatial visuals; ambiscape analyses that richest case but also mono, stereo,
+and binaural recordings, using whatever spatial information each carries.
