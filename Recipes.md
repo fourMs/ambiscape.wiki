@@ -282,3 +282,41 @@ Positive = the clock was slow. Applied on `open_session`, so re-running
 `analyze`/`taxonomy`/`iso` re-labels every figure and report with
 corrected time. (Delete `analysis/features/*.npz` first — cached features
 store the uncorrected start.)
+
+## Extract a background bed (foreground removed)
+
+```bash
+ambiscape background SESSION/                 # keynote bed: ticking-type
+                                              # keynotes survive (+12 dB)
+ambiscape background SESSION/ --margin-db 3   # strict continuous bed
+```
+
+Caps every time-frequency cell at the recording's minimum-statistics
+background surface + margin — chimes, speech, and doors flatten into the
+bed; the continuous floor passes untouched. Long recordings render in
+bounded memory (chunked). Read the margin as the Schafer layer boundary:
+~3 dB keeps only the continuous background, ~12 dB also keeps quiet
+iterative keynotes like a clock's tick. Remember: loud passages are
+*capped, not reconstructed* — the true background masked beneath a chime
+is unrecoverable. Details: the
+[Background bed & excerpt guide](https://fourms.github.io/ambiscape/guide/background-render/).
+
+## Cut a one-minute soundscape thumbnail
+
+```bash
+ambiscape analyze SESSION/                    # once, for the features
+ambiscape background SESSION/ --excerpt 60
+```
+
+Exports the **bit-exact original minute** whose spectrum sits closest to
+the session's background profile with the fewest events — a compact,
+artifact-free summary of what the place sounds like. Batch a corpus:
+
+```bash
+for d in CORPUS/*/; do
+  ambiscape analyze "$d" --no-resolve && ambiscape background "$d" --excerpt 60
+done
+```
+
+Both commands process the session's *first take* — for multi-device
+folders, point at single-file folders per device.
