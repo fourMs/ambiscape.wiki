@@ -15,6 +15,7 @@ research-facing material** — things that evolve independently of code releases
 | A worked field validation (bells, rhythm) | [[Case Study Haarlem Damiaatjes]] |
 | A worked long-form case study (machine states, executable report) | [[Case Study Haarlem Loft]] |
 | The research programme around the tool | [[Research Context]] |
+| Combining audio + video analysis (MGT, 360 cameras, device sync) | [[Working with MGT-python]] |
 | What's planned | [[Roadmap]] |
 
 ## The ecosystem in one paragraph
