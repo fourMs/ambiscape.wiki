@@ -48,7 +48,7 @@ Flattening/stitching lives in MGT, one call per camera family:
 | Ricoh Theta S legacy dual-fisheye | `flatten_theta360(path)` — explicit call; rotated lenses defeat plain `v360` |
 | Garmin VIRB 360 | nothing (already equirectangular); RAW 200° pairs → `stitch_dual_fisheye` |
 
-GoPro/Theta geometry is synthetic-fixture-validated (max2sphere reference); eyeball the seams on a first real file.
+GoPro and Theta S flattening are validated on real footage (the lab's 2023 four-camera comparison data); Theta output matches the THETA app's export up to a yaw offset.
 
 ## The bridge back: ambiscape features inside MGT
 
