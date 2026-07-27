@@ -77,3 +77,4 @@ The Belfort (Bruges) session, 2026-07-24: five devices, 36.5 min, two rooms.
 - [[Field Recording Protocol]] — record so that alignment is trivial
 - [[Recipes]] — ambiscape task walkthroughs
 - Lab papers behind the camera facts: Guo, Riaz & Jensenius (SMC 2024, video formats); Riaz, Guo & Jensenius (spatial audio tracks)
+- The papers' recordings are published as a dataset: [10.5281/zenodo.21611765](https://doi.org/10.5281/zenodo.21611765) — original files per camera with measured cross-device timing, useful for testing spatial-audio pipelines
