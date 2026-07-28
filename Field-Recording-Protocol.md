@@ -50,7 +50,15 @@ every toggle.
 
 One SPL-meter reading of a steady source (running HVAC is perfect) next to
 the mic, noted with the session → a `calibration.json` that converts the
-whole session from dBFS to dB SPL.
+whole session from dBFS to dB SPL. Since v0.21 the conversion is one
+command — note the reading and when you took it, then:
+
+```bash
+ambiscape calibrate SESSION/ --spl 62.5 --t0 0 --dur 60 --method "SPL app on bench"
+```
+
+Multi-device sessions get per-take offsets with `--take <filename>`. See
+the [acoustics guide](https://fourms.github.io/ambiscape/guide/acoustics/).
 
 ## The ISO 12913 self-report (structured)
 

@@ -159,6 +159,8 @@ New in v0.3.0 (`states` module); developed on the Haarlem-loft case study
 from ambiscape import background, states
 
 lvl  = states.band_level(F, (250, 1000))          # the machine's band
+                                                  # (fridges/hissers: try (2000, 8000) —
+                                                  #  the Ghent fridge was invisible below 1 kHz)
 segs = states.state_segments(lvl, min_dur_s=120)  # on/off + stability SD
 states.switch_points(segs)                        # who pressed the button when
 states.duty_cycle(segs)                           # fridge: ~24 min at ~50 %
