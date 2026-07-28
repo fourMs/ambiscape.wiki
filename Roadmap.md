@@ -21,6 +21,20 @@ Moved from the README so it can evolve without commits. Roughly ordered.
 
 ## Analysis modules
 
+- [x] **Prototype loop** (v0.21) — `ambiscape loop`: seamlessly loopable
+  prototype segment, typicality-scored (median spectrum/level/event
+  density of the take) with a seam term and an equal-power tail-into-head
+  crossfade. `load_features` now carries per-row take identity so
+  overlapping takes (Zoom + phone on one clock) are never mixed.
+  Field validation: the 2026-07-28 Belgian train corpus (seam residuals
+  0.2--1.1 dB across five loops, incl. a 4-ch AmbiX station loop).
+- [x] **Resynthesis page** (v0.21) — `ambiscape resynth`: a session's
+  analysis distilled into a recipe driving four basic synthesis layers
+  (octave-filtered noise bed, detuned oscillator pairs with measured AM,
+  Poisson event bursts, cross-fed delay diffusion) rendered as one
+  self-contained Web Audio HTML page — teaching material for
+  analysis-by-synthesis.
+
 - [x] **Cyclic-machine detector** — landed in v0.3.0 as the `states`
   module (`band_level`, `state_segments`, `switch_points`, `duty_cycle`)
   plus `background.source_fingerprint` for the on-state spectrum. Field
@@ -50,6 +64,26 @@ Moved from the README so it can evolve without commits. Roughly ordered.
   now in place (the `modulation` profile, mechanical envelope-periodicity,
   the source decomposition); combining them into one honest figure is still
   open. Research question as much as feature.
+- [ ] **Multi-band auto-state scan** — from the Ghent house study
+  (2026-07): `analyze`'s automatic `resolve` pass caught the dishwasher
+  (188–428 Hz pump comb, inside the default 250–1000 Hz band) but missed
+  the fridge entirely, whose energy sits at 2–8 kHz (9.2 kHz line).
+  Scan a small bank of bands (e.g. 63–250, 250–1000, 1000–4000,
+  2000–8000 Hz) for two-state structure and emit one named state per band
+  that passes the gate, instead of trusting one band.
+- [ ] **Duty-cycle descriptors in the summary** — the Ghent fridge
+  (8.2 min on / 35.9 min period / 23 % duty, ±4 min period wander across
+  the night) was quantified by hand from the feature caches; `states.
+  duty_cycle` already computes this, but nothing surfaces period / on-time /
+  duty / period-jitter in `summary.json` or the README when a cyclic state
+  is detected. Cheap and highly interpretable.
+- [ ] **Guard ecoacoustic indices against machine hiss** — the Ghent
+  kitchen scored 17 % "biophony band activity" (30 % during machine-on,
+  97 % of machine-on minutes bird-active) that was fridge/dishwasher hiss
+  in the 2–8 kHz band; narrowband bird peaks were 0.0/min. When the
+  mechanical index is high or a machine state is active, flag or mask
+  NDSI/ADI/bird-band figures in the README (the numbers are honest, the
+  reading isn't).
 - [x] **Longitudinal / seasonal analysis** (v0.10.0) — `longitudinal`
   module: trend + seasonal decomposition of dated session summaries across
   weeks/months/a year (the year-in-one-room path is many daily sessions →
