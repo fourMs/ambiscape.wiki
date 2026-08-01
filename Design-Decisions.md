@@ -15,7 +15,7 @@ Two estimator families exist for FOA direction: virtual-speaker decodes
 with per-frame argmax (ambiviz's directogram; good at resolving discrete
 reflections) and the pseudo-intensity vector `Re{W*·[X,Y,Z]}` (the
 DirAC tradition). ambiscape uses intensity because it additionally yields
-**elevation** and **diffuseness ψ** from the same computation, and because
+elevation and diffuseness ψ from the same computation, and because
 an energy-weighted vector integrates gracefully over the long time frames
 streaming analysis works with. ψ = 1 − 2‖⟨Re W*·v⟩‖/⟨|W|²+‖v‖²⟩ is
 normalized so a plane wave gives 0 and an ideal diffuse field 1 under SN3D.
@@ -54,7 +54,7 @@ Detection is mechanical; classification into Schaeffer's typo-morphology or
 Schafer's functional categories is a listening judgment. The `draft →
 listen/edit → taxonomy` workflow enforces that split: the machine proposes
 regimes, events, hints (including AudioSet tags, explicitly framed as
-suggestions), and a human confirms or corrects. We deliberately do **not**
+suggestions), and a human confirms or corrects. We deliberately do not
 auto-generate final annotations.
 
 ## Ethics-driven deposit format

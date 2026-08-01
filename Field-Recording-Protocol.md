@@ -4,8 +4,8 @@ learned the hard way.
 
 ## Equipment & settings (keep constant)
 
-- Zoom H3-VR (or comparable FOA recorder), **AmbiX** record mode,
-  **Upright** position, correction filter off, 24-bit / 48 kHz.
+- Zoom H3-VR (or comparable FOA recorder), AmbiX record mode,
+  Upright position, correction filter off, 24-bit / 48 kHz.
 - Note which B-format convention the recorder writes (AmbiX vs FuMa) —
   ambiscape auto-detects from the BWF `zTRK` tags, but downstream tools may
   not. A convention mixup silently wrecks all directional analysis.
@@ -15,16 +15,16 @@ learned the hard way.
 
 ## At every setup (~2 minutes)
 
-1. **Orient** — tape arrow on the recorder marks X+ (front); note its
+1. Orient — tape arrow on the recorder marks X+ (front); note its
    compass bearing (phone flat, aligned with the arrow).
-2. **Photograph** the setup from above — doubles as a position record.
-3. **Clock sync** — photograph the recorder screen next to the phone clock,
+2. Photograph the setup from above — doubles as a position record.
+3. Clock sync — photograph the recorder screen next to the phone clock,
    or speak the phone time into the first seconds.
-4. **Calibration claps** — snap or clap once from 2–3 known positions
+4. Calibration claps — snap or clap once from 2–3 known positions
    (window, door, dominant machine) in a noted order: direction ground
    truth *inside* the recording, immune to lost notes.
-5. **Room impulse** — one balloon pop (or loud clap) ≥ 2 m from the mic
-   with **5 s of stillness before and after** → clean T60 via
+5. Room impulse — one balloon pop (or loud clap) ≥ 2 m from the mic
+   with 5 s of stillness before and after → clean T60 via
    `ambiscape.analysis.decay_time`. Movement immediately after a clap
    truncates the usable decay to a fraction of a second.
 
@@ -66,12 +66,12 @@ One minute per session gives it a genuine ISO/TS 12913-2 Method-A
 perceptual data point — the layer no instrument can supply. Capture and
 storage:
 
-**When.** Immediately after the session (or after each state, if you staged
+When. Immediately after the session (or after each state, if you staged
 a transition — a drone-on and a drone-off rating from the same night is a
 measured-vs-perceived experiment in itself). Note the timing either way;
 perception drifts within minutes of leaving a room.
 
-**How.** Two capture routes, both ending in the same file:
+How. Two capture routes, both ending in the same file:
 
 1. *Spoken, in-band* — in the recording's final 30 seconds, read the
    ratings aloud ("pleasant four, chaotic one, …"). Self-timestamping and
@@ -80,7 +80,7 @@ perception drifts within minutes of leaving a room.
    gate will flag it otherwise — by design).
 2. *Phone template* — a saved note skeleton you fill in and paste later.
 
-**Storage: one `selfreport.json` per session folder** (same pattern as
+Storage: one `selfreport.json` per session folder (same pattern as
 `calibration.json` and `annotations.json`):
 
 ```json
@@ -121,7 +121,7 @@ both in −1…+1 — two numbers per session that sit next to Leq, ψ, and R in
 the corpus catalog, which is exactly where measured-vs-perceived analysis
 starts.
 
-**Caveats to record once, not per session:** this is a single-rater
+Caveats to record once, not per session: this is a single-rater
 self-report, not the multi-participant survey the standard envisions —
 scientifically honest as *"12913-informed self-report"*, and consistent
 rater identity is itself a longitudinal asset (one perceiver, many rooms —

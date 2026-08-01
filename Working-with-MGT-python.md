@@ -1,12 +1,12 @@
-ambiscape and the [Musical Gestures Toolbox for Python](https://github.com/fourMs/MGT-python) (MGT) are sister toolboxes: **ambiscape owns the samples, MGT owns the pixels**. ambiscape analyses the sound of a place; MGT analyses motion in video, handles pose, and — since 2026 — flattens and stitches every 360-camera format the lab uses. Together they cover an audio-visual field session end to end. This page documents the seams: the shared clock, device synchronization, the one-directional bridge, and the per-camera workflow.
+ambiscape and the [Musical Gestures Toolbox for Python](https://github.com/fourMs/MGT-python) (MGT) are sister toolboxes: ambiscape owns the samples, MGT owns the pixels. ambiscape analyses the sound of a place; MGT analyses motion in video, handles pose, and — since 2026 — flattens and stitches every 360-camera format the lab uses. Together they cover an audio-visual field session end to end. This page documents the seams: the shared clock, device synchronization, the one-directional bridge, and the per-camera workflow.
 
 The MGT-side version of this page is [Working with ambiscape](https://github.com/fourMs/MGT-python/wiki/13-%E2%80%90-Working-with-ambiscape) in the MGT wiki.
 
 ## Design rules (why the integration looks like this)
 
-1. **ambiscape never imports MGT.** The core stays numpy/scipy/soundfile-light so it runs in course CI and on thin machines. The single crossing point is on MGT's side, behind an optional extra: `pip install "musicalgestures[soundscape]"`.
-2. **One time contract.** A recording's start time comes from a filename stamp (`YYYYMMDD_HHMMSS` / `YYMMDD_HHMMSS`, identical regexes in both toolboxes), a BWF `bext` chunk (ambiscape), or file mtime (last resort). Feature series carry their absolute start, so audio and motion join on the wall clock with a plain `merge_asof`.
-3. **Namespaced summaries.** One `analysis/summary.json` per session: ambiscape's descriptors, `vis_*` keys from `ambiscape vision --merge`, and `mot_*` keys folded in by MGT's `merge_into_summary()`. No second dialect.
+1. ambiscape never imports MGT. The core stays numpy/scipy/soundfile-light so it runs in course CI and on thin machines. The single crossing point is on MGT's side, behind an optional extra: `pip install "musicalgestures[soundscape]"`.
+2. One time contract. A recording's start time comes from a filename stamp (`YYYYMMDD_HHMMSS` / `YYMMDD_HHMMSS`, identical regexes in both toolboxes), a BWF `bext` chunk (ambiscape), or file mtime (last resort). Feature series carry their absolute start, so audio and motion join on the wall clock with a plain `merge_asof`.
+3. Namespaced summaries. One `analysis/summary.json` per session: ambiscape's descriptors, `vis_*` keys from `ambiscape vision --merge`, and `mot_*` keys folded in by MGT's `merge_into_summary()`. No second dialect.
 
 ## Multi-device sessions: measure with MGT, apply in ambiscape
 
@@ -34,8 +34,8 @@ Keys that match no session file trigger a warning — a typo would otherwise sil
 
 Session folders accept camera containers, not just WAVs: `.mp4 .mov .m4a … .insv .lrv .glv .360` decode on ingest via ffmpeg. Two behaviours matter for 360 cameras:
 
-- **Best-stream selection**: containers with several audio streams decode the best decodable one — most channels wins. A GoPro MAX `.360` therefore yields its **4-channel first-order AmbiX PCM track** (verified B-format in the lab's spatial-audio study), not the stereo AAC sitting in front of it. Deep PCM sources cache at 24-bit.
-- **Camera caveats** (from Riaz, Guo & Jensenius): Insta360 4-channel audio is *not* B-format — ambiscape will still label 4-channel input `ambix` by count, so treat Insta360 spatial metrics as unreliable until that layout is established. Garmin VIRB 360 is AmbiX with an **empty Z channel** ("planar"): azimuth fine, elevation meaningless — and prefer in-camera originals over VIRB Edit exports (bugged FOA track). iPhone spatial captures carry an APAC track ffmpeg cannot decode — ambiscape uses the stereo AAC unless you decode the APAC to 4-channel PCM on Apple hardware first (`afconvert`, macOS 15+).
+- Best-stream selection: containers with several audio streams decode the best decodable one — most channels wins. A GoPro MAX `.360` therefore yields its 4-channel first-order AmbiX PCM track (verified B-format in the lab's spatial-audio study), not the stereo AAC sitting in front of it. Deep PCM sources cache at 24-bit.
+- Camera caveats (from Riaz, Guo & Jensenius): Insta360 4-channel audio is *not* B-format — ambiscape will still label 4-channel input `ambix` by count, so treat Insta360 spatial metrics as unreliable until that layout is established. Garmin VIRB 360 is AmbiX with an empty Z channel ("planar"): azimuth fine, elevation meaningless — and prefer in-camera originals over VIRB Edit exports (bugged FOA track). iPhone spatial captures carry an APAC track ffmpeg cannot decode — ambiscape uses the stereo AAC unless you decode the APAC to 4-channel PCM on Apple hardware first (`afconvert`, macOS 15+).
 
 ## Video-side prerequisites (MGT)
 

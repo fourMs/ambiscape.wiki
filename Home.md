@@ -1,7 +1,7 @@
 A holistic toolbox for analysing soundscapes (sonic ambiences) from any
 recording — mono, stereo, binaural, or ambisonic — meant to be useful to
-researchers, artists, and students alike. This wiki holds the **living,
-research-facing material** — things that evolve independently of code releases.
+researchers, artists, and students alike. This wiki holds the living,
+research-facing material — things that evolve independently of code releases.
 
 ## Where to find what
 
@@ -31,3 +31,14 @@ than containers — year-long standstill recordings, an international corpus
 of indoor environments. ambiviz needs first-order AmbiX B-format for its
 spatial visuals; ambiscape analyses that richest case but also mono, stereo,
 and binaural recordings, using whatever spatial information each carries.
+
+## The other fourMs toolboxes
+
+Separate packages with separate release cycles, built to be used together and sharing
+several implementations, so the same measure computed in two of them agrees.
+
+| Toolbox | What it is for | Docs |
+|---|---|---|
+| [Musical Gestures Toolbox](https://github.com/fourMs/MGT-python) (`musicalgestures`) | video and audio: motiongrams, videograms, motion analysis from ordinary video | [wiki](https://github.com/fourMs/MGT-python/wiki) |
+| [musiscape](https://github.com/fourMs/musiscape) | music collections: comparing many tracks and albums | no wiki yet |
+| [micromotion](https://github.com/fourMs/micromotion) | human micromotion: quantity of motion from markers, accelerometers, belts and force plates | [wiki](https://github.com/fourMs/micromotion/wiki) |

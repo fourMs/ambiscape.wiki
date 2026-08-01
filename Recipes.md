@@ -66,7 +66,7 @@ Each block is captured to a transient WAV, extracted, and the audio deleted;
 each midnight rolls up a per-day `summary.json`. Point `longitudinal` at the
 root for the year view. A soundfield (A-format) mic needs
 `aformat_matrix=<4x4>` (library call). Full Raspberry Pi hardware + setup
-(with an optional light sensor) is in the companion **ambient-pi** repo.
+(with an optional light sensor) is in the companion ambient-pi repo.
 
 ## Track a place across a year (longitudinal)
 
@@ -111,7 +111,7 @@ same descriptor set before cataloguing.
    `asc.export_segment(sess, t0, dur, "seg.wav")` (bit-exact, keeps the
    source PCM subtype) and make listenable previews with
    `asc.stereo_preview` (v0.3.0; ffmpeg `-c copy` works too).
-2. **`ambiscape speechgate SEGMENTS/`** — every file must PASS.
+2. `ambiscape speechgate SEGMENTS/` — every file must PASS.
 3. Convert to FLAC (`ffmpeg -i seg.wav -c:a flac seg.flac`) — lossless,
    half the size, keeps all channels.
 4. Tag `ambisonic b-format ambix` (Freesound detects 4-channel B-format and
@@ -252,8 +252,8 @@ from ambiscape import biophony
 biophony.summarize_biophony(F)   # narrowband/temporal/spatial descriptors
 ```
 
-Read them as a *combination*: biophony is narrowband **and** bursty (low
-`bird_temporal_entropy`) **and** from many elevated bearings (high
+Read them as a *combination*: biophony is narrowband and bursty (low
+`bird_temporal_entropy`) and from many elevated bearings (high
 `bird_directional_entropy` + `bird_above_horizon_fraction`). A steady
 machine tone is narrowband but fails the temporal and spatial tests — the
 peak count alone does not separate them.
@@ -310,7 +310,7 @@ ambiscape analyze SESSION/                    # once, for the features
 ambiscape background SESSION/ --excerpt 60
 ```
 
-Exports the **bit-exact original minute** whose spectrum sits closest to
+Exports the bit-exact original minute whose spectrum sits closest to
 the session's background profile with the fewest events — a compact,
 artifact-free summary of what the place sounds like. Batch a corpus:
 
