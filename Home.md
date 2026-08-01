@@ -40,5 +40,5 @@ several implementations, so the same measure computed in two of them agrees.
 | Toolbox | What it is for | Docs |
 |---|---|---|
 | [Musical Gestures Toolbox](https://github.com/fourMs/MGT-python) (`musicalgestures`) | video and audio: motiongrams, videograms, motion analysis from ordinary video | [wiki](https://github.com/fourMs/MGT-python/wiki) |
-| [musiscape](https://github.com/fourMs/musiscape) | music collections: comparing many tracks and albums | no wiki yet |
+| [musiscape](https://github.com/fourMs/musiscape) | music collections: comparing many tracks and albums | [wiki](https://github.com/fourMs/musiscape/wiki) |
 | [micromotion](https://github.com/fourMs/micromotion) | human micromotion: quantity of motion from markers, accelerometers, belts and force plates | [wiki](https://github.com/fourMs/micromotion/wiki) |
