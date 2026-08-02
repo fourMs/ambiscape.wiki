@@ -22,7 +22,7 @@ ambiscape probe FOLDER/        # prints ambix|fuma per take (from zTRK tags)
 
 No tags? Compute an azimuth histogram: a distribution hugging 0°/180°
 across varied content means the horizontal decode is getting a vertical
-channel — wrong map.
+channel, so the map is wrong.
 
 ## T60 from a clap
 
@@ -79,9 +79,9 @@ ambiscape longitudinal CORPUS/ --key ndsi --key bird_active_minute_fraction
 
 `analyze` writes the recording date into `summary.json`; the decomposition
 splits each descriptor into trend + monthly-seasonal + residual. A year is
-365 tiny summary rows, so this is out-of-core however large the audio was —
-the supported path for year-scale study (segment a continuous capture into
-per-day sessions first).
+365 tiny summary rows, so this is out-of-core however large the audio was.
+This is the supported path for year-scale study (segment a continuous capture
+into per-day sessions first).
 
 ## Compare many sessions
 
@@ -111,12 +111,12 @@ same descriptor set before cataloguing.
    `asc.export_segment(sess, t0, dur, "seg.wav")` (bit-exact, keeps the
    source PCM subtype) and make listenable previews with
    `asc.stereo_preview` (v0.3.0; ffmpeg `-c copy` works too).
-2. `ambiscape speechgate SEGMENTS/` — every file must PASS.
-3. Convert to FLAC (`ffmpeg -i seg.wav -c:a flac seg.flac`) — lossless,
-   half the size, keeps all channels.
+2. `ambiscape speechgate SEGMENTS/`—every file must PASS.
+3. Convert to FLAC (`ffmpeg -i seg.wav -c:a flac seg.flac`), which is
+   lossless, half the size, and keeps all channels.
 4. Tag `ambisonic b-format ambix` (Freesound detects 4-channel B-format and
    provides the binaural spatial player); one pack per location; coarse
-   geotags for home locations; CC license chosen once for the series.
+   geotags for home locations; CC licence chosen once for the series.
 
 ## Hand off to ambiviz
 
@@ -125,8 +125,8 @@ pip install "ambiscape[viz]"
 ```
 
 Extract a short excerpt (above), then use ambiviz's `aem`, `anglegram`, or
-`directogram` on it directly — the excerpt is exactly the "loadable file"
-ambiviz is built for.
+`directogram` on it directly, since the excerpt is exactly the "loadable
+file" ambiviz is built for.
 
 ## Strike-level rhythm of bells (or any periodic source)
 
@@ -140,11 +140,11 @@ Interpreting `rhythm.json`:
 
 - one entry per source: its partials, cycle period, phase clusters
   (strike positions within the cycle), azimuth;
-- `cycle`: per position — hit rate, timing SD, slow wander vs
+- `cycle`: per position—hit rate, timing SD, slow wander vs
   cycle-to-cycle jitter, lag-1 autocorrelation. Shared wander across
   positions = a common clock; independent scatter = free clapper/mechanism;
 - `crosstalk_suspects`: phase clusters that coincide with another source's
-  strikes. Verify with `rhythm.rise_spectrum` — the artifact's rise
+  strikes. Verify with `rhythm.rise_spectrum`, where the artifact's rise
   spectrum shows the *other* source's partials.
 
 Worked example: the Haarlem Damiaatjes case study
@@ -255,8 +255,8 @@ biophony.summarize_biophony(F)   # narrowband/temporal/spatial descriptors
 Read them as a *combination*: biophony is narrowband and bursty (low
 `bird_temporal_entropy`) and from many elevated bearings (high
 `bird_directional_entropy` + `bird_above_horizon_fraction`). A steady
-machine tone is narrowband but fails the temporal and spatial tests — the
-peak count alone does not separate them.
+machine tone is narrowband but fails the temporal and spatial tests, which
+is why the peak count alone does not separate them.
 
 Then species, only where birds are legible:
 
@@ -271,8 +271,8 @@ location/season species filter.
 ## Fix a wrong recorder clock
 
 Recorder clocks drift. Calibrate against any event of known wall-clock
-time captured in the recording — a scheduled bell, a radio time signal, a
-phone alarm:
+time captured in the recording, such as a scheduled bell, a radio time
+signal, or a phone alarm:
 
 ```json
 // SESSION/calibration.json
@@ -282,8 +282,8 @@ phone alarm:
 
 Positive = the clock was slow. Applied on `open_session`, so re-running
 `analyze`/`taxonomy`/`iso` re-labels every figure and report with
-corrected time. (Delete `analysis/features/*.npz` first — cached features
-store the uncorrected start.)
+corrected time. (Delete `analysis/features/*.npz` first, since cached
+features store the uncorrected start.)
 
 ## Extract a background bed (foreground removed)
 
@@ -294,13 +294,13 @@ ambiscape background SESSION/ --margin-db 3   # strict continuous bed
 ```
 
 Caps every time-frequency cell at the recording's minimum-statistics
-background surface + margin — chimes, speech, and doors flatten into the
-bed; the continuous floor passes untouched. Long recordings render in
+background surface + margin, so chimes, speech, and doors flatten into the
+bed while the continuous floor passes untouched. Long recordings render in
 bounded memory (chunked). Read the margin as the Schafer layer boundary:
 ~3 dB keeps only the continuous background, ~12 dB also keeps quiet
-iterative keynotes like a clock's tick. Remember: loud passages are
-*capped, not reconstructed* — the true background masked beneath a chime
-is unrecoverable. Details: the
+iterative keynotes like a clock's tick. Note that loud passages are capped
+rather than reconstructed, since the true background masked beneath a
+chime is unrecoverable. Details: the
 [Background bed & excerpt guide](https://fourms.github.io/ambiscape/guide/background-render/).
 
 ## Cut a one-minute soundscape thumbnail
@@ -311,8 +311,8 @@ ambiscape background SESSION/ --excerpt 60
 ```
 
 Exports the bit-exact original minute whose spectrum sits closest to
-the session's background profile with the fewest events — a compact,
-artifact-free summary of what the place sounds like. Batch a corpus:
+the session's background profile with the fewest events, which gives you a
+compact, artifact-free summary of what the place sounds like. Batch a corpus:
 
 ```bash
 for d in CORPUS/*/; do
@@ -320,5 +320,5 @@ for d in CORPUS/*/; do
 done
 ```
 
-Both commands process the session's *first take* — for multi-device
+Both commands process the session's *first take*. For multi-device
 folders, point at single-file folders per device.

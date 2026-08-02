@@ -1,7 +1,8 @@
 A holistic toolbox for analysing soundscapes (sonic ambiences) from any
-recording — mono, stereo, binaural, or ambisonic — meant to be useful to
-researchers, artists, and students alike. This wiki holds the living,
-research-facing material — things that evolve independently of code releases.
+recording, whether mono, stereo, binaural, or ambisonic. We built it to be
+useful to researchers, artists, and students alike. This wiki holds the
+living, research-facing material, which evolves independently of code
+releases.
 
 ## Where to find what
 
@@ -20,22 +21,23 @@ research-facing material — things that evolve independently of code releases.
 
 ## The ecosystem in one paragraph
 
-ambiscape is developed in the [AMBIENT project](https://www.uio.no/ritmo/english/projects/ambient/index.html)
+We develop ambiscape in the [AMBIENT project](https://www.uio.no/ritmo/english/projects/ambient/index.html)
 at [fourMs / RITMO](https://www.uio.no/ritmo/english/) (University of Oslo),
 as the streaming companion to
-[ambiviz](https://github.com/fisheggg/ambiviz): ambiviz renders rich spatial
-visuals (AEM, anglegram, directogram) on audio it can load whole; ambiscape
-summarizes sessions of hours-to-nights and selects the excerpts worth
-rendering. Both grew out of work on capturing rooms as *subjects* rather
-than containers — year-long standstill recordings, an international corpus
-of indoor environments. ambiviz needs first-order AmbiX B-format for its
+[ambiviz](https://github.com/fisheggg/ambiviz). ambiviz renders rich spatial
+visuals (AEM, anglegram, directogram) on audio it can load whole, while
+ambiscape summarises sessions of hours-to-nights and selects the excerpts
+worth rendering. Both grew out of work on capturing rooms as *subjects* rather
+than containers, in year-long standstill recordings and an international
+corpus of indoor environments. ambiviz needs first-order AmbiX B-format for its
 spatial visuals; ambiscape analyses that richest case but also mono, stereo,
 and binaural recordings, using whatever spatial information each carries.
 
 ## The other fourMs toolboxes
 
-Separate packages with separate release cycles, built to be used together and sharing
-several implementations, so the same measure computed in two of them agrees.
+We keep these as separate packages with separate release cycles, built to be used
+together and sharing several implementations, so that the same measure computed in
+two of them agrees.
 
 | Toolbox | What it is for | Docs |
 |---|---|---|
