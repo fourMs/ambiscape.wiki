@@ -22,8 +22,8 @@ Roughly ordered.
   criteria, intermittency ratio + emergence, the ecoacoustic battery
   (ACI, ADI/AEI, NDSI, BI, entropy H), EDT/C50/C80/D50, and spatial
   descriptors (directional entropy, horizon fractions, fg/bg direction
-  overlap) appended to every analyze summary.
-- [x] Catalog aggregation (v0.7.0). `ambiscape catalog` collects all
+  overlap) appended to every analyse summary.
+- [x] Catalogue aggregation (v0.7.0). `ambiscape catalog` collects all
   `summary.json` files in a corpus into one CSV + transposed Markdown
   table, with `rank`/`outliers` helpers for cross-session statistics.
 - [x] Tests + CI. 26 pytest tests over a synthetic AmbiX fixture
@@ -63,7 +63,7 @@ Roughly ordered.
 - [x] Source-domain detectors (v0.15.0). First-class `mechanical`
   (low-freq fraction, rumble, envelope periodicity), `anthrophony`
   (voice-band, 3–8 Hz syllabic modulation, activity) and `geophony`
-  modules, each merged into the analyze summary like biophony, which makes
+  modules, each merged into the analyse summary like biophony, which makes
   the Krause and Pijanowski source taxonomy (geophony/biophony/anthrophony/
   technophony) measurable. That taxonomy belongs to soundscape ecology and is
   not Schafer's: his categories are functional (keynote, signal, soundmark) and

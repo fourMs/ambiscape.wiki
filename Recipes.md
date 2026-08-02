@@ -1,6 +1,6 @@
 Task-oriented walkthroughs. Commands assume `pip install "ambiscape[iso,ml]"`.
 
-## Analyze an overnight home session end-to-end
+## Analyse an overnight home session end-to-end
 
 ```bash
 ambiscape probe   NIGHT/                 # sanity: takes, clock, convention
@@ -36,10 +36,10 @@ print(asc.decay_time(x[:, 0], fs))   # {band: (T60, dynamic_range_dB)}
 Trust bands with ≥ 30 dB dynamic range where T20/T30-style fits agree.
 Remember the field rule: 5 s of stillness around the clap.
 
-## Analyze a contributed corpus (files ≠ sessions)
+## Analyse a contributed corpus (files ≠ sessions)
 
 New in v0.10.0. When a folder holds many independent one-off recordings
-(one per place/date, not the 2 GB splits of one session), analyze each as
+(one per place/date, not the 2 GB splits of one session), analyse each as
 its own scene:
 
 ```bash
@@ -47,7 +47,7 @@ ambiscape scenes CONTRIB/Microphone_1/            # one summary per WAV
 ambiscape catalog CONTRIB/Microphone_1/analysis/scenes/   # compare them
 ```
 
-Each scene becomes a catalog-ready mini-session keyed by its filename;
+Each scene becomes a catalogue-ready mini-session keyed by its filename;
 `catalog` and `longitudinal` then work across them unchanged. In Python,
 `asc.open_recording(path)` opens a single file as a one-take session.
 
@@ -221,7 +221,7 @@ res = resolve.resolve(F, {"night": [(t0, t_switchoff)],
                           "morning": [(t_switchoff, t_end)]})
 ```
 
-Keep the pooled row for the cross-session catalog; use the states for
+Keep the pooled row for the cross-session catalogue; use the states for
 interpretation.
 
 ## Rate a ventilation system in the HVAC idiom

@@ -118,7 +118,7 @@ eventfulness = ((e−u) + cos45°·(ch−ca) + cos45°·(v−m)) / (4 + √32)
 ```
 
 both in −1…+1. That is two numbers per session, sitting next to Leq, ψ, and
-R in the corpus catalog, which is exactly where measured-vs-perceived
+R in the corpus catalogue, which is exactly where measured-vs-perceived
 analysis starts.
 
 Caveats to record once, not per session: this is a single-rater
