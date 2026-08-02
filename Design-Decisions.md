@@ -57,6 +57,18 @@ regimes, events, hints (including AudioSet tags, explicitly framed as
 suggestions), and a human confirms or corrects. We deliberately do not
 auto-generate final annotations.
 
+One consequence, and it took a crash to notice. Because `draft` writes `TODO` for facture and mass
+rather than guessing them, a half-annotated object is the NORMAL state of a file between drafting
+and listening — not a broken one. `schaeffer_map` did not know that: it called `.index()` on those
+values, raised `ValueError`, and took the whole render down, so the one command you would naturally
+run to see how far you had got was the one command that could not run until you had finished.
+
+Such objects are now left off the grid and counted in the title instead. Leaving them off is the
+honest treatment rather than a convenience: placing them anywhere would mean inventing the very
+coordinates the annotator has deliberately withheld, which is what this whole split exists to
+prevent. The count in the title is there so a partly-annotated map cannot be mistaken for a complete
+one.
+
 ## Ethics-driven deposit format
 
 The 1 Hz level/centroid/band-fraction TSV (from the StillStanding365
