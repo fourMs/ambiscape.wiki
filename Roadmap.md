@@ -54,8 +54,10 @@ Roughly ordered.
   (low-freq fraction, rumble, envelope periodicity), `anthropophony`
   (voice-band, 3–8 Hz syllabic modulation, activity) and `geophony`
   modules, each merged into the analyze summary like biophony, which makes
-  the Krause/Schafer source taxonomy (geophony/biophony/anthropophony/
-  technophony) measurable.
+  the Krause and Pijanowski source taxonomy (geophony/biophony/anthropophony/
+  technophony) measurable. That taxonomy belongs to soundscape ecology and is
+  not Schafer's: his categories are functional (keynote, signal, soundmark) and
+  are annotated separately.
 - [x] Schaeffer typo-morphology from features (v0.15.0). `draft` now
   proposes mass (from spectral flatness) and facture (from continuity) with
   the evidence surfaced under `_schaeffer`, instead of leaving them "TODO".
