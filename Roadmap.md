@@ -3,6 +3,16 @@ Roughly ordered.
 
 ## Near term
 
+- [x] Spelling: `anthropophony` became `anthrophony` (v0.22.0), matching
+  Pijanowski and most of the soundscape-ecology literature. The module, the
+  CLI subcommand, the `anthrophony_index` key, the `source` annotation value
+  and the docs page all moved. The old module name and CLI subcommand still
+  resolve, and annotation files carrying the old `source` value still load,
+  since that field is not validated against a list. Only code reading
+  `anthrophony_index` out of a stored summary needs changing.
+- [x] Schaeffer and Schafer separated in the documentation (v0.22.0). The two
+  traditions had been run together, and the Krause and Pijanowski source
+  taxonomy had been misattributed to Schafer.
 - [x] State-resolved descriptors (v0.8.0). `ambiscape resolve` /
   `resolve.machine_states` / `diel_states` slice a multi-state session by
   machine band or wall clock and run the full summary on each state
@@ -51,10 +61,10 @@ Roughly ordered.
   diffuseness: wind on the capsules is incoherent between channels),
   alongside a rain/water index (flat high-band hiss).
 - [x] Source-domain detectors (v0.15.0). First-class `mechanical`
-  (low-freq fraction, rumble, envelope periodicity), `anthropophony`
+  (low-freq fraction, rumble, envelope periodicity), `anthrophony`
   (voice-band, 3–8 Hz syllabic modulation, activity) and `geophony`
   modules, each merged into the analyze summary like biophony, which makes
-  the Krause and Pijanowski source taxonomy (geophony/biophony/anthropophony/
+  the Krause and Pijanowski source taxonomy (geophony/biophony/anthrophony/
   technophony) measurable. That taxonomy belongs to soundscape ecology and is
   not Schafer's: his categories are functional (keynote, signal, soundmark) and
   are annotated separately.
