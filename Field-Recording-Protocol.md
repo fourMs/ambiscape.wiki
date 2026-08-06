@@ -1,32 +1,18 @@
-The two-minute discipline that makes a session analysable without detective
-work. Every item below was learned the hard way, in a session where it was
-the thing I had skipped.
+The two-minute discipline that makes a session analysable without detective work. Every item below earns its place by the analysis it later rescues.
 
 ## Equipment & settings (keep constant)
 
-- Zoom H3-VR (or comparable FOA recorder), AmbiX record mode,
-  Upright position, correction filter off, 24-bit / 48 kHz.
-- Note which B-format convention the recorder writes (AmbiX vs FuMa).
-  ambiscape auto-detects from the BWF `zTRK` tags, but downstream tools may
-  not, and a convention mixup silently wrecks all directional analysis.
-- Check the recorder clock against your phone monthly. Clock drift of tens
-  of seconds is invisible until you try to align with the outside world
-  (train timetables, church clocks, other sensors).
+- Zoom H3-VR (or comparable FOA recorder), AmbiX record mode, Upright position, correction filter off, 24-bit / 48 kHz.
+- Note which B-format convention the recorder writes (AmbiX vs FuMa). ambiscape auto-detects from the BWF `zTRK` tags, but downstream tools may not, and a convention mixup silently wrecks all directional analysis.
+- Check the recorder clock against a phone monthly. Clock drift of tens of seconds is invisible until alignment with the outside world matters (train timetables, church clocks, other sensors).
 
 ## At every setup (~2 minutes)
 
-1. Orient the recorder. A tape arrow on it marks X+ (front); note its
-   compass bearing (phone flat, aligned with the arrow).
-2. Photograph the setup from above, which doubles as a position record.
-3. Sync the clock. Photograph the recorder screen next to the phone clock,
-   or speak the phone time into the first seconds.
-4. Calibration claps. Snap or clap once from 2–3 known positions
-   (window, door, dominant machine) in a noted order, which gives you
-   direction ground truth *inside* the recording, immune to lost notes.
-5. Room impulse. One balloon pop (or loud clap) ≥ 2 m from the mic
-   with 5 s of stillness before and after → clean T60 via
-   `ambiscape.analysis.decay_time`. Movement immediately after a clap
-   truncates the usable decay to a fraction of a second.
+1. **Orient the recorder.** A tape arrow on it marks X+ (front); note its compass bearing (phone flat, aligned with the arrow).
+2. **Photograph the setup from above**, which doubles as a position record.
+3. **Sync the clock.** Photograph the recorder screen next to the phone clock, or speak the phone time into the first seconds.
+4. **Calibration claps.** Snap or clap once from 2–3 known positions (window, door, dominant machine) in a noted order, which gives direction ground truth *inside* the recording, immune to lost notes.
+5. **Room impulse.** One balloon pop (or loud clap) ≥ 2 m from the mic with 5 s of stillness before and after gives a clean T60 via `ambiscape.analysis.decay_time`. Movement immediately after a clap truncates the usable decay to a fraction of a second. For a deliberate measurement, play a swept sine instead (`ambiscape sweep` / `ambiscape impulse`—see the [impulse guide](https://fourms.github.io/ambiscape/guide/impulse/)).
 
 ## Session notes (5 lines, in the session folder)
 
@@ -34,54 +20,36 @@ the thing I had skipped.
 place:    <city, building, room>
 position: <mic location; height; X+ bearing ° magnetic>
 time:     <timezone; recorder-vs-phone offset s>
-state:    <windows; HVAC/machines on-off + any toggles you make>
+state:    <windows; HVAC/machines on-off + any toggles made>
 context:  <weather; who is present; expected sources>
 ```
 
 ## Stage transitions deliberately
 
-Toggling a machine (ventilation off for ten minutes, fridge unplugged for
-an hour, window opened) is the cheapest acoustic experiment there is. The
-transition separates source from room, reveals what the steady state
-masks, and gives every analysis a labelled event. Note the exact time of
-every toggle.
+Toggling a machine (ventilation off for ten minutes, fridge unplugged for an hour, window opened) is the cheapest acoustic experiment there is. The transition separates source from room, reveals what the steady state masks, and gives every analysis a labelled event. Note the exact time of every toggle.
 
 ## If absolute SPL matters
 
-One SPL-meter reading of a steady source (running HVAC is perfect) next to
-the mic, noted with the session → a `calibration.json` that converts the
-whole session from dBFS to dB SPL. Since v0.21 the conversion is one
-command. Note the reading and when you took it, then:
+One SPL-meter reading of a steady source (running HVAC is perfect) next to the mic converts the whole session from dBFS to dB SPL. Note the reading and when it was taken, then:
 
 ```bash
 ambiscape calibrate SESSION/ --spl 62.5 --t0 0 --dur 60 --method "SPL app on bench"
 ```
 
-Multi-device sessions get per-take offsets with `--take <filename>`. See
-the [acoustics guide](https://fourms.github.io/ambiscape/guide/acoustics/).
+Multi-device sessions get per-take offsets with `--take <filename>`. See the [acoustics guide](https://fourms.github.io/ambiscape/guide/acoustics/).
 
 ## The ISO 12913 self-report (structured)
 
-One minute per session gives it a genuine ISO/TS 12913-2 Method-A
-perceptual data point, which is the layer no instrument can supply. Capture
-and storage:
+One minute per session gives it a genuine ISO/TS 12913-2 Method-A perceptual data point, which is the layer no instrument can supply.
 
-When. Immediately after the session (or after each state, if you staged
-a transition, since a drone-on and a drone-off rating from the same night is
-a measured-vs-perceived experiment in itself). Note the timing either way;
-perception drifts within minutes of leaving a room.
+**When.** Immediately after the session, or after each state if a transition was staged—a drone-on and a drone-off rating from the same night is a measured-vs-perceived experiment in itself. Note the timing either way; perception drifts within minutes of leaving a room.
 
-How. Two capture routes, both ending in the same file:
+**How.** Two capture routes, both ending in the same file:
 
-1. *Spoken, in-band*. In the recording's final 30 seconds, read the
-   ratings aloud ("pleasant four, chaotic one, …"). Self-timestamping and
-   loss-proof, like the calibration claps; transcribe when analysing.
-   Keep it in the last 30 s so published excerpts trim it (the speech
-   gate will flag it otherwise, by design).
-2. *Phone template*, a saved note skeleton you fill in and paste later.
+1. *Spoken, in-band*. In the recording's final 30 seconds, read the ratings aloud ("pleasant four, chaotic one, …"). Self-timestamping and loss-proof, like the calibration claps; transcribe when analysing. Keep it in the last 30 s so published excerpts trim it (the speech gate will flag it otherwise, by design).
+2. *Phone template*—a saved note skeleton filled in and pasted later.
 
-Storage: one `selfreport.json` per session folder (same pattern as
-`calibration.json` and `annotations.json`):
+**Storage:** one `selfreport.json` per session folder (same pattern as `calibration.json` and `annotations.json`):
 
 ```json
 {
@@ -107,22 +75,10 @@ Storage: one `selfreport.json` per session folder (same pattern as
 }
 ```
 
-All scales 1–5 (PAQ: 1 = strongly disagree … 5 = strongly agree;
-dominance: 1 = not at all … 5 = dominates completely; quality: 1 = very
-bad … 5 = very good). From the eight PAQ values the ISO 12913-3 circumplex
-coordinates follow:
+All scales 1–5 (PAQ: 1 = strongly disagree … 5 = strongly agree; dominance: 1 = not at all … 5 = dominates completely; quality: 1 = very bad … 5 = very good).
 
-```
-pleasantness = ((p−a) + cos45°·(ca−ch) + cos45°·(v−m)) / (4 + √32)
-eventfulness = ((e−u) + cos45°·(ch−ca) + cos45°·(v−m)) / (4 + √32)
-```
+For analysis, put the eight PAQ values (one CSV row per report) through `ambiscape survey SESSION/ --responses responses.csv`, which projects them onto the ISO 12913-3 circumplex and folds `srv_` keys into the session summary—two perceptual numbers sitting next to Leq, ψ, and R in the corpus catalogue, which is exactly where measured-vs-perceived analysis starts. See the [survey guide](https://fourms.github.io/ambiscape/guide/survey/).
 
-both in −1…+1. That is two numbers per session, sitting next to Leq, ψ, and
-R in the corpus catalogue, which is exactly where measured-vs-perceived
-analysis starts.
+![The survey circumplex rendered by ambiscape survey: one point per respondent, mean, and 95% ellipse (documentation demo data).](img/survey.png)
 
-Caveats to record once, not per session: this is a single-rater
-self-report rather than the multi-participant survey the standard envisions,
-which makes *"12913-informed self-report"* the scientifically honest label.
-Consistent rater identity is itself a longitudinal asset, one perceiver
-across many rooms, as in the StillStanding model.
+A caveat to record once, not per session: this is a single-rater self-report rather than the multi-participant survey the standard envisions, which makes *"12913-informed self-report"* the scientifically honest label. Consistent rater identity is itself a longitudinal asset—one perceiver across many rooms, as in the StillStanding model.

@@ -1,9 +1,9 @@
-Task-oriented walkthroughs. Commands assume `pip install "ambiscape[iso,ml]"`.
+Task-oriented walkthroughs. Commands assume `pip install "ambiscape[iso,ml]"`. Definitions and full flag lists live on the [documentation site](https://fourms.github.io/ambiscape/).
 
 ## Analyse an overnight home session end-to-end
 
 ```bash
-ambiscape probe   NIGHT/                 # sanity: takes, clock, convention
+ambiscape probe   NIGHT/                 # sanity: takes, clock, durations
 ambiscape analyze NIGHT/ --notes "living room, window closed, HVAC on"
 # read NIGHT/README.md, look at analysis/overview.png:
 #   - steady lanes = machines; find the on/off transitions
@@ -14,15 +14,22 @@ ambiscape taxonomy NIGHT/                # Schaeffer map + Schafer timeline
 ambiscape iso     NIGHT/                 # loudness/sharpness/roughness
 ```
 
+![Session overview: level timeline, spectrogram, anglegram, and diffuseness lane on one clock (documentation demo scene).](img/overview.png)
+
+The taxonomy step renders the two annotation layers side by side:
+
+![Schaeffer map of annotated sound objects on the mass–facture grid (documentation demo scene).](img/schaeffer_map.png)
+![Schafer timeline: one lane per object, keynote bars, signal and soundmark markers (documentation demo scene).](img/schafer_timeline.png)
+
 ## Verify a B-format file's channel convention
 
-```bash
-ambiscape probe FOLDER/        # prints ambix|fuma per take (from zTRK tags)
+```python
+import ambiscape as asc
+sess = asc.open_session("FOLDER")
+[t.order for t in sess.takes]      # 'ambix' | 'fuma', from the zTRK tags
 ```
 
-No tags? Compute an azimuth histogram: a distribution hugging 0°/180°
-across varied content means the horizontal decode is getting a vertical
-channel, so the map is wrong.
+No tags? Compute an azimuth histogram: a distribution hugging 0°/180° across varied content means the horizontal decode is getting a vertical channel, so the map is wrong.
 
 ## T60 from a clap
 
@@ -33,28 +40,22 @@ x, fs = asc.read_span(sess, t0=CLAP_TIME - 2, dur=6)
 print(asc.decay_time(x[:, 0], fs))   # {band: (T60, dynamic_range_dB)}
 ```
 
-Trust bands with ≥ 30 dB dynamic range where T20/T30-style fits agree.
-Remember the field rule: 5 s of stillness around the clap.
+Trust bands with ≥ 30 dB dynamic range where T20/T30-style fits agree. Remember the field rule: 5 s of stillness around the clap. For a deliberate measurement with far more dynamic range (plus STI, IACC, and auralisation), use the swept-sine chain: `ambiscape sweep`, play and record it, then `ambiscape impulse recording.wav`.
 
 ## Analyse a contributed corpus (files ≠ sessions)
 
-New in v0.10.0. When a folder holds many independent one-off recordings
-(one per place/date, not the 2 GB splits of one session), analyse each as
-its own scene:
+When a folder holds many independent one-off recordings (one per place/date, not the 2 GB splits of one session), analyse each as its own scene:
 
 ```bash
 ambiscape scenes CONTRIB/Microphone_1/            # one summary per WAV
 ambiscape catalog CONTRIB/Microphone_1/analysis/scenes/   # compare them
 ```
 
-Each scene becomes a catalogue-ready mini-session keyed by its filename;
-`catalog` and `longitudinal` then work across them unchanged. In Python,
-`asc.open_recording(path)` opens a single file as a one-take session.
+Each scene becomes a catalogue-ready mini-session keyed by its filename; `catalog` and `longitudinal` then work across them unchanged. In Python, `asc.open_recording(path)` opens a single file as a one-take session.
 
 ## Run an always-on room logger (edge capture)
 
-New in v0.11.0. Extract features continuously and keep only those (no
-long-term audio):
+Extract features continuously and keep only those (no long-term audio):
 
 ```bash
 pip install "ambiscape[capture]"
@@ -62,31 +63,22 @@ ambiscape capture --list-devices
 ambiscape capture /data/room --device 2 --block-seconds 3600
 ```
 
-Each block is captured to a transient WAV, extracted, and the audio deleted;
-each midnight rolls up a per-day `summary.json`. Point `longitudinal` at the
-root for the year view. A soundfield (A-format) mic needs
-`aformat_matrix=<4x4>` (library call). Full Raspberry Pi hardware + setup
-(with an optional light sensor) is in the companion ambient-pi repo.
+Each block is captured to a transient WAV, extracted, and the audio deleted; each midnight rolls up a per-day `summary.json`. Point `longitudinal` at the root for the year view. A soundfield (A-format) mic needs `aformat_matrix=<4x4>` (library call). Full Raspberry Pi hardware and setup (with an optional light sensor) is in the companion ambient-pi repo.
 
 ## Track a place across a year (longitudinal)
 
-New in v0.10.0. Run one short session per day (as in StillStanding), then:
+Run one short session per day (as in StillStanding), then:
 
 ```bash
 ambiscape longitudinal CORPUS/ --key ndsi --key bird_active_minute_fraction
 # per-descriptor trend/yr, seasonal amplitude, peak month + figures
 ```
 
-`analyze` writes the recording date into `summary.json`; the decomposition
-splits each descriptor into trend + monthly-seasonal + residual. A year is
-365 tiny summary rows, so this is out-of-core however large the audio was.
-This is the supported path for year-scale study (segment a continuous capture
-into per-day sessions first).
+`analyze` writes the recording date into `summary.json`; the decomposition splits each descriptor into trend + monthly-seasonal + residual. A year is 365 tiny summary rows, so this is out-of-core however large the audio was. This is the supported path for year-scale study (segment a continuous capture into per-day sessions first).
 
 ## Compare many sessions
 
-Every `analyze` writes `analysis/summary.json`. Aggregate the whole corpus
-with one command (v0.7.0):
+Every `analyze` writes `analysis/summary.json`. Aggregate the whole corpus with one command:
 
 ```bash
 ambiscape catalog CORPUS/ --sort diffuseness_median
@@ -102,21 +94,14 @@ catalog.rank(col, "ndsi")                    # sessions by any descriptor
 catalog.outliers(col, "azimuth_R", z=1.5)    # what stands out, as z-scores
 ```
 
-Re-run `analyze` after upgrading ambiscape so every session carries the
-same descriptor set before cataloguing.
+Re-run `analyze` after upgrading ambiscape so every session carries the same descriptor set before cataloguing. For two or more sessions of the *same place*, `ambiscape compare` renders clock-aligned timelines, per-state LTAS, and azimuth roses.
 
 ## Prepare excerpts for publication (e.g., Freesound)
 
-1. `asc.pick_segments(F)` or choose by ear; cut with
-   `asc.export_segment(sess, t0, dur, "seg.wav")` (bit-exact, keeps the
-   source PCM subtype) and make listenable previews with
-   `asc.stereo_preview` (v0.3.0; ffmpeg `-c copy` works too).
+1. `asc.pick_segments(F)` or choose by ear; cut with `asc.export_segment(sess, t0, dur, "seg.wav")` (bit-exact, keeps the source PCM subtype) and make listenable previews with `asc.stereo_preview` (ffmpeg `-c copy` works too).
 2. `ambiscape speechgate SEGMENTS/`—every file must PASS.
-3. Convert to FLAC (`ffmpeg -i seg.wav -c:a flac seg.flac`), which is
-   lossless, half the size, and keeps all channels.
-4. Tag `ambisonic b-format ambix` (Freesound detects 4-channel B-format and
-   provides the binaural spatial player); one pack per location; coarse
-   geotags for home locations; CC licence chosen once for the series.
+3. Convert to FLAC (`ffmpeg -i seg.wav -c:a flac seg.flac`), which is lossless, half the size, and keeps all channels.
+4. Tag `ambisonic b-format ambix` (Freesound detects 4-channel B-format and provides the binaural spatial player); one pack per location; coarse geotags for home locations; CC licence chosen once for the series.
 
 ## Hand off to ambiviz
 
@@ -124,9 +109,7 @@ same descriptor set before cataloguing.
 pip install "ambiscape[viz]"
 ```
 
-Extract a short excerpt (above), then use ambiviz's `aem`, `anglegram`, or
-`directogram` on it directly, since the excerpt is exactly the "loadable
-file" ambiviz is built for.
+Extract a short excerpt (above), then use ambiviz's `aem`, `anglegram`, or `directogram` on it directly, since the excerpt is exactly the "loadable file" ambiviz is built for.
 
 ## Strike-level rhythm of bells (or any periodic source)
 
@@ -138,29 +121,22 @@ ambiscape rhythm  SESSION/               # sources, periods, phase, variation
 
 Interpreting `rhythm.json`:
 
-- one entry per source: its partials, cycle period, phase clusters
-  (strike positions within the cycle), azimuth;
-- `cycle`: per position—hit rate, timing SD, slow wander vs
-  cycle-to-cycle jitter, lag-1 autocorrelation. Shared wander across
-  positions = a common clock; independent scatter = free clapper/mechanism;
-- `crosstalk_suspects`: phase clusters that coincide with another source's
-  strikes. Verify with `rhythm.rise_spectrum`, where the artifact's rise
-  spectrum shows the *other* source's partials.
+- one entry per source: its partials, cycle period, phase clusters (strike positions within the cycle), azimuth;
+- `cycle`: per position—hit rate, timing SD, slow wander vs cycle-to-cycle jitter, lag-1 autocorrelation. Shared wander across positions = a common clock; independent scatter = free clapper/mechanism;
+- `crosstalk_suspects`: phase clusters that coincide with another source's strikes. Verify with `rhythm.rise_spectrum`, where the artefact's rise spectrum shows the *other* source's partials.
 
-Worked example: the Haarlem Damiaatjes case study
-([[Case Study Haarlem Damiaatjes]]).
+Worked example: [[Case Study Haarlem Damiaatjes]].
 
 ## Segment a machine's on/off states and fingerprint it
 
-New in v0.3.0 (`states` module); developed on the Haarlem-loft case study
-([[Case Study Haarlem Loft]]):
+Developed on the Haarlem-loft case study ([[Case Study Haarlem Loft]]):
 
 ```python
 from ambiscape import background, states
 
 lvl  = states.band_level(F, (250, 1000))          # the machine's band
-                                                  # (fridges/hissers: try (2000, 8000) —
-                                                  #  the Ghent fridge was invisible below 1 kHz)
+                                                  # (fridges/hissers: try (2000, 8000);
+                                                  #  compressor whine can be invisible below 1 kHz)
 segs = states.state_segments(lvl, min_dur_s=120)  # on/off + stability SD
 states.switch_points(segs)                        # who pressed the button when
 states.duty_cycle(segs)                           # fridge: ~24 min at ~50 %
@@ -172,14 +148,11 @@ fp = background.source_fingerprint(F, on_min, off_min)
 # fp["peaks"], fp["comb"]: stable tonal lines, blade-comb f0 candidate
 ```
 
-Then quantify what the machine hides with `background.masking_index`, and
-scan for schedule-bound soundmarks under/around it with
-`schedule.grid_scan` (e.g. a church clock at the 900 s grid).
+Then quantify what the machine hides with `background.masking_index`, and scan for schedule-bound soundmarks under/around it with `schedule.grid_scan` (e.g. a church clock at the 900 s grid).
 
 ## Read the grid frequency (ENF) from mains hum
 
-New in v0.4.0. Indoor recordings hum at 50 Hz + harmonics; the grid's
-actual frequency wanders ±tens of mHz and the recording logs it:
+Indoor recordings hum at 50 Hz + harmonics; the grid's actual frequency wanders ±tens of mHz and the recording logs it:
 
 ```python
 from ambiscape import enf
@@ -189,31 +162,20 @@ enf.enf_summary(tr)
 # harmonic_agreement_mhz ~1 => genuinely the grid, not a machine
 ```
 
-Beware impostors: a rotor just under synchronous speed puts a stable line
-at 49.7–49.9 Hz that looks like mains in coarse spectra. The grid line
-agrees across harmonics to ~1 mHz and stays inside ±50 mHz of 50.000; a
-mechanical line does neither. Forensic bonus: matched against public
-grid-frequency archives, the trace timestamps the recording to the second
-(cross-check for `clock_offset_s`).
+Beware impostors: a rotor just under synchronous speed puts a stable line at 49.7–49.9 Hz that looks like mains in coarse spectra. The grid line agrees across harmonics to ~1 mHz and stays inside ±50 mHz of 50.000; a mechanical line does neither. Forensic bonus: matched against public grid-frequency archives, the trace timestamps the recording to the second (cross-check for `clock_offset_s`).
 
 ## Report a multi-state session honestly
 
-New in v0.8.0. A pooled descriptor row averages states that never
-coexisted; split them:
+A pooled descriptor row averages states that never coexisted; split them:
 
 ```bash
 ambiscape resolve SESSION/ --by machine --band 250,1000   # on/off states
 ambiscape resolve SESSION/ --by diel   --night 22,6       # day/night
 ```
 
-`ambiscape analyze` already does this automatically for genuinely
-two-state sessions (writing `states.json` + a README table); the explicit
-command is for a specific band or day/night. Aggregate the states across a
-corpus with `ambiscape catalog CORPUS/ --states`.
+`ambiscape analyze` already does this automatically for genuinely two-state sessions (writing `states.json` + a README table); the explicit command is for a specific band or day/night. Aggregate the states across a corpus with `ambiscape catalog CORPUS/ --states`.
 
-Writes `analysis/states.json` with the full descriptor set per state. In
-Python, states can be any intervals (from a switch-off time, a schedule, or
-taxonomy annotations):
+Writes `analysis/states.json` with the full descriptor set per state. In Python, states can be any intervals (from a switch-off time, a schedule, or taxonomy annotations):
 
 ```python
 from ambiscape import resolve
@@ -221,13 +183,11 @@ res = resolve.resolve(F, {"night": [(t0, t_switchoff)],
                           "morning": [(t_switchoff, t_end)]})
 ```
 
-Keep the pooled row for the cross-session catalogue; use the states for
-interpretation.
+Keep the pooled row for the cross-session catalogue; use the states for interpretation.
 
 ## Rate a ventilation system in the HVAC idiom
 
-New in v0.5.0. Segment the machine's states, then rate each state's
-background octave spectrum:
+Segment the machine's states, then rate each state's background octave spectrum:
 
 ```python
 from ambiscape import iso, states
@@ -239,24 +199,18 @@ spec_on = iso.background_octaves_db({k: F[k][on_mask] for k in ("oct_pow",)},
 iso.room_criteria(spec_on)   # -> NR / NC / RC + rumble/hiss class
 ```
 
-Absolute ratings need `dbfs_to_dbspl` in `calibration.json`; without it
-the numbers compare rooms recorded with one recorder+gain setup only.
+Absolute ratings need `dbfs_to_dbspl` in `calibration.json`; without it the numbers compare rooms recorded with one recorder+gain setup only.
 
 ## Find and identify birds (biophony)
 
-New in v0.6.0. First the cache-based structural measures (whole corpus,
-no ML):
+First the cache-based structural measures (whole corpus, no ML):
 
 ```python
 from ambiscape import biophony
 biophony.summarize_biophony(F)   # narrowband/temporal/spatial descriptors
 ```
 
-Read them as a *combination*: biophony is narrowband and bursty (low
-`bird_temporal_entropy`) and from many elevated bearings (high
-`bird_directional_entropy` + `bird_above_horizon_fraction`). A steady
-machine tone is narrowband but fails the temporal and spatial tests, which
-is why the peak count alone does not separate them.
+Read them as a *combination*: biophony is narrowband and bursty (low `bird_temporal_entropy`) and from many elevated bearings (high `bird_directional_entropy` + `bird_above_horizon_fraction`). A steady machine tone is narrowband but fails the temporal and spatial tests, which is why the peak count alone does not separate them.
 
 Then species, only where birds are legible:
 
@@ -264,15 +218,11 @@ Then species, only where birds are legible:
 ambiscape birdnet SESSION/ --lat 52.38 --lon 4.64 --hifi-max-diffuse 0.75
 ```
 
-`--hifi-max-diffuse` skips masked windows (a running drone), so BirdNET
-runs on the hi-fi periods a switch-off exposes; `--lat/--lon` enable its
-location/season species filter.
+`--hifi-max-diffuse` skips masked windows (a running drone), so BirdNET runs on the hi-fi periods a switch-off exposes; `--lat/--lon` enable its location/season species filter.
 
 ## Fix a wrong recorder clock
 
-Recorder clocks drift. Calibrate against any event of known wall-clock
-time captured in the recording, such as a scheduled bell, a radio time
-signal, or a phone alarm:
+Recorder clocks drift. Calibrate against any event of known wall-clock time captured in the recording, such as a scheduled bell, a radio time signal, or a phone alarm:
 
 ```json
 // SESSION/calibration.json
@@ -280,10 +230,7 @@ signal, or a phone alarm:
  "method": "town bells end 21:30:00 sharp; last strike at file t=1266 s"}
 ```
 
-Positive = the clock was slow. Applied on `open_session`, so re-running
-`analyze`/`taxonomy`/`iso` re-labels every figure and report with
-corrected time. (Delete `analysis/features/*.npz` first, since cached
-features store the uncorrected start.)
+Positive = the clock was slow. Applied on `open_session`, so re-running `analyze`/`taxonomy`/`iso` re-labels every figure and report with corrected time. (Delete `analysis/features/*.npz` first, since cached features store the uncorrected start.)
 
 ## Extract a background bed (foreground removed)
 
@@ -293,15 +240,7 @@ ambiscape background SESSION/                 # keynote bed: ticking-type
 ambiscape background SESSION/ --margin-db 3   # strict continuous bed
 ```
 
-Caps every time-frequency cell at the recording's minimum-statistics
-background surface + margin, so chimes, speech, and doors flatten into the
-bed while the continuous floor passes untouched. Long recordings render in
-bounded memory (chunked). Read the margin as the Schafer layer boundary:
-~3 dB keeps only the continuous background, ~12 dB also keeps quiet
-iterative keynotes like a clock's tick. Note that loud passages are capped
-rather than reconstructed, since the true background masked beneath a
-chime is unrecoverable. Details: the
-[Background bed & excerpt guide](https://fourms.github.io/ambiscape/guide/background-render/).
+Caps every time-frequency cell at the recording's minimum-statistics background surface + margin, so chimes, speech, and doors flatten into the bed while the continuous floor passes untouched. Long recordings render in bounded memory (chunked). Read the margin as the Schafer layer boundary: ~3 dB keeps only the continuous background, ~12 dB also keeps quiet iterative keynotes like a clock's tick. Note that loud passages are capped rather than reconstructed, since the true background masked beneath a chime is unrecoverable. Details: the [background bed & excerpt guide](https://fourms.github.io/ambiscape/guide/background-render/).
 
 ## Cut a one-minute soundscape thumbnail
 
@@ -310,9 +249,7 @@ ambiscape analyze SESSION/                    # once, for the features
 ambiscape background SESSION/ --excerpt 60
 ```
 
-Exports the bit-exact original minute whose spectrum sits closest to
-the session's background profile with the fewest events, which gives you a
-compact, artifact-free summary of what the place sounds like. Batch a corpus:
+Exports the bit-exact original minute whose spectrum sits closest to the session's background profile with the fewest events—a compact, artefact-free summary of what the place sounds like. Batch a corpus:
 
 ```bash
 for d in CORPUS/*/; do
@@ -320,5 +257,4 @@ for d in CORPUS/*/; do
 done
 ```
 
-Both commands process the session's *first take*. For multi-device
-folders, point at single-file folders per device.
+Both commands process the session's *first take*. For multi-device folders, point at single-file folders per device. For a *loopable* prototype segment instead (installations, teaching), see `ambiscape loop` in the [loop guide](https://fourms.github.io/ambiscape/guide/loop/).
