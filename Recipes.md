@@ -185,6 +185,44 @@ res = resolve.resolve(F, {"night": [(t0, t_switchoff)],
 
 Keep the pooled row for the cross-session catalogue; use the states for interpretation.
 
+## Check whether an energy average is driven by a few frames
+
+Leq and LAeq are means of squared pressure, so the loudest frames of a span decide them. In a quiet room that is not a marginal effect: one slammed door can outweigh the hour of background it interrupts, and 0.02 % of the frames of a week-long recording can move its LAeq by several decibels while every percentile stays unchanged. Before quoting an energy average, find out which of the two it is describing.
+
+The cheap check is three numbers already in `summary.json` (and in the session README table):
+
+```bash
+jq '{laeq: .laeq_dbfs, trimmed: .laeq_trim5_dbfs, L50, L90, dyn: .dynamics_L10_L90}' \
+   SESSION/analysis/summary.json
+```
+
+`laeq_trim5_dbfs` is the same A-weighted energy mean with the loudest 5 % of frames discarded. A gap of a decibel or two is ordinary. A gap of many decibels—or an LAeq sitting 20 dB above L50—says the average is a report on a few moments, not on the span.
+
+To see how few, weigh the frames against each other and locate the loudest:
+
+```python
+import numpy as np
+from ambiscape import analysis
+
+la = F["fast_dba"]                             # 125 ms A-weighted frames
+p  = 10 ** (la / 10.0)
+order = np.argsort(p)[::-1]
+n_half = int(np.searchsorted(np.cumsum(p[order]) / p.sum(), 0.5)) + 1
+print(n_half, "frames =", 100 * n_half / p.size, "% carry half the energy")
+
+analysis.trimmed_leq(la, 5.0)                  # the average without the loudest 5 %
+F["t_fast"][order[:20]]                        # when the loudest frames happened
+la.max()                                       # a frame at 0 dBFS is clipped, not loud
+```
+
+A quiet room in which a fraction of a percent of frames carries half the energy is an event space, and its energy average is a statement about its events. Then:
+
+- **Report LAeq beside the trimmed level or a percentile**, never alone. Where they agree, one number will do; where they diverge, both belong in the table.
+- **Make L50, L90 and the dynamic range L10−L90 the primary descriptors** of a quiet space, with LAeq as the supporting figure. Day/night, weekday/weekend and room-to-room contrasts are stable on percentiles and can swing several decibels on energy means for reasons unrelated to the contrast.
+- **Listen to the loudest spans** returned above before interpreting them. Doors, dishes and handling noise are the room; frames pinned at full scale are the recorder running out of range and should be reported as clipping, with the trimmed level quoted in place of the raw one.
+- **Split the session** (`ambiscape resolve --by machine|diel`, or `resolve.resolve` on any intervals) so each average covers material that belongs together.
+- **Check `floor_suspect`** before leaning on L90, since a low percentile has the opposite failure mode: it can measure the recorder's self-noise rather than the room (see the [[Field Recording Protocol]]).
+
 ## Rate a ventilation system in the HVAC idiom
 
 Segment the machine's states, then rate each state's background octave spectrum:
