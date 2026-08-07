@@ -22,7 +22,38 @@ Recorders write B-format in either AmbiX (W,Y,Z,X) or FuMa (W,X,Y,Z). The differ
 
 Detection is mechanical; classification into Schaeffer's typo-morphology or Schafer's functional categories is a listening judgement. The `draft → listen/edit → taxonomy` workflow enforces that split: the machine proposes regimes, events, and hints (including AudioSet tags, explicitly framed as suggestions), and a human confirms or corrects. Final annotations are never auto-generated.
 
-One consequence: because `draft` writes `TODO` for facture and mass rather than guessing them, a half-annotated object is the normal state of a file between drafting and listening, not a broken one. `schaeffer_map` leaves such objects off the grid and counts them in the title. Leaving them off is the honest treatment rather than a convenience: placing them anywhere would mean inventing the very coordinates the annotator has deliberately withheld, and the count in the title keeps a partly-annotated map from being mistaken for a complete one.
+One consequence: a half-annotated object is the normal state of a file between drafting and listening, not a broken one. `schaeffer_map` leaves an object that lacks either coordinate off the grid and counts it in the title. Leaving it off is the honest treatment rather than a convenience: placing it anywhere would mean inventing the very coordinate the annotator has withheld, and the count in the title keeps a partly-annotated map from being mistaken for a complete one.
+
+## Keynotes and sound objects are different sizes of sound
+
+The two taxonomies do not merely ask different questions. They ask them of different lengths of sound, and a figure that ignores this produces a category error while looking perfectly well formed.
+
+Schafer's **keynote** is a level that persists: the ventilation bed, the refrigerator, the motorway a valley away. Minutes to hours of ground, heard as the condition of a place rather than as an event in it. Schaeffer's **objet sonore** is what attention holds whole in one act — in the *Traité* roughly half a second to five seconds. Below that there is a mark but no shape; above it, attention stops holding the whole and starts following a texture. Reduced listening is something done to one object at a time, which is why the horizon is where it is: it is the span of a single listening.
+
+So the typo-morphology grid — mass against facture — is a grid for objects. Asking it of a keynote asks of an eight-hour ventilation bed the question Schaeffer asks of a closing door, and the answer will be well formed and empty. The `facture` axis makes this plainest: an eight-hour bed is `unlimited` by arithmetic, not by hearing, and every long regime piles into one column for a reason that has nothing to do with how it sounds.
+
+ambiscape therefore builds the two figures from two different units. The Schafer timeline takes regimes and spans on the session clock. The Schaeffer map takes detected events — the 125 ms fast level rising 8 dB above its running background — filtered to the object window of 0.2–8 s and typed on both axes from each object's own spectral and temporal signature. Neither figure borrows the other's unit, and the map shows no regimes at all.
+
+### A worked example
+
+One day from node 2 of the SINS domestic corpus, a single living room recorded continuously:
+
+| | count |
+|---|---|
+| steady-state level regimes (keynote candidates) | 62 |
+| detected events | 15 863 |
+| events longer than 8 s — not sound objects | 81 |
+| sound objects placed on the plane | 15 782 |
+
+Under the old arrangement the map showed the 62. It was a legible figure, and it was answering the wrong question: those 62 rows are the day's *grounds*, and their proper home is the timeline, where a bed's extent and its relation to the household's day can actually be read. What the map now shows is the day's 15 782 objects, and all sixteen cells of the grid are occupied. The facture axis is dominated by held sound — about 84% sustained against 12% impulse, 4% iteration and 1% excentric — which is a finding about a living room rather than an artefact of the unit, since impulses and iterations are now separately counted instead of being absent by construction. The mass axis spreads: 37% tonic, 32% tonic-complex, 22% noise, 9% complex. Colouring the same figure by the household's activity log then shows which regions of the plane an activity fills — in this room, dishwashing in the noise row and television across the sustained column at every mass — which is a statement about how a domestic day sounds, and one the regime map could not make.
+
+Seven days of that room give about 115 000 objects. At that density the scatter is subsampled, stratified so no occupied cell disappears, and the count printed in each cell always comes from the full census.
+
+### No ground truth, and saying so
+
+The object typings are machine-drafted proposals and the caption says so. This is not modesty. Neither the public domestic corpora nor, as far as we know, any other open collection carries object-level annotation to score them against: SINS ships activity labels, which run for minutes and describe what the household was doing, not what any one sound *is*. An activity label is an order of magnitude coarser than an object, so it can say what was going on around a sound object but never confirm its mass or its facture.
+
+Every threshold in the two rules is a named module constant and every object carries the numbers behind both readings, so a proposal can always be traced to what produced it and disagreed with specifically. That is what the toolbox can offer in place of a validation score: a legible proposal, and the material to overrule it by listening.
 
 ## Ethics-driven deposit format
 
