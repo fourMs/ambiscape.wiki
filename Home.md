@@ -8,6 +8,7 @@ ambiscape is a toolbox for analysing soundscapes—sonic ambiences—from any re
 | User guide, command overview, API reference | [Documentation site](https://fourms.github.io/ambiscape/) |
 | How to record in the field | [[Field Recording Protocol]] |
 | Step-by-step task walkthroughs | [[Recipes]] |
+| Reading a whole building with several recorders | [[Multi Recorder Networks]] |
 | Why the toolbox works the way it does, and open directions | [[Design Decisions]] |
 | A worked field validation (bells, rhythm) | [[Case Study Haarlem Damiaatjes]] |
 | A worked long-form case study (machine states, executable report) | [[Case Study Haarlem Loft]] |
