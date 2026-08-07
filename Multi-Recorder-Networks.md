@@ -41,3 +41,16 @@ The three compose: `spatial` on the hub session shows which direction the coupli
 - **Nodes can be cheap.** The coupling analysis reads only each node's cached level stream, so plain mono recorders serve as nodes; ambisonic nodes add their spatial views on top.
 - **Cheap nodes need the floor check.** Inexpensive recorders put their self-noise exactly where A-weighting listens; check `floor_suspect` in each node's summary before trusting its background levels (see the [[Field Recording Protocol]]).
 - **Coupling rides on activity envelopes,** not wavefronts: events audible in several rooms, at the seconds scale. A silent building yields an honest empty graph, so record across periods with activity.
+
+## Validating direction estimates against annotated data
+
+The `doavalidate` command compares ambiscape's energy-based direction
+estimates with human-labelled ground truth in DCASE STARSS-format
+datasets (first-order ambisonic clips with frame-wise event and
+direction-of-arrival annotations). It reports circular angular-error
+statistics with a per-class breakdown and an error-rose figure, excluding
+multi-source frames since an energy estimate points at the mixture. This
+is the bridge between the toolbox's interpretable direction measures and
+externally annotated corpora: run it before trusting azimuth-based
+figures from any new recording rig. See the `starss` guide page in the
+documentation for the file formats.
