@@ -42,6 +42,48 @@ The three compose: `spatial` on the hub session shows which direction the coupli
 - **Cheap nodes need the floor check.** Inexpensive recorders put their self-noise exactly where A-weighting listens; check `floor_suspect` in each node's summary before trusting its background levels (see the [[Field Recording Protocol]]).
 - **Coupling rides on activity envelopes,** not wavefronts: events audible in several rooms, at the seconds scale. A silent building yields an honest empty graph, so record across periods with activity.
 
+## Uncalibrated nodes: which room is loudest?
+
+A network of cheap recorders answers *how strongly rooms couple* without
+any calibration, because coupling is a correlation and a correlation does
+not care about gain. Asking **which room is loudest** is a different
+question, and it is the one that gain ruins.
+
+`xnode_day_matrix`, `xnode_floor`, `xnode_gain_offsets`, `xnode_loudest`
+and `xnode_figure` build a day heatmap plus a loudest-room strip from each
+node's full-day level stream. Two rules keep the strip honest: a node is
+marked only where it beats every other node by a real margin (3 dB by
+default) and where its own level clears its own noise floor. Bins meeting
+neither stay blank, which is the correct rendering of a quiet night in
+which no room is meaningfully the loudest.
+
+**The trap, and it is worth stating plainly because we fell into it.** The
+heatmap shows each node as dB above *that node's own day median*, which is
+right for display: uncalibrated rows are unreadable side by side otherwise.
+It is wrong for ranking. The largest such value belongs to the node whose
+day departs furthest from its own baseline — the *peakiest* node, which can
+be the quietest one in the building. On a four-node domestic day, one node
+took 110 of 113 marked bins while having the lowest noise floor of the four
+and the lowest daily median on six of seven days. It won by construction.
+Rank on level; keep the normalisation for the picture.
+
+**A calibration the deployment supplies itself.** Nodes in one building
+hear the same diffuse field when nobody is home, so their measured noise
+floors should agree, and the spread between them estimates per-node gain.
+`xnode_gain_offsets` returns those offsets from the floors; subtract them
+and absolute levels become comparable. The hours when the building is
+empty are what make the occupied hours comparable, which is a good reason
+not to trim the vacant nights out of a deployment.
+
+Two cautions. Measure the floors *without* the `floor_suspect` adjustment,
+which is a deliberate handicap for the floor rule and would charge a
+suspect node 3 dB of gain it does not have. And the estimate conflates
+gain with position: a node in a genuinely quieter corner also shows a
+lower floor, and will be credited with gain it does not have. Separating
+the two needs a source every node hears — a hand clap in the hall at the
+start of the deployment costs nothing and settles it — or the assumption
+that an empty building is diffuse enough for position not to matter.
+
 ## Validating direction estimates against annotated data
 
 The `doavalidate` command compares ambiscape's energy-based direction
