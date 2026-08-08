@@ -40,7 +40,7 @@ x, fs = asc.read_span(sess, t0=CLAP_TIME - 2, dur=6)
 print(asc.decay_time(x[:, 0], fs))   # {band: (T60, dynamic_range_dB)}
 ```
 
-Trust bands with ≥ 30 dB dynamic range where T20/T30-style fits agree. Remember the field rule: 5 s of stillness around the clap. For a deliberate measurement with far more dynamic range (plus STI, IACC, and auralisation), use the swept-sine chain: `ambiscape sweep`, play and record it, then `ambiscape impulse recording.wav`.
+Trust bands with ≥ 30 dB dynamic range where T20/T30-style fits agree. Remember the field rule: 5 s of stillness around the clap. For a deliberate measurement with far more dynamic range (plus STI, IACC, and auralisation), use the swept-sine chain: `ambiscape sweep`, play and record it, then `ambiscape impulse recording.wav`. With a binaural (ear-signal) IR, `impulse` also reports **IACC_E3** — the mean of the 500/1k/2k octave bands, which is what concert-hall studies publish. Compare rooms against that literature using IACC_E3, never the broadband IACC: they are different quantities.
 
 ## Analyse a contributed corpus (files ≠ sessions)
 

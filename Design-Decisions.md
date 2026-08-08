@@ -121,6 +121,15 @@ The 1 Hz level/centroid/band-fraction TSV (the StillStanding365 deposit schema) 
 
 Descriptors follow ISO 1996 conventions (Leq, LAeq, percentile levels); psychoacoustic indicators follow ISO 12913-3; Method-A questionnaire responses (ISO 12913-2) project onto the 12913-3 circumplex via `ambiscape survey`; calibration is a single documented offset. Consumer recorders are not Class-1 chains, so the honest claim is *"ISO 12913-informed"*. The standards serve as a shared vocabulary rather than as a conformance badge.
 
+## IACC: the modulus is the standard, the sign is the diagnostic
+
+ISO 3382-1 defines IACC as the maximum of the *modulus* of the interaural cross-correlation over ±1 ms, so `iacc_early` taking the absolute value is conformance, not deviation. (An earlier note in these pages and in the guide claimed the opposite; it was wrong and is corrected.)
+
+Two consequences shaped `iacc_e3` (0.28.0):
+
+- **Bands, not broadband.** The concert-hall literature reports IACC_E3, the mean of the 500, 1000 and 2000 Hz octave bands. A broadband figure is a different quantity that low-frequency content moves around, so any comparison against published hall values has to use `iacc_e3`. `iacc_early` stays for continuity, but it is the wrong number to put next to a hall.
+- **The sign is kept anyway.** The modulus discards exactly one thing: ears receiving anti-phase sound score near 1, indistinguishable from ears hearing the same signal. `iacc_signed` records the signed correlation at the reported lag so that case is recoverable. It is a diagnostic, not an ISO quantity, and the CLI only mentions it above a 0.5 floor — the sign of a near-zero peak is noise, and decorrelated ears would otherwise be flagged anti-phase on every band.
+
 ## Open directions
 
 - **An environmental-rhythm metric.** A defensible single figure (or small vector) built from envelope power spectra at minute-to-hour scales, duty cycles, and state-alternation periods. The ingredients exist (the `modulation` profile, mechanical envelope periodicity, the source decomposition); a way of combining them into one honest figure does not yet. As much a research question as a feature.
