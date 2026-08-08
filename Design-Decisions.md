@@ -55,6 +55,64 @@ The object typings are machine-drafted proposals and the caption says so. This i
 
 Every threshold in the two rules is a named module constant and every object carries the numbers behind both readings, so a proposal can always be traced to what produced it and disagreed with specifically. That is what the toolbox can offer in place of a validation score: a legible proposal, and the material to overrule it by listening.
 
+## A descriptor states the window it needs
+
+Every descriptor has an observation window below which it is unstable or
+undefined, and the toolbox now refuses to pretend otherwise. The acoustic
+complexity index averages over 300-second chunks, so on a 30-second clip it
+had no chunk to average and returned `0.0` — a confident-looking number no
+measurement produced, and the number every clip corpus in the field
+yields. It now returns nothing at all.
+
+The windows live in one place, `ambiscape.timescales`, and everything reads
+from there: the guard inside `analyze`, the `ambiscape timescales` command
+and its figure, and the validity section of a deposit report. Writing the
+numbers twice is how they drift.
+
+Each window records whether it was **measured** or **asserted**. Some were
+established on real material; others are honest judgement — machine
+periodicity "needs hours" rests on its not having converged by six minutes,
+which is weaker than a measurement. Ten of the windows are asserted, and
+the figure hatches them so a reader can see which parts of the picture are
+evidence. An asserted bound should not harden into a measured one by
+repetition.
+
+## Measure the crossing, not only the states
+
+State segmentation finds the steady conditions a room passes through. For a
+long time nothing described the boundary between them, and the boundary is
+what anyone in the room notices: a refrigerator does not fade in, it
+strikes and subsides into a hum that is then ignored for eleven minutes.
+
+Two consequences followed. Event detection looks for level *rising* above a
+background, which is a good definition of an arrival and no definition of a
+departure — so every machine that stopped was invisible, even though
+indoors the ending is often the louder event. And a fridge and a slow fade
+can reach the same level while being nothing alike; only the crossing time
+tells them apart.
+
+So `detect_cessations` finds departures and `transition_profile` describes
+each boundary's step, abruptness and settling. Attention is captured by
+change rather than by level, and roughly half the changes in an occupied
+room are departures.
+
+## Keep the numbers behind the label
+
+Typing a sound object as impulsive, sustained or iterative throws away the
+measurements that produced the type. `object_profile` keeps them — attack,
+decay, temporal centroid, crest, iteration rate and strength — because two
+objects can share a facture and differ audibly, and any comparison needs
+the numbers rather than the label.
+
+The temporal centroid earns its place by putting impulsive and sustained on
+a continuous axis instead of in categories: an impulse lands near 0.04 and
+a held sound near 0.49.
+
+These are also the descriptors that let the toolbox say anything at all
+about a short clip. Before them, every windowed descriptor was invalid on a
+six-second recording, which is exactly the length most corpus material
+arrives in.
+
 ## Ethics-driven deposit format
 
 The 1 Hz level/centroid/band-fraction TSV (the StillStanding365 deposit schema) is below speech timescales and hence publishable where raw audio from private spaces is not: one number per second cannot carry a word, let alone a sentence. Adopting it as an export target means every corpus using ambiscape has an open-data layer by default—a good outcome to get out of a privacy constraint. The `speechgate` command (silero-vad) mechanises the check for the excerpts that *are* published as audio.
