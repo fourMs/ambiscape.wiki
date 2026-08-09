@@ -121,6 +121,37 @@ The 1 Hz level/centroid/band-fraction TSV (the StillStanding365 deposit schema) 
 
 Descriptors follow ISO 1996 conventions (Leq, LAeq, percentile levels); psychoacoustic indicators follow ISO 12913-3; Method-A questionnaire responses (ISO 12913-2) project onto the 12913-3 circumplex via `ambiscape survey`; calibration is a single documented offset. Consumer recorders are not Class-1 chains, so the honest claim is *"ISO 12913-informed"*. The standards serve as a shared vocabulary rather than as a conformance badge.
 
+## An indicator that normalises a node against itself is blind in one direction
+
+Four times in one corpus, the same failure: a property of the instrument
+read as a property of the room.
+
+1. **L90** — the top octaves of a quiet room are the recorder's own hiss, so
+   an A-weighted L90 measures the microphone. Caught by `floor_suspicion`.
+2. **The speech gate** — silero applies a fixed threshold to whatever level
+   arrives, so seven uncalibrated nodes returned a factor of 2.4 difference
+   on the same conversations, and it read as two acoustic zones in one room.
+   Fixed in 0.29.0 by normalising the detector's input.
+3. **The loudest-room strip** — a node whose self-noise sits above its own
+   estimated floor reads as permanently in activity, and takes the award
+   whenever the real rooms fall quiet.
+4. **A quiet bedroom** — stationary self-noise for most of a week looks
+   exactly like a dead channel, and was diagnosed as one. It was a working
+   microphone in a room that is empty or asleep.
+
+The pattern is not that self-normalisation is wrong; it is the only thing
+available when instruments are uncalibrated. The pattern is that it cannot
+distinguish *quiet room*, *insensitive microphone*, *broken microphone* and
+*empty room* — four different things that all present as "little above this
+node's own floor".
+
+What breaks the tie is a second measure of a different kind. `floor_suspicion`
+uses time (a real floor breathes, self-noise does not). `floor_occupancy`
+uses proportion (how much of the session sits at that floor). Neither is a
+calibration, and neither pretends to be; together they say which of the four
+you are looking at. When adding an indicator that normalises per instrument,
+add the companion that says what the normalisation is hiding.
+
 ## A noise floor must be measured, never manufactured
 
 `ir_metrics` prepends half a second of digital silence when an IR's peak
