@@ -121,6 +121,37 @@ The 1 Hz level/centroid/band-fraction TSV (the StillStanding365 deposit schema) 
 
 Descriptors follow ISO 1996 conventions (Leq, LAeq, percentile levels); psychoacoustic indicators follow ISO 12913-3; Method-A questionnaire responses (ISO 12913-2) project onto the 12913-3 circumplex via `ambiscape survey`; calibration is a single documented offset. Consumer recorders are not Class-1 chains, so the honest claim is *"ISO 12913-informed"*. The standards serve as a shared vocabulary rather than as a conformance badge.
 
+## A fix validated only against a synthetic is not validated
+
+Written down because it nearly shipped. A node in the SINS network was
+reported to be sweeping the loudest-room award on quiet nights, its
+stationary self-noise reading as permanent activity. A third rule was added
+to `xnode_loudest` to disqualify a node whose levels never depart from its
+own median; a synthetic was built to reproduce the described failure; the
+rule passed, the existing tests caught two design errors along the way, and
+it was committed.
+
+Run against the corpus that motivated it, it changed **nothing**: 135
+awarded bins before and after, identically distributed. The premise was
+wrong. The node does not win at night — it wins mornings and afternoons,
+with a real 6.2 dB median clearance above its own floor, and its wins
+correlate weakly (r = 0.37) with the annotated hours when that room is
+actually in use. Whether those awards are wrong at all is an open question.
+
+The rule was withdrawn before release. Two habits follow:
+
+- **A synthetic built from a description tests the description, not the
+  world.** It will pass whenever the description is self-consistent,
+  including when it is false.
+- **Run the fix against the data that motivated it, and compare the output
+  before and after.** "The tests pass" and "the behaviour changed" are
+  different claims, and only the second one is evidence that a fix does
+  anything.
+
+The corollary for a toolbox: a rule whose stated justification turns out to
+be wrong should be removed even if it is harmless, because its docstring is
+now a false claim about the world, and someone will believe it.
+
 ## An indicator that normalises a node against itself is blind in one direction
 
 Four times in one corpus, the same failure: a property of the instrument
