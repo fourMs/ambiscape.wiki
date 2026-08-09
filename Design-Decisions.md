@@ -121,6 +121,29 @@ The 1 Hz level/centroid/band-fraction TSV (the StillStanding365 deposit schema) 
 
 Descriptors follow ISO 1996 conventions (Leq, LAeq, percentile levels); psychoacoustic indicators follow ISO 12913-3; Method-A questionnaire responses (ISO 12913-2) project onto the 12913-3 circumplex via `ambiscape survey`; calibration is a single documented offset. Consumer recorders are not Class-1 chains, so the honest claim is *"ISO 12913-informed"*. The standards serve as a shared vocabulary rather than as a conformance badge.
 
+## A noise floor must be measured, never manufactured
+
+`ir_metrics` prepends half a second of digital silence when an IR's peak
+sits near the start of the buffer, because the decay estimator needs samples
+before the peak to find a floor in. Until 0.28.1 it then measured the floor
+*on that padding*, which is exactly zero — so a trimmed archive IR with a
+real 45 dB noise floor reported **173 dB** of dynamic range.
+
+The damage was not the wrong number but what it unlocked. Dynamic range is
+the guard that decides whether T20 and T30 may be fitted at all; at 173 dB
+every guard passes, so the fixed-range extrapolations ran happily over
+noise. A safeguard fed a fabricated input is worse than no safeguard,
+because it reports confidence.
+
+`decay_metrics` now takes `pre_roll`, and where the pre-roll is
+manufactured it reads the floor from the quietest part of the decay itself.
+That is a measurement of something that exists. Trimmed IRs measured before
+0.28.1 should be regenerated; IRs with genuine pre-roll were never affected.
+
+The general rule this leaves: when a function pads, resamples or otherwise
+invents input so an estimator can run, nothing downstream may treat the
+invented part as data. Say so in the signature, as `pre_roll` does.
+
 ## IACC: the modulus is the standard, the sign is the diagnostic
 
 ISO 3382-1 defines IACC as the maximum of the *modulus* of the interaural cross-correlation over ±1 ms, so `iacc_early` taking the absolute value is conformance, not deviation. (An earlier note in these pages and in the guide claimed the opposite; it was wrong and is corrected.)
