@@ -30,6 +30,10 @@ ambiscape applies them per take via `calibration.json` in the session folder:
 
 Keys that match no session file trigger a warning, since a typo would otherwise silently misalign exactly the multi-device analysis this exists for. Field-side prevention beats both: clap once while all devices roll (see [[Field Recording Protocol]]).
 
+**A high correlation peak is not proof the alignment is right.** Aligning against a GoPro's proxy `.LRV` instead of the full `.360` reproduced the full file's offset exactly on three days out of four; on the fourth it was 60 s out, with a peak standing 50× above the correlation median — no threshold on `peak` would have caught it. What caught it was the signal: cut the window at the predicted position and look for the transient you aligned on. A real clap window shows 25–45 dB between the 20 ms after the onset and the 20 ms before it; the mis-aligned one showed −4 dB, i.e. room tone. Since the check costs one short decode, make it the gate and treat `peak` as a hint. The general lesson, if you take one: **a method's confidence in itself is not evidence — verify against the thing being measured.**
+
+(The proxy is ~60× faster to read, which is why it is tempting. Use it to propose an offset, then confirm on the real file.)
+
 ## What ambiscape ingests directly
 
 Session folders accept camera containers, not just WAVs: `.mp4 .mov .m4a … .insv .lrv .glv .360` decode on ingest via ffmpeg. Two behaviours matter for 360 cameras:
