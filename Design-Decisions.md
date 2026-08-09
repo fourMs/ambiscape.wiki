@@ -128,18 +128,28 @@ camera is the device with full coverage and the dedicated recorder is the
 one with gaps.
 
 Seven days where a GoPro MAX and a Zoom H3-VR recorded the same room and the
-same clap, aligned and verified before comparison, at 1 kHz:
+same clap, aligned and verified before comparison, at 1 kHz, reading the
+camera's **4-channel PCM ambisonic** track:
 
-| | camera − recorder (median) | recorder median |
-|---|---|---|
-| **T60** | **−0.01 s** | 0.41 s |
-| EDT | **+0.24 s** | 0.34 s |
-| C50 | **−5.5 dB** | 8.2 dB |
+| | camera − recorder (median) |
+|---|---|
+| **T60** | **−0.01 s** |
+| EDT | **+0.18 s** |
+| C50 | **−2.9 dB** |
 
 Reverberation time survives the substitution almost exactly. The early field
-does not: the camera reports a slower early decay and a room 5.5 dB less
-clear than it is, which is what its own gain and noise processing does to the
-tail of a decay.
+does not: the camera reports a slower early decay and a room about 3 dB less
+clear than it is.
+
+**Read the right track, or you will overstate the difference.** A `.360`
+carries both a processed stereo AAC mix and a 4-channel PCM ambisonic stream,
+and ffmpeg hands you the stereo one by default. The first version of this
+entry reported EDT +0.24 s and C50 −5.5 dB, measured on the stereo mix
+without noticing the other stream existed — so about half the apparent
+clarity deficit was the convenience track rather than the camera. The small
+`.LRV` proxy carries only the stereo mix, which also kills the tempting
+shortcut of running ambisonic analysis off the 162 MB proxy instead of the
+3.8 GB original.
 
 **What follows for our other studies.** Where coverage is the constraint, a
 camera-derived T60 is sound and worth having. A camera-derived C50, D50, EDT
