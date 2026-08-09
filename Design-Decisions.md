@@ -121,6 +121,47 @@ The 1 Hz level/centroid/band-fraction TSV (the StillStanding365 deposit schema) 
 
 Descriptors follow ISO 1996 conventions (Leq, LAeq, percentile levels); psychoacoustic indicators follow ISO 12913-3; Method-A questionnaire responses (ISO 12913-2) project onto the 12913-3 circumplex via `ambiscape survey`; calibration is a single documented offset. Consumer recorders are not Class-1 chains, so the honest claim is *"ISO 12913-informed"*. The standards serve as a shared vocabulary rather than as a conformance badge.
 
+## Camera audio substitutes for a recorder on T60, and on nothing else
+
+A practical result with wide reach, because in most of our deployments the
+camera is the device with full coverage and the dedicated recorder is the
+one with gaps.
+
+Seven days where a GoPro MAX and a Zoom H3-VR recorded the same room and the
+same clap, aligned and verified before comparison, at 1 kHz:
+
+| | camera − recorder (median) | recorder median |
+|---|---|---|
+| **T60** | **−0.01 s** | 0.41 s |
+| EDT | **+0.24 s** | 0.34 s |
+| C50 | **−5.5 dB** | 8.2 dB |
+
+Reverberation time survives the substitution almost exactly. The early field
+does not: the camera reports a slower early decay and a room 5.5 dB less
+clear than it is, which is what its own gain and noise processing does to the
+tail of a decay.
+
+**What follows for our other studies.** Where coverage is the constraint, a
+camera-derived T60 is sound and worth having. A camera-derived C50, D50, EDT
+or STI is not, and should not be pooled with recorder-derived values in one
+distribution. This was measured on one camera model whose processing is
+undocumented and can change with firmware, so it is a licence to use T60
+from *this* camera after checking, not a general result about cameras.
+
+**Two method points, both learned the hard way.**
+
+*Do not pair recordings by timestamp.* The two recorders here are
+unsynchronised — that is what the claps are for — and the measured offsets
+ran from −51 s to +14 s. Timestamp pairing compares different events on most
+days and yields a comparison of two rooms rather than of two instruments.
+
+*Do not verify a pair by waveform correlation.* The camera's coding and gain
+processing change the waveform of the same clap: correlation peaks of
+0.03–0.14 on every day tried, which reads as "these are different events"
+and is wrong. The **level envelope** survives the processing and aligns
+cleanly — peak 0.41 standing 34× above the median on a test day. Align on
+the envelope, then verify the peak is sharp before comparing anything.
+
 ## A fix validated only against a synthetic is not validated
 
 Written down because it nearly shipped. A node in the SINS network was
