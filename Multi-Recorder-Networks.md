@@ -96,6 +96,31 @@ no cycling it reports `steady_source_unresolved`, which is not a claim that a
 constant source exists but a statement that one cannot be ruled out by level
 alone — and would be sitting inside the reported self-noise.
 
+## A node with no rhythm has nothing in it
+
+The sharpest health check for a network needs no calibration at all: **ask
+what ever changes.** Self-noise is stationary; every real source turns over
+eventually — a fridge in tens of minutes, a plant in hours, a household in a
+day, heating across a season.
+
+```python
+analysis.dominant_cycles(level_db, dt=10.0, min_period_s=120, max_period_s=4*3600)
+```
+
+On the SINS network this split the deployment in one pass: the living room and
+the kitchen both carry a **62-minute cycle**, and the four noise-dominated
+nodes are stationary at every scale asked about. Two rooms agreeing on the same
+period is itself the evidence — a building system heard from two places.
+
+Two cautions. **The instrument has a rhythm too**: a converter warms and cools
+with the building, so a dead channel shows a clean 24-hour cycle. A diurnal
+rhythm with nothing faster underneath it is an instrument breathing, which is
+what `cycle_profile`'s `diurnal_only` reports. And **anomaly is the complement
+of rhythm, not a substitute for it** — an outlier detector run on a kitchen
+flags the fridge thirty times a day, because every start is a step change. Find
+the cycle first, subtract what the room usually does at that phase, and treat
+what survives as the anomaly (`cycle_residual`).
+
 ## Uncalibrated nodes: which room is loudest?
 
 A network of cheap recorders answers *how strongly rooms couple* without
