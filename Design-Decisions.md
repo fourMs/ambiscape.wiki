@@ -127,19 +127,30 @@ A practical result with wide reach, because in most of our deployments the
 camera is the device with full coverage and the dedicated recorder is the
 one with gaps.
 
-Seven days where a GoPro MAX and a Zoom H3-VR recorded the same room and the
-same clap, aligned and verified before comparison, at 1 kHz, reading the
-camera's **4-channel PCM ambisonic** track:
+A full year in which a GoPro MAX and a Zoom H3-VR recorded the same room and
+the same clap — 408 paired events, aligned and verified before comparison, at
+1 kHz, reading the camera's **4-channel PCM ambisonic** track:
 
-| | camera − recorder (median) |
-|---|---|
-| **T60** | **−0.01 s** |
-| EDT | **+0.18 s** |
-| C50 | **−2.9 dB** |
+| | camera − recorder | 95 % limits of agreement |
+|---|---|---|
+| **T60** | **+0.03 s** | −0.39 to +0.40 s |
+| EDT | **+0.31 s** | |
+| C50 | **−4.0 dB** | |
 
-Reverberation time survives the substitution almost exactly. The early field
-does not: the camera reports a slower early decay and a room about 3 dB less
-clear than it is.
+Reverberation time survives the substitution in the median almost exactly. The
+early field does not: the camera reports a slower early decay and a room about
+4 dB less clear than it is.
+
+**But read the limits, not the median.** The camera is unbiased and
+*imprecise*: 0.8 s of spread against a median room of half a second, so a
+distribution of T60 from camera audio lands where the recorder's would while
+any single measurement may be far out. Use it to populate a distribution, not
+to certify a room.
+
+*(Superseded twice: first the seven-day figures here, which came from windows
+cut at an alignment rather than at the transient; then the numbers themselves,
+recomputed under 0.33.0 after the decay estimator was found to integrate past
+the noise knee.)*
 
 **Read the right track, or you will overstate the difference.** A `.360`
 carries both a processed stereo AAC mix and a 4-channel PCM ambisonic stream,
