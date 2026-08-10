@@ -107,10 +107,16 @@ day, heating across a season.
 analysis.dominant_cycles(level_db, dt=10.0, min_period_s=120, max_period_s=4*3600)
 ```
 
-On the SINS network this split the deployment in one pass: the living room and
-the kitchen both carry a **62-minute cycle**, and the four noise-dominated
-nodes are stationary at every scale asked about. Two rooms agreeing on the same
-period is itself the evidence — a building system heard from two places.
+On the SINS network this split the deployment in one pass: on the day measured,
+the living room and the kitchen independently show a **62-minute cycle**, and
+the floor-dominated nodes are stationary at every scale asked about. Two rooms
+agreeing on the same period is good evidence — for that day.
+
+**Check persistence before you generalise.** That cycle did not hold across the
+week: of six 24-hour windows only one carried it, and six-hour windows gave
+periods scattered from 30 to 60 minutes. A period found in one window is a
+finding about that window, which is the same scale confusion this whole page is
+about.
 
 Three cautions. **This is validated for machinery, not yet for daily cycles** —
 on six days of real data it returned a 48-hour harmonic rather than the 24-hour
