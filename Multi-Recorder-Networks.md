@@ -80,10 +80,21 @@ Two things to carry into any deployment:
   18 % at any hour. That is a far better health check than any single level,
   and it needs no calibration.
 
-One limitation, worth stating in any report: **a source that never stops is
-measured as floor.** Ventilation, a fridge, traffic hum — anything present in
-every frame has no quiet moment for minimum statistics to find, so it is
-subtracted away as though it were the recorder.
+**A fridge is not noise.** The floor correction alone will subtract any source
+that is steady for longer than its window, which for a ventilation plant or a
+fridge is exactly backwards — those are usually what the network was deployed
+to study. `analysis.steady_sources` separates them by the property that
+matters: **machinery turns off, self-noise does not.** Tracking the floor over
+minutes absorbs a running machine; tracking it over hours does not, because the
+off-phase falls inside the window, and the difference is the machine with its
+duty cycle. On the SINS network this splits cleanly — the living-room and
+kitchen nodes carry a cycling source 6.3 and 7.7 dB above their floor, and the
+dead channel carries none.
+
+Run it before trusting a floor in any room with machinery in it. Where it finds
+no cycling it reports `steady_source_unresolved`, which is not a claim that a
+constant source exists but a statement that one cannot be ruled out by level
+alone — and would be sitting inside the reported self-noise.
 
 ## Uncalibrated nodes: which room is loudest?
 
