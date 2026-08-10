@@ -42,6 +42,49 @@ The three compose: `spatial` on the hub session shows which direction the coupli
 - **Cheap nodes need the floor check.** Inexpensive recorders put their self-noise exactly where A-weighting listens; check `floor_suspect` in each node's summary before trusting its background levels (see the [[Field Recording Protocol]]).
 - **Coupling rides on activity envelopes,** not wavefronts: events audible in several rooms, at the seconds scale. A silent building yields an honest empty graph, so record across periods with activity.
 
+## Every level is the room plus the recorder
+
+Across a network this is the error that keeps recurring, because it never
+looks like an error. Each node reports `P = S + N`, and the nodes have
+different `N`. Comparing their levels compares their electronics as much as
+their rooms — which is how this project produced a loudest-room rule that
+ranked floor depth, a speech comparison that ranked sensitivity, a dead-channel
+verdict on a quiet bedroom, and a daily rhythm that was a converter warming up.
+Four separate findings, one cause.
+
+Since 0.31.0:
+
+```python
+sig_db, floor_db, ok = analysis.floor_corrected_level(fast_dba, dt=0.125)
+analysis.summarize_floor_corrected(sig_db, ok)
+# {'level_db': -37.8, 'coverage': 0.32, ...}   a level you can use
+# {'level_db': None, 'coverage': 0.05, ...}    a node that cannot be measured
+```
+
+The floor is tracked over time, not fixed per node; the subtraction happens in
+power; and frames with nothing above the floor are censored and counted rather
+than clamped. **`coverage` is the part that matters for a network.** A node
+reading a plausible 6.6 dB below the living room, which anyone would happily
+write a sentence about, cleared its own floor on 5 % of frames — the raw
+number invited a comparison the data could not support and said nothing about
+it. Now the aggregate declines instead.
+
+Two things to carry into any deployment:
+
+- **Do not clamp sub-floor frames to zero and average the rest.** That turns a
+  bias in level into a bias in *sampling*: the survivors are the loud ones, so
+  a quiet span reports as loud. It made a living room's midday read quieter
+  than its night.
+- **Coverage per hour tells you when a node is usable at all.** A live living
+  room runs 85–90 % through the evening; a floor-dominated node never exceeds
+  18 % at any hour. That is a far better health check than any single level,
+  and it needs no calibration.
+
+One limitation, worth stating in any report: **a source that never stops is
+measured as floor.** Ventilation, a fridge, traffic hum — anything present in
+every frame has no quiet moment for minimum statistics to find, so it is
+subtracted away as though it were the recorder.
+
 ## Uncalibrated nodes: which room is loudest?
 
 A network of cheap recorders answers *how strongly rooms couple* without
