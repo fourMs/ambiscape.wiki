@@ -89,7 +89,7 @@ minutes absorbs a running machine; tracking it over hours does not, because the
 off-phase falls inside the window, and the difference is the machine with its
 duty cycle. On the SINS network this splits cleanly — the living-room and
 kitchen nodes carry a cycling source 6.3 and 7.7 dB above their floor, and the
-dead channel carries none.
+floor-dominated nodes carry none.
 
 Run it before trusting a floor in any room with machinery in it. Where it finds
 no cycling it reports `steady_source_unresolved`, which is not a claim that a
@@ -115,9 +115,11 @@ period is itself the evidence — a building system heard from two places.
 Three cautions. **This is validated for machinery, not yet for daily cycles** —
 on six days of real data it returned a 48-hour harmonic rather than the 24-hour
 fundamental, so use a by-hour test for anything circadian. **The instrument has
-a rhythm too**: a converter warms and cools with the building, so a dead channel
-varies across the day, peaking at midday where a household peaks in the
-evening. A diurnal
+a rhythm too**: a converter warms and cools with the building, so a node that
+spends its week at its own floor varies across the day, peaking at **midday**
+where a household peaks in the **evening**. That midday/evening split is the
+most legible way to tell a room from a sensor in an uncalibrated array, and it
+needs no calibration to read. A diurnal
 rhythm with nothing faster underneath it is an instrument breathing, which is
 what `cycle_profile`'s `diurnal_only` reports. And **anomaly is the complement
 of rhythm, not a substitute for it** — an outlier detector run on a kitchen
