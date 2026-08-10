@@ -57,12 +57,15 @@ sixth is real rather than error — an object already moving when struck, or an
 action out of frame, has no visible beginning.
 
 So the lead is a property of the *action*, and neither modality carries it
-alone: it exists only in the pair. Two design notes follow. Give both series
+alone: it exists only in the pair. Three design notes follow. Give both series
 the same onset rule, applied to each one's own range, or the number partly
-measures the difference between pixel units and acoustic energy. And keep
-motion where motion is computed — `onset_lead` takes series, not files,
-precisely so this stays a seam rather than one toolbox reimplementing the
-other.
+measures the difference between pixel units and acoustic energy. Keep motion
+where motion is computed — `onset_lead` takes series, not files, precisely so
+this stays a seam rather than one toolbox reimplementing the other. And read
+`lead_s` rather than the two onset times it returns beside it: at the default
+`rise` those sit early, because a quarter of a series' range is reached by an
+action's own handling noises before the sound arrives. Pass `rise=0.75` when
+an onset *time* is what is wanted.
 
 ## What ambiscape ingests directly
 

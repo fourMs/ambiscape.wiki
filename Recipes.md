@@ -137,9 +137,16 @@ from ambiscape import background, states
 lvl  = states.band_level(F, (250, 1000))          # the machine's band
                                                   # (fridges/hissers: try (2000, 8000);
                                                   #  compressor whine can be invisible below 1 kHz)
-segs = states.state_segments(lvl, min_dur_s=120)  # on/off + stability SD
+
+sep = states.bimodal_separation(lvl)              # are there two states at all?
+if not sep["bimodal"]:                            # a faint machine one room away
+    raise SystemExit(f"one mode only, {sep['separation_db']} dB apart")
+
+segs = states.state_segments(lvl, thresh_db=sep["threshold_db"], min_dur_s=120)
 states.switch_points(segs)                        # who pressed the button when
 states.duty_cycle(segs)                           # fridge: ~24 min at ~50 %
+states.cycle_series(segs)                         # on-time and period per cycle,
+                                                  # which a duty fraction hides
 
 on_min  = ...   # boolean minute masks from the segments
 off_min = ...

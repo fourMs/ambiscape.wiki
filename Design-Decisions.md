@@ -270,7 +270,7 @@ invented part as data. Say so in the signature, as `pre_roll` does.
 
 ## IACC: the modulus is the standard, the sign is the diagnostic
 
-ISO 3382-1 defines IACC as the maximum of the *modulus* of the interaural cross-correlation over ±1 ms, so `iacc_early` taking the absolute value is conformance, not deviation. (An earlier note in these pages and in the guide claimed the opposite; it was wrong and is corrected.)
+ISO 3382-1 defines IACC as the maximum of the *modulus* of the interaural cross-correlation over ±1 ms, so `iacc_early` taking the absolute value is conformance, not deviation.
 
 Two consequences shaped `iacc_e3` (0.28.0):
 
