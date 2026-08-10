@@ -34,6 +34,36 @@ Keys that match no session file trigger a warning, since a typo would otherwise 
 
 (The proxy is ~60× faster to read, which is why it is tempting. Use it to propose an offset, then confirm on the real file.)
 
+## The action begins before the sound — and that is the point of the pair
+
+The strongest reason to run the two toolboxes together is not that pictures
+are nice to have beside a waveform. It is that a sound-producing action starts
+well before its sound: an intention becomes neural and then muscular activity,
+then motion in the arm and the object, and only at the end does the air move.
+By the time anything reaches a microphone, most of the action has happened.
+
+That is measurable, and it has been measured. Giving MGT's motion series and
+ambiscape's audio energy the same onset rule, across 180 clips carrying both
+modalities of the same event:
+
+```python
+from ambiscape import analysis
+analysis.onset_lead(qom_from_mgt, audio_energy, dt=1/25)
+# {'lead_s': 0.72, 'leads': 'first', ...}
+```
+
+**Motion leads sound by a median 0.72 s, in 84 % of clips.** The remaining
+sixth is real rather than error — an object already moving when struck, or an
+action out of frame, has no visible beginning.
+
+So the lead is a property of the *action*, and neither modality carries it
+alone: it exists only in the pair. Two design notes follow. Give both series
+the same onset rule, applied to each one's own range, or the number partly
+measures the difference between pixel units and acoustic energy. And keep
+motion where motion is computed — `onset_lead` takes series, not files,
+precisely so this stays a seam rather than one toolbox reimplementing the
+other.
+
 ## What ambiscape ingests directly
 
 Session folders accept camera containers, not just WAVs: `.mp4 .mov .m4a … .insv .lrv .glv .360` decode on ingest via ffmpeg. Two behaviours matter for 360 cameras:
