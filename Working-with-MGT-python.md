@@ -57,15 +57,34 @@ sixth is real rather than error — an object already moving when struck, or an
 action out of frame, has no visible beginning.
 
 So the lead is a property of the *action*, and neither modality carries it
-alone: it exists only in the pair. Three design notes follow. Give both series
-the same onset rule, applied to each one's own range, or the number partly
-measures the difference between pixel units and acoustic energy. Keep motion
-where motion is computed — `onset_lead` takes series, not files, precisely so
-this stays a seam rather than one toolbox reimplementing the other. And read
-`lead_s` rather than the two onset times it returns beside it: at the default
-`rise` those sit early, because a quarter of a series' range is reached by an
-action's own handling noises before the sound arrives. Pass `rise=0.75` when
-an onset *time* is what is wanted.
+alone: it exists only in the pair. Two design notes follow, and one caution
+that replaces a third.
+
+Keep motion where motion is computed — `onset_lead` takes series, not files,
+precisely so this stays a seam rather than one toolbox reimplementing the
+other. And read `lead_s` rather than the two onset times it returns beside it,
+which are the more fragile quantity.
+
+**The caution.** This page used to advise giving both series the same onset
+rule, and passing `rise=0.75` whenever an onset *time* was wanted. The first
+is what makes a lead comparable at all, and it is also the difficulty: one
+fraction applied to two modalities is wrong for at least one of them. The
+0.75 figure was measured on *audio*, where a low fraction fires on the noise
+floor. On motion it is wrong in the other direction — checked against onsets
+marked by eye from video frames, `0.10` and `0.25` land within a median
+0.06 s of what a viewer calls the beginning, while `0.50` and `0.75` are late
+on every clip checked, by a median 0.46 s and 0.66 s. Motion has a genuinely
+still lead-in that a high fraction sits through until the movement is already
+large.
+
+So the bias does not simply cancel in the subtraction; how much of it survives
+depends on the two series having similar shapes, and on this material they do
+not. Prefer a fraction validated against the modality it is applied to, and
+where two are used, say plainly that the lead is a difference between two
+differently-defined onsets. Note also that the rule's high end is `s.max()`,
+one frame setting the crossing level for a whole series: varying only `rise`
+between 0.20 and 0.30 across 365 clips moves the onset more than half a second
+on 31 of them.
 
 ## What ambiscape ingests directly
 
