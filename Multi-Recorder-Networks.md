@@ -120,25 +120,26 @@ about.
 
 Three cautions. **This is validated for machinery, not yet for daily cycles** —
 on six days of real data it returned a 48-hour harmonic rather than the 24-hour
-fundamental, so use a by-hour test for anything circadian. **The midday/evening split is real; the explanation for it was not tested,
-and one half of it is now withdrawn.** Two nodes in this deployment do peak at
-midday where the household peaks in the evening, and that split is still the
-most legible way to separate two populations of node without calibration. What
-was asserted on top of it — that the midday peak is a converter warming with
-the building, and therefore that *a diurnal rhythm with nothing faster
-underneath it is an instrument breathing* — does not survive being measured.
-Run over the whole week at 10 s across all twelve nodes (2026-08-13), the seven
-**living-room** nodes are the ones returning a circadian cycle with nothing
-faster underneath, and the four nodes that genuinely sit near their own floor
-return nothing at all: stationary at every scale. The signature the rule
-attributed to an instrument belongs, here, to the busiest rooms in the flat.
+fundamental, so use a by-hour test for anything circadian. **The instrument has a rhythm too**: a converter warms and cools with the
+building, so a node that spends its week at its own floor varies across the
+day, peaking at **midday** where a household peaks in the **evening**. That
+midday/evening split is the most legible way to tell a room from a sensor in an
+uncalibrated array, and it needs no calibration to read. The evidence is
+strong: node 9 in this deployment is a dead channel, hears nothing at all, and
+still swings 10.7 dB with the clock, peaking 12:00--14:00; node 10's hourly
+profile correlates with it at r = 0.97.
 
-Report 18 of the Sound Spaces series reaches the midday population from the
-other side and attributes it to the room rather than the electronics — a
-bedroom warming and cooling with the sun and the building — and is explicit
-that this is an inference from phase and amplitude rather than a temperature
-measurement. Treat `cycle_profile`'s `diurnal_only` as a description of a
-shape, not as a verdict on what produced it. And **anomaly is the complement
+**But do not read that split off `cycle_profile`.** Run over the whole week at
+10 s across all twelve nodes (2026-08-13), it returns *stationary at every
+scale* for the four floor-dominated nodes --- including the two just described,
+which demonstrably swing 7.8 to 10.7 dB daily --- and returns a circadian cycle
+with nothing faster underneath for all seven **living-room** nodes. It misses
+the cycles that are there and reports the supposed instrument signature on the
+busiest rooms in the flat. Use the by-hour test for this, as the caution above
+already says for periods; `diurnal_only` describes a shape and does not
+attribute it.
+
+And **anomaly is the complement
 of rhythm, not a substitute for it** — an outlier detector run on a kitchen
 flags the fridge thirty times a day, because every start is a step change. Find
 the cycle first, subtract what the room usually does at that phase, and treat
