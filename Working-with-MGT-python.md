@@ -65,23 +65,27 @@ precisely so this stays a seam rather than one toolbox reimplementing the
 other. And read `lead_s` rather than the two onset times it returns beside it,
 which are the more fragile quantity.
 
-**The caution.** This page used to advise giving both series the same onset
-rule, and passing `rise=0.75` whenever an onset *time* was wanted. The first
-is what makes a lead comparable at all, and it is also the difficulty: one
-fraction applied to two modalities is wrong for at least one of them. The
-0.75 figure was measured on *audio*, where a low fraction fires on the noise
-floor. On motion it is wrong in the other direction — checked against onsets
-marked by eye from video frames, `0.10` and `0.25` land within a median
-0.06 s of what a viewer calls the beginning, while `0.50` and `0.75` are late
-on every clip checked, by a median 0.46 s and 0.66 s. Motion has a genuinely
-still lead-in that a high fraction sits through until the movement is already
-large.
+**The caution.** This page used to advise passing `rise=0.75` whenever an
+onset *time* was wanted. Do not, for a motion series: checked against onsets
+marked by eye from video frames, blind to the computed values, `0.10` and
+`0.25` land within a median 0.06 s of what a viewer calls the beginning, while
+`0.50` and `0.75` are late on every clip checked, by a median 0.46 s and
+0.66 s. Motion has a genuinely still lead-in that a high fraction sits through
+until the movement is already large.
 
-So the bias does not simply cancel in the subtraction; how much of it survives
-depends on the two series having similar shapes, and on this material they do
-not. Prefer a fraction validated against the modality it is applied to, and
-where two are used, say plainly that the lead is a difference between two
-differently-defined onsets. Note also that the rule's high end is `s.max()`,
+**And do not treat 0.75 as established for audio either.** The figure usually
+given for it — landing within 0.01 s where 0.25 lands 1.78 s early — compares
+the rule against *another algorithmic onset*, `series_onset` at 0.25 on a
+linear energy series, and not against anyone's ear. The two passes also used
+different representations, dB against linear energy, on which the same fraction
+lands tens of frames apart; the apparent agreement was substantially two
+mismatches cancelling. Nobody has yet marked an acoustic onset on this corpus
+by hand.
+
+So one fraction applied to both modalities is wrong for at least one of them,
+and the fix is not simply to use two: only the motion fraction has a person
+behind it. Until the audio side is marked, prefer the symmetric default, quote
+what it costs, and do not publish a figure that turns on the audio fraction. Note also that the rule's high end is `s.max()`,
 one frame setting the crossing level for a whole series: varying only `rise`
 between 0.20 and 0.30 across 365 clips moves the onset more than half a second
 on 31 of them.
