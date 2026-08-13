@@ -124,10 +124,14 @@ fundamental, so use a by-hour test for anything circadian. **The instrument has 
 building, so a node that spends its week at its own floor varies across the
 day, peaking at **midday** where a household peaks in the **evening**. That
 midday/evening split is the most legible way to tell a room from a sensor in an
-uncalibrated array, and it needs no calibration to read. The evidence is
-strong: node 9 in this deployment is a dead channel, hears nothing at all, and
-still swings 10.7 dB with the clock, peaking 12:00--14:00; node 10's hourly
-profile correlates with it at r = 0.97.
+uncalibrated array, and it needs no calibration to read. The support for it: node 9 in this deployment is the least sensitive
+instrument in the flat, in a bedroom nobody enters by day, and sits on its own
+noise floor for the great majority of the week; its hourly profile still swings
+10.7 dB, peaking at 14:00, and node 10's correlates with it at r = 0.97. Read
+that as an inference, not a proof --- node 9 is *not* a dead channel, a call
+this project made and retracted, since it separates activity classes by 31.6 dB
+--- so the thermal explanation rests on the at-floor fraction and the phase
+rather than on the node hearing nothing.
 
 **But do not read that split off `cycle_profile`.** Run over the whole week at
 10 s across all twelve nodes (2026-08-13), it returns *stationary at every
