@@ -245,6 +245,22 @@ calibration, and neither pretends to be; together they say which of the four
 you are looking at. When adding an indicator that normalises per instrument,
 add the companion that says what the normalisation is hiding.
 
+**Where `floor_suspicion`'s threshold comes from, and what it therefore cannot
+be used for.** The 1.5 dB default was chosen from the SINS corpus. That makes
+it a reasonable default and an invalid witness about SINS: flagging that corpus
+with a threshold derived from it is a check that cannot fail. Anyone concluding
+something about SINS needs evidence that does not pass through this function.
+
+The justification was also originally written from one living room and
+generalised too far. Re-measured across all 84 node-sessions on 2026-08-13, the
+median spread per octave band is 5.17, 4.54, 2.76, 2.96, 1.85, 1.54, 0.51,
+0.34, 0.29 dB from 32 Hz to 8 kHz. The claim that "every band below 1 kHz
+varies by 2.4--5.3 dB" holds for that room and not for the corpus, where 500 Hz
+and 1 kHz sit at 1.85 and 1.54. What the corpus does support is the separation
+above `hf_min_hz`, where the flaggable bands sit at 0.29--0.51 dB against the
+1.5 dB threshold. The check is correspondingly conservative at 2 kHz, whose
+95th percentile of 1.67 dB escapes flagging in a minority of sessions.
+
 ## A noise floor must be measured, never manufactured
 
 `ir_metrics` prepends half a second of digital silence when an IR's peak
