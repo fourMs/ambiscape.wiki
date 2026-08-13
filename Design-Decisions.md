@@ -293,6 +293,50 @@ Two consequences shaped `iacc_e3` (0.28.0):
 - **Bands, not broadband.** The concert-hall literature reports IACC_E3, the mean of the 500, 1000 and 2000 Hz octave bands. A broadband figure is a different quantity that low-frequency content moves around, so any comparison against published hall values has to use `iacc_e3`. `iacc_early` stays for continuity, but it is the wrong number to put next to a hall.
 - **The sign is kept anyway.** The modulus discards exactly one thing: ears receiving anti-phase sound score near 1, indistinguishable from ears hearing the same signal. `iacc_signed` records the signed correlation at the reported lag so that case is recoverable. It is a diagnostic, not an ISO quantity, and the CLI only mentions it above a 0.5 floor — the sign of a near-zero peak is noise, and decorrelated ears would otherwise be flagged anti-phase on every band.
 
+## A bearing is fixed to something, and the audio cannot say to what
+
+Added 2026-08-13, from a year of daily recordings made on a recorder that travelled with its owner.
+
+An ambisonic decode gives a direction of arrival in the recorder's own frame. That is the only frame the audio knows about. Where the recorder sits on a shelf, its frame and the room's frame are the same thing and the direction describes the room. Where the recorder is worn, carried, or bolted into a vehicle, the two frames come apart, and every directional descriptor in the toolbox quietly changes what it is about.
+
+The case that made this concrete: a body-worn first-order recorder used once a day for a year, across seven kinds of place — corridors, living rooms, an auditorium, a train. Its loudest bearing had a circular concentration of 0.813 in the recorder's own frame against 0.268 in compass coordinates, chance for that many days being 0.058. The seven kinds of place had mean bearings only 18 degrees apart. A corridor, a lecture hall and a moving train do not share an acoustic geometry, so a measurement that returns one bearing in all of them is measuring the rig.
+
+Three things make this usable rather than anecdotal.
+
+- **The positive control.** The wearer's own sway axis, put through the same test, gave 0.490 against 0.194. Without a control, a test that answers "the rig" cannot be told apart from a method that answers "the rig" whatever it is fed, and that difference is the whole result.
+- **The decode does not rescue it.** These recordings had also been decoded with the wrong channel convention. Re-decoding correctly softened the numbers to 0.393 against 0.144 and widened the group spread to 45 degrees, in a physically sensible order. So a wrong decode makes this worse and is not the cause of it. Ask the frame question before interpreting any bearing; no decode answers it.
+- **The chance floor is worth quoting.** The resultant of n uniformly random angles is about `1/sqrt(n)`. Any R below that means nothing, and R values from short records look impressive until they are put beside it.
+
+`spatial.frame_reference_test` (0.42.0) is this test: bearings, headings, an optional control, and back come the two concentrations, their ratio, the chance floor, and a label. `azimuth_organization` and `directional_entropy` now name the limit in their own docstrings, because "how many directions does this place sound from" is the claim that fails first.
+
+## A reflection is not a rotation, and a rotation search cannot see one
+
+Added 2026-08-13.
+
+Invert an ambisonic microphone and it writes Y inverted; the horizontal bearing `atan2(Y, X)` becomes `atan2(-Y, X)`, which is the mirror image of the plane, not a rotation of it. Two consequences, and the second is the dangerous one.
+
+- **Rotation-invariant statistics are not reflection-invariant, and the standard advice hides that.** The Jammalamadaka–SenGupta circular correlation is invariant under rotations of either variable, which is why `entrain.directional_correlation` can compare a microphone frame with a sensor frame without aligning them. Mirroring one series flips the coefficient's sign and leaves its magnitude untouched, exactly and to machine precision. The usual advice to judge coupling by |rho| therefore puts the blind spot precisely where a handedness error lands.
+- **A search over rotations reports nothing rather than reporting a problem.** Where a method aligns two angular quantities by trying offsets, a reflection is not in the set being searched. The search returns a poor best fit, indistinguishable from no relationship at all, and three hypotheses about the apparatus can be tested before anyone asks whether the geometry has a handedness.
+
+This generalises past ambisonics: whenever a method searches rotations or lags to align two angular quantities, ask whether the geometry could have introduced a handedness change, and settle it from the rig — how the microphone was mounted, what the recorder already compensated for — rather than from the statistic.
+
+In the case above the mirror turned out not to apply: the recorder had been set to its upside-down mode, so what it wrote to disk was already orientation-corrected, and flipping it again would have inverted a field that was upright. Tested over 90 days, the mirrored profile was worse on every measure (median r −0.058 against −0.023). A strong hypothesis, a cheap test, a clean refutation. The test cost an afternoon, and believing either answer without it would have cost the result.
+
+## The maximum over an alignment search is positive by construction
+
+Added 2026-08-13.
+
+A correlation reported as "the best over all shifts" is not a correlation. It is the largest of however many draws the search took, so it grows with the number of alignments tried and with how smooth the two series are, and it comes out positive whether or not anything is there.
+
+Measured: the best of 72 circular shifts, comparing one day's sound-direction profile against the same day's movement profile, had a median of 0.494 across a year. Run on deliberately mismatched pairs — one day's sound against another day's movement — the same statistic scored higher, 0.599. It was measuring how smooth the curves were. Three separate hypotheses about the apparatus were tested before the statistic itself was questioned, and all three were wrong.
+
+Two rules:
+
+- **A best-over-alignments figure means nothing until the same search has been run on pairs known not to belong together.** What is quotable is the difference between the two, never the maximum on its own.
+- **Prefer the statistic that needs no such caveat.** The unshifted correlation on the same data had a median of +0.003 and was positive on 50 per cent of 353 days: no effect, stated plainly, with nothing to correct for.
+
+In ambiscape the circular shifts in `entrain._shift_p` are a null distribution and never an answer, and the docstring now says so, because the distance between the two uses is a single line of code.
+
 ## Open directions
 
 - **An environmental-rhythm metric.** A defensible single figure (or small vector) built from envelope power spectra at minute-to-hour scales, duty cycles, and state-alternation periods. The ingredients exist (the `modulation` profile, mechanical envelope periodicity, the source decomposition); a way of combining them into one honest figure does not yet. As much a research question as a feature.

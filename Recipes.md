@@ -31,6 +31,29 @@ sess = asc.open_session("FOLDER")
 
 No tags? Compute an azimuth histogram: a distribution hugging 0°/180° across varied content means the horizontal decode is getting a vertical channel, so the map is wrong.
 
+That histogram catches a gross error and nothing subtler. A wrong convention does not produce noise; it produces a bearing series that is smooth, plausible and wrong, and nothing downstream will object to it. Two independent re-decodes of one year of the same recordings differed by a median of about 48 degrees per day and gave year-long directional concentrations of 0.815 and 0.393 — same audio, same nominal convention, both series entirely presentable — and which of them was faithful to the field the microphone saw was never settled. A decode is not validated by producing a sensible-looking result. Validate it against something outside the file: a source at a known bearing, a pass-by whose direction of travel you know, or an independent heading (below).
+
+Orientation is a separate question from channel order and needs the same treatment. A recorder inverted, or set to its upside-down mode and then "corrected" a second time, mirrors the horizontal plane. A mirror is not a rotation, so no alignment search over offsets will find it — the search reports a poor fit rather than a fault.
+
+## Ask whether a bearing belongs to the room or to the recorder
+
+Before interpreting any directional descriptor, and before worrying about the decode:
+
+```python
+from ambiscape import spatial
+
+spatial.frame_reference_test(
+    bearing_deg,           # one per session or window, as the recorder reported it
+    heading_deg,           # where the recorder's nose pointed in the world
+    control_deg=other_deg, # a positive control, in the same rig frame
+)
+# {'R_rig': 0.81, 'R_world': 0.27, 'ratio': 3.0, 'R_chance': 0.06, 'frame': 'rig'}
+```
+
+`'rig'` means the quantity is a property of the recorder and will read the same in every room it visits; `'world'` means a real direction out there and a recorder that happened to turn. `R_chance` is `1/sqrt(n)`, the resultant of that many random angles — below it nothing has been shown. Pass the control: without one, `'rig'` cannot be told apart from a method that answers `'rig'` whatever it is given.
+
+This applies to any recorder that travels with its subject — worn, carried, or in a vehicle — and no correction to the decode changes the answer.
+
 ## T60 from a clap
 
 ```python
@@ -169,6 +192,8 @@ enf.enf_summary(tr)
 # harmonic_agreement_mhz ~1 => genuinely the grid, not a machine
 ```
 
+Do not read `coverage` as a location proxy. It is tempting — mains hum means mains nearby, so more hum should mean more indoors — and it does not work. Over 365 daily recordings in seven kinds of place the group medians ran 0.590 to 0.475, a range of 0.115 against a within-group interquartile width of 0.260, with Kruskal–Wallis at H = 3.7, p = 0.72; outdoor and semi-open ranked sixth of seven, in among the indoor groups. The measurement itself was healthy over the same year (the grid recovered on 364 of 365 days at a median 49.9913 Hz), which is what makes it the durable kind of error: a good measurement of the wrong thing. Coverage tracks the recording — gain, wind, the recorder's own floor — and it is a fraction of windows clearing a threshold, so two coverages compare only where `win_s`, `step_s` and `min_rise_db` all match.
+
 Beware impostors: a rotor just under synchronous speed puts a stable line at 49.7–49.9 Hz that looks like mains in coarse spectra. The grid line agrees across harmonics to ~1 mHz and stays inside ±50 mHz of 50.000; a mechanical line does neither. Forensic bonus: matched against public grid-frequency archives, the trace timestamps the recording to the second (cross-check for `clock_offset_s`).
 
 ## Report a multi-state session honestly
@@ -264,6 +289,13 @@ ambiscape birdnet SESSION/ --lat 52.38 --lon 4.64 --hifi-max-diffuse 0.75
 ```
 
 `--hifi-max-diffuse` skips masked windows (a running drone), so BirdNET runs on the hi-fi periods a switch-off exposes; `--lat/--lon` enable its location/season species filter.
+
+Then validate the list, because none of the above makes it a list of findings. Two checks that cost minutes:
+
+- **Read the rate, not the entry.** A regionally unremarkable species becomes an artefact at an implausible rate. In one corpus a Long-eared Owl appeared in 24 of 37 sessions — 65 per cent, in daylight, in a city, across spring and summer. Owls do live there; they are not in 24 different places in the middle of the day.
+- **Check the calendar against the range.** The same list held a Common Swift in October, and swifts leave Norway by the end of August. One detection out of season disqualifies itself on a fact nothing acoustic can rescue.
+
+And run a control rather than raising the threshold: the same settings, the same recorder, over recordings that certainly contain no birds, then report what the control removed instead of quietly reporting the remainder. Include *quiet* controls. The obvious story is that a classifier manufactures low-frequency species out of machinery — a corridor returned eight Great Bitterns at up to 0.87 confidence, and bitterns boom where ventilation plant lives. It is one route and not the route. In the owl corpus the association ran the other way: median mechanical index 0.066 where the owl appeared against 0.292 where it did not, a factor of 4.5 at Mann–Whitney p = 0.00039. Those false detections lived in the quiet, where a low noise floor lets faint and ambiguous material through.
 
 ## Fix a wrong recorder clock
 
