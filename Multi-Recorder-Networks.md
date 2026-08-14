@@ -149,6 +149,29 @@ flags the fridge thirty times a day, because every start is a step change. Find
 the cycle first, subtract what the room usually does at that phase, and treat
 what survives as the anomaly (`cycle_residual`).
 
+## The one measure that needs no calibration
+
+Everything else on this page works around uncalibrated nodes. `near_source_index`
+sidesteps them: it is inter-channel coherence, a ratio between two channels of
+one device, so that device's gain divides out. It takes no geometry, so it works
+on arrays whose capsule spacing was never documented — average over every pair
+and assume nothing about which channel is where.
+
+On the SINS corpus a single fixed threshold, with no per-node tuning, separates
+loud activity from an empty room at 95.5 % across twelve uncalibrated nodes. No
+level statistic on that deployment comes close.
+
+**It is not occupancy.** Over 749 labelled minutes, a television playing to an
+empty room scores higher than any class with a person in it (0.717 against
+0.678 for a vacuum cleaner), and a person working quietly scores 0.365 against
+0.247 for an empty room. What it detects is a near *sound source*: a
+loudspeaker is one and a silent person is not. Build a presence detector on it
+and it will report an empty room with the radio on.
+
+Keep the band below the array's spatial aliasing limit, `c / 2d`. Under about
+2 kHz is safe for capsules a few centimetres apart; a band that is too high
+collapses towards zero for every input alike.
+
 ## Uncalibrated nodes: which room is loudest?
 
 A network of cheap recorders answers *how strongly rooms couple* without
