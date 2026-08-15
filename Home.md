@@ -28,3 +28,13 @@ Separate packages with separate release cycles, built to be used together and sh
 | [Musical Gestures Toolbox](https://github.com/fourMs/MGT-python) (`musicalgestures`) | video and audio: motiongrams, videograms, motion analysis from ordinary video | [wiki](https://github.com/fourMs/MGT-python/wiki) |
 | [musiscape](https://github.com/fourMs/musiscape) | music collections: comparing many tracks and albums | [wiki](https://github.com/fourMs/musiscape/wiki) |
 | [micromotion](https://github.com/fourMs/micromotion) | human micromotion: quantity of motion from markers, accelerometers, belts and force plates | [wiki](https://github.com/fourMs/micromotion/wiki) |
+
+
+## Citing ambiscape
+
+The package is archived on Zenodo. Cite the CONCEPT DOI, which always resolves to the newest
+version: [10.5281/zenodo.21948997](https://doi.org/10.5281/zenodo.21948997).
+
+Where the exact behaviour matters, name the version you ran as well — version 0.42.0 is
+[10.5281/zenodo.21948998](https://doi.org/10.5281/zenodo.21948998). `CITATION.cff` in the
+repository carries the same information in machine-readable form.
