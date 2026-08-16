@@ -21,12 +21,14 @@ ambiscape is developed in the [AMBIENT project](https://www.uio.no/ritmo/english
 
 ## The other fourMs toolboxes
 
-Separate packages with separate release cycles, built to be used together and sharing several implementations, so that the same measure computed in two of them agrees.
+Separate packages with separate release cycles. Each runs on its own, and ambiscape imports none of them. Where a measure appears in more than one it has a single owner, so the same measure computed in two of them agrees; circular statistics belong to `micromotion`.
+
+Where they hand audio to one another they do it as files, named with a leading `YYYYMMDD_HHMMSS` wall-clock stamp so the receiving toolbox can place the material on a real clock. `io.export_segment` writes that stamp, and `open_session` reads it.
 
 | Toolbox | What it is for | Docs |
 |---|---|---|
 | [Musical Gestures Toolbox](https://github.com/fourMs/MGT-python) (`musicalgestures`) | video and audio: motiongrams, videograms, motion analysis from ordinary video | [wiki](https://github.com/fourMs/MGT-python/wiki) |
-| [musiscape](https://github.com/fourMs/musiscape) | music collections: comparing many tracks and albums | [wiki](https://github.com/fourMs/musiscape/wiki) |
+| [musiscape](https://github.com/fourMs/musiscape) | music collections and long music recordings: comparing many tracks, and finding the songs inside a concert | [wiki](https://github.com/fourMs/musiscape/wiki) |
 | [micromotion](https://github.com/fourMs/micromotion) | human micromotion: quantity of motion from markers, accelerometers, belts and force plates | [wiki](https://github.com/fourMs/micromotion/wiki) |
 
 
@@ -35,6 +37,6 @@ Separate packages with separate release cycles, built to be used together and sh
 The package is archived on Zenodo. Cite the CONCEPT DOI, which always resolves to the newest
 version: [10.5281/zenodo.21948997](https://doi.org/10.5281/zenodo.21948997).
 
-Where the exact behaviour matters, name the version you ran as well — version 0.42.0 is
-[10.5281/zenodo.21948998](https://doi.org/10.5281/zenodo.21948998). `CITATION.cff` in the
-repository carries the same information in machine-readable form.
+Where the exact behaviour matters, add the version you ran; every release has its own DOI, listed
+on the Zenodo record. `CITATION.cff` in the repository carries the same information in
+machine-readable form.

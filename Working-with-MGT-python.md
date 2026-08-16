@@ -6,6 +6,8 @@ The MGT-side version of this page is [Working with ambiscape](https://github.com
 
 1. **ambiscape never imports MGT.** The core stays numpy/scipy/soundfile-light so that it runs in course CI and on thin machines; the single crossing point sits on MGT's side, behind an optional extra: `pip install "musicalgestures[soundscape]"`.
 2. **One time contract.** A recording's start time comes from a filename stamp (`YYYYMMDD_HHMMSS` / `YYMMDD_HHMMSS`, identical regexes in both toolboxes), a BWF `bext` chunk (ambiscape), or file mtime (last resort). Feature series carry their absolute start, so audio and motion join on the wall clock with a plain `merge_asof`.
+
+   The contract binds what each toolbox *writes*, not only what it reads. `io.export_segment` names its output with the excerpt's wall clock, so a folder of exports re-opens as a session on the clock it was cut from; without that, mtime is the only fallback left and it dates a segment to whenever it was written.
 3. **Namespaced summaries.** One `analysis/summary.json` per session: ambiscape's descriptors, `vis_*` keys from `ambiscape vision --merge`, and `mot_*` keys folded in by MGT's `merge_into_summary()`. No second dialect.
 
 ## Multi-device sessions: measure with MGT, apply in ambiscape
