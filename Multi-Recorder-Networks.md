@@ -120,12 +120,12 @@ about.
 
 Three cautions. **This is validated for machinery, not yet for daily cycles** —
 on six days of real data it returned a 48-hour harmonic rather than the 24-hour
-fundamental, so use a by-hour test for anything circadian. **The instrument has a rhythm too**: a converter warms and cools with the
+fundamental, so use a by-hour test for anything circadian. **The recorder has a rhythm too**: a converter warms and cools with the
 building, so a node that spends its week at its own floor varies across the
 day, peaking at **midday** where a household peaks in the **evening**. That
 midday/evening split is the most legible way to tell a room from a sensor in an
 uncalibrated array, and it needs no calibration to read. The support for it: node 9 in this deployment is the least sensitive
-instrument in the flat, in a bedroom nobody enters by day, and sits on its own
+recorder in the flat, in a bedroom nobody enters by day, and sits on its own
 noise floor for the great majority of the week; its hourly profile still swings
 10.7 dB, peaking at 14:00, and node 10's correlates with it at r = 0.97. Read
 that as an inference, not a proof --- node 9 is *not* a dead channel, a call
@@ -138,7 +138,7 @@ rather than on the node hearing nothing.
 scale* for the four floor-dominated nodes --- including the two just described,
 which demonstrably swing 7.8 to 10.7 dB daily --- and returns a circadian cycle
 with nothing faster underneath for all seven **living-room** nodes. It misses
-the cycles that are there and reports the supposed instrument signature on the
+the cycles that are there and reports the supposed recorder signature on the
 busiest rooms in the flat. Use the by-hour test for this, as the caution above
 already says for periods; `diurnal_only` describes a shape and does not
 attribute it.

@@ -216,7 +216,7 @@ now a false claim about the world, and someone will believe it.
 
 ## An indicator that normalises a node against itself is blind in one direction
 
-Four times in one corpus, the same failure: a property of the instrument
+Four times in one corpus, the same failure: a property of the recorder
 read as a property of the room.
 
 1. **L90** — the top octaves of a quiet room are the recorder's own hiss, so
@@ -242,7 +242,7 @@ What breaks the tie is a second measure of a different kind. `floor_suspicion`
 uses time (a real floor breathes, self-noise does not). `floor_occupancy`
 uses proportion (how much of the session sits at that floor). Neither is a
 calibration, and neither pretends to be; together they say which of the four
-you are looking at. When adding an indicator that normalises per instrument,
+you are looking at. When adding an indicator that normalises per recorder,
 add the companion that says what the normalisation is hiding.
 
 **Where `floor_suspicion`'s threshold comes from, and what it therefore cannot

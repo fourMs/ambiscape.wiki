@@ -1,4 +1,4 @@
-ambiscape is a research instrument first, built within the [AMBIENT project](https://www.uio.no/ritmo/english/projects/ambient/index.html) (fourMs / RITMO, University of Oslo) to answer questions about how rooms sound over long durations. The project studies how indoor environments sound and look, and how they affect the people in them; ambiscape's feature set mirrors that programme.
+ambiscape is a research tool first, built within the [AMBIENT project](https://www.uio.no/ritmo/english/projects/ambient/index.html) (fourMs / RITMO, University of Oslo) to answer questions about how rooms sound over long durations. The project studies how indoor environments sound and look, and how they affect the people in them; ambiscape's feature set mirrors that programme.
 
 ## The corpora
 

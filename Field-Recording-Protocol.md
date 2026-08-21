@@ -5,7 +5,7 @@ The two-minute discipline that makes a session analysable without detective work
 - Zoom H3-VR (or comparable FOA recorder), AmbiX record mode, Upright position, correction filter off, 24-bit / 48 kHz.
 - Note which B-format convention the recorder writes (AmbiX vs FuMa). ambiscape auto-detects from the BWF `zTRK` tags, but downstream tools may not, and a convention mixup silently wrecks all directional analysis.
 - Check the recorder clock against a phone monthly. Clock drift of tens of seconds is invisible until alignment with the outside world matters (train timetables, church clocks, other sensors).
-- Know where the recorder's self-noise sits. Inexpensive recorders put their noise floor in the high bands, exactly where A-weighting listens, so in a quiet room L90 can measure the microphone rather than the acoustics. After `analyze`, check `floor_suspect` in `summary.json` before trusting low-percentile levels: a flagged band range means the background floor there is the instrument, not the room. One caveat on provenance: the flag's threshold was calibrated on the SINS corpus, so it is a sound default for your own recordings but cannot serve as independent evidence about SINS itself.
+- Know where the recorder's self-noise sits. Inexpensive recorders put their noise floor in the high bands, exactly where A-weighting listens, so in a quiet room L90 can measure the microphone rather than the acoustics. After `analyze`, check `floor_suspect` in `summary.json` before trusting low-percentile levels: a flagged band range means the background floor there is the recorder, not the room. One caveat on provenance: the flag's threshold was calibrated on the SINS corpus, so it is a sound default for your own recordings but cannot serve as independent evidence about SINS itself.
 
 ## At every setup (~2 minutes)
 
@@ -41,7 +41,7 @@ Multi-device sessions get per-take offsets with `--take <filename>`. See the [ac
 
 ## The ISO 12913 self-report (structured)
 
-One minute per session gives it a genuine ISO/TS 12913-2 Method-A perceptual data point, which is the layer no instrument can supply.
+One minute per session gives it a genuine ISO/TS 12913-2 Method-A perceptual data point, which is the layer no recorder can supply.
 
 **When.** Immediately after the session, or after each state if a transition was staged—a drone-on and a drone-off rating from the same night is a measured-vs-perceived experiment in itself. Note the timing either way; perception drifts within minutes of leaving a room.
 
