@@ -125,6 +125,7 @@ Re-run `analyze` after upgrading ambiscape so every session carries the same des
 2. `ambiscape speechgate SEGMENTS/`—every file must PASS.
 3. Convert to FLAC (`ffmpeg -i seg.wav -c:a flac seg.flac`), which is lossless, half the size, and keeps all channels.
 4. Tag `ambisonic b-format ambix` (Freesound detects 4-channel B-format and provides the binaural spatial player); one pack per location; coarse geotags for home locations; CC licence chosen once for the series.
+5. Choose a Broad Sound Taxonomy category. Freesound has required one on every upload since April 2025 and uses it as a search facet, so it decides whether anyone finds the file. `ambiscape background SESSION/ --excerpt 600 --bst ss-i --tags "ambisonic,room-tone"` writes `<excerpt>.wav.freesound.json` beside the excerpt, carrying the category, the licence, the tags and the excerpt's own provenance, so the choice is reproducible across a pack instead of retyped into a web form. A whole-room recording is a soundscape, so only the `ss-*` categories are accepted unless `--any-bst` is passed: `ss-i` indoors, `ss-u` for streets and transit halls, `ss-n` where an open window has handed the room over to the outside, `ss-s` for synthesised ambiences.
 
 ## Hand off to ambiviz
 
