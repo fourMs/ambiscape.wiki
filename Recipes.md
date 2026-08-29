@@ -358,3 +358,29 @@ this short: a crowded room with ventilation can legitimately return zero
 prominent tones (broadband rumble ≠ pitched whine). On stereo input,
 azimuth/diffuseness are the lateral-cue reductions the README documents,
 not full ambisonic bearings.
+
+## Analyse a soundwalk (walk mode)
+
+```bash
+ambiscape analyze WALK/           # accepts .m4a directly (ffmpeg decode cache)
+ambiscape walk WALK/              # zones, cadence, regimes, route profile
+ambiscape draft WALK/ --max-tags -1   # PANNs hints on every bed and event
+# edit annotations.draft.json -> annotations.json, then:
+ambiscape taxonomy WALK/          # Schafer timeline + Schaeffer map
+```
+
+Walk mode segments the recording into sub-soundscape zones from the cached
+1 Hz features, describes each zone as a short stationary session, tracks
+step cadence (steps/min is a walking-speed proxy; salience says how much of
+a zone's foreground is your own feet), and labels each zone's figure–ground
+regime (`own-steps` / `external-events` / `bed-only` / `mixed`). A
+multi-regime session's README warns that session-level descriptors average
+over different places; treat between-zone comparisons within one walk and
+one rig as the defensible use, and ignore session-level ecoacoustic indices
+entirely on a walk.
+
+Two things that already existed and are easy to miss: a wrong recorder
+clock is fixed with `calibration.json` → `"clock_offset_s": <seconds>`
+(positive = clock was slow) — no need to live with fictional figure
+clocks — and compressed input (`.m4a` etc.) is decoded automatically via
+ffmpeg into `.ambiscape_decoded/`, so there is no manual conversion step.

@@ -2,7 +2,11 @@
 
 *Drafted 2026-08-29 from the first soundwalk analysed with ambiscape (a
 12.8-minute walk across Blindern campus, MUS2640 week 2) and a verified
-literature sweep. Status: proposal; nothing implemented.*
+literature sweep. Status: implemented 2026-08-30 on the `soundwalk-mode`
+branch — `ambiscape walk`, the non-stationarity diagnosis, the
+multivariate draft split, Schaeffer-map event attribution and the README
+honesty fixes; see the branch changelog. GPS support and wind/footstep
+gating remain future work. Merge and release pending.*
 
 ## Why the current pipeline is the wrong shape for a walk
 
