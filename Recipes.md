@@ -336,3 +336,25 @@ done
 ```
 
 Both commands process the session's *first take*. For multi-device folders, point at single-file folders per device. For a *loopable* prototype segment instead (installations, teaching), see `ambiscape loop` in the [loop guide](https://fourms.github.io/ambiscape/guide/loop/).
+
+## Analyse a short handheld clip (a canteen minute, a teaching exercise)
+
+```bash
+mkdir session && ffmpeg -i clip.m4a -ar 48000 session/clip.wav
+ambiscape analyze session --notes "where, when, what"
+ambiscape anthrophony session && ambiscape mechanical session
+ambiscape speechgate session/clip.wav   # babble scores 0% speech; only followable voices trip it
+```
+
+Verified on a 78 s stereo phone recording (2026-08-29): the session
+pipeline runs end-to-end and the level/spectral/event/diffuseness
+descriptors and figures are all usable. What the flags mean at this
+length: ACI is a *hard* refusal (needs a 300 s chunk, so it is undefined,
+not unreliable); NDSI, BI, AEI, the fluctuation index and
+`mech_periodicity_*` come back with *soft* flags (values exist but had
+not converged in the length study — report them only with the caveat, or
+not at all). The DIN 45681 tone pass is duration-honest and useful even
+this short: a crowded room with ventilation can legitimately return zero
+prominent tones (broadband rumble ≠ pitched whine). On stereo input,
+azimuth/diffuseness are the lateral-cue reductions the README documents,
+not full ambisonic bearings.
