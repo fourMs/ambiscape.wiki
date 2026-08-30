@@ -364,6 +364,7 @@ not full ambisonic bearings.
 ```bash
 ambiscape analyze WALK/           # accepts .m4a directly (ffmpeg decode cache)
 ambiscape walk WALK/              # zones, cadence, regimes, route profile
+ambiscape walk WALK/ --gps track.gpx  # + distance/speed per zone, route map
 ambiscape draft WALK/ --max-tags -1   # PANNs hints on every bed and event
 # edit annotations.draft.json -> annotations.json, then:
 ambiscape taxonomy WALK/          # Schafer timeline + Schaeffer map
@@ -377,7 +378,10 @@ regime (`own-steps` / `external-events` / `bed-only` / `mixed`). A
 multi-regime session's README warns that session-level descriptors average
 over different places; treat between-zone comparisons within one walk and
 one rig as the defensible use, and ignore session-level ecoacoustic indices
-entirely on a walk.
+entirely on a walk. Zones with clear gait also report a gated level
+(`leq_gated_dbfs`) with the walker's own footfalls and wind gusts masked
+out — on the Blindern reference walk the walking group was 2–4 dB of its
+own quiet zones.
 
 Two things that already existed and are easy to miss: a wrong recorder
 clock is fixed with `calibration.json` → `"clock_offset_s": <seconds>`
