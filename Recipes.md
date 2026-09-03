@@ -65,6 +65,21 @@ print(asc.decay_time(x[:, 0], fs))   # {band: (T60, dynamic_range_dB)}
 
 Trust bands with ≥ 30 dB dynamic range where T20/T30-style fits agree. Remember the field rule: 5 s of stillness around the clap. For a deliberate measurement with far more dynamic range (plus STI, IACC, and auralisation), use the swept-sine chain: `ambiscape sweep`, play and record it, then `ambiscape impulse recording.wav`. With a binaural (ear-signal) IR, `impulse` also reports **IACC_E3** — the mean of the 500/1k/2k octave bands, which is what concert-hall studies publish. Compare rooms against that literature using IACC_E3, never the broadband IACC: they are different quantities.
 
+## T60 from the music itself (no clap, no sweep)
+
+```python
+import ambiscape as asc, soundfile as sf
+x, fs = sf.read("concert_from_the_stage.wav")
+out = asc.decay_from_transients(x, fs)       # 0.49.0+
+print(out["T60_mid"], out["n_mid"], out["T60_iqr"])
+# 0.43  178  {'500-1000': 0.55, '1000-2000': 0.46, ...}
+```
+
+The sharpest onsets in the recording each get a 2 s excerpt through `decay_time`; the result is a
+distribution per octave band, and the IQR says how far to trust the median. Dense, continuous
+material biases it upward (few clean decays), so prefer the sparse passages --- applause, the
+announcements, the pauses --- and treat the number as coarse. A measured sweep replaces it.
+
 ## Analyse a contributed corpus (files ≠ sessions)
 
 When a folder holds many independent one-off recordings (one per place/date, not the 2 GB splits of one session), analyse each as its own scene:
