@@ -80,6 +80,23 @@ distribution per octave band, and the IQR says how far to trust the median. Dens
 material biases it upward (few clean decays), so prefer the sparse passages --- applause, the
 announcements, the pauses --- and treat the number as coarse. A measured sweep replaces it.
 
+## Tag a whole recording frame by frame (music / speech / applause)
+
+```python
+from ambiscape import ml
+import soundfile as sf
+x, fs = sf.read("concert.wav", dtype="float32")
+t, P, names = ml.tag_frames(x[:, 0], fs, win_s=4.0, hop_s=2.0,
+                            wanted=["Music", "Speech", "Applause", "Silence"],
+                            device="auto")            # CUDA when torch sees one, else CPU
+# t: window centres (s); P: (n_windows, 4) AudioSet posteriors; compare columns against each other, not against 0.5
+```
+
+`tag_window` answers for one event; `tag_frames` tiles the recording and batches the
+windows, which is the array a segmenter wants. `ml.PANNS_DEVICE` sets the default device
+for a session. On a laptop GPU a 90-minute concert takes about a minute; on CPU, half an
+hour. `musiscape.tagging` turns this array into music / applause / talk spans.
+
 ## Analyse a contributed corpus (files ≠ sessions)
 
 When a folder holds many independent one-off recordings (one per place/date, not the 2 GB splits of one session), analyse each as its own scene:
