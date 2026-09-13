@@ -140,3 +140,8 @@ The Belfort (Bruges) session: five devices, 36.5 min, two rooms.
 - [[Recipes]]—ambiscape task walkthroughs
 - Lab papers behind the camera facts: Guo, Riaz & Jensenius (SMC 2024, video formats); Riaz, Guo & Jensenius (spatial audio tracks)
 - The papers' recordings are published as a dataset: [10.5281/zenodo.21611765](https://doi.org/10.5281/zenodo.21611765)—original files per camera with measured cross-device timing, useful for testing spatial-audio pipelines
+
+
+## avsegmenter
+
+For whole concert and lecture recordings, [avsegmenter](https://github.com/fourMs/avsegmenter) combines ambiscape's `ml.tag_frames` and level features with MGT's video analysis and musiscape's segmentation chain, and writes a web player and archival metadata (EBUCore, IIIF, PREMIS, JAMS, METS, BagIt). Use it rather than wiring the three packages by hand.
