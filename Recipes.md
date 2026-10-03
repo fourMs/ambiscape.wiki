@@ -367,7 +367,7 @@ for d in CORPUS/*/; do
 done
 ```
 
-Both commands process the session's *first take*. For multi-device folders, point at single-file folders per device. For a *loopable* prototype segment instead (installations, teaching), see `ambiscape loop` in the [loop guide](https://fourms.github.io/ambiscape/guide/loop/).
+The bed render processes the session's *first take*; the excerpt picker searches every take and names the excerpt after the take it is cut from. For multi-device folders, point at single-file folders per device. For a *loopable* prototype segment instead (installations, teaching), see `ambiscape loop` in the [loop guide](https://fourms.github.io/ambiscape/guide/loop/).
 
 ## Analyse a short handheld clip (a canteen minute, a teaching exercise)
 
