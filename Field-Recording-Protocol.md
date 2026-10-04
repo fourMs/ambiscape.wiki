@@ -5,6 +5,7 @@ The two-minute discipline that makes a session analysable without detective work
 - Zoom H3-VR (or comparable FOA recorder), AmbiX record mode, Upright position, correction filter off, 24-bit / 48 kHz.
 - Note which B-format convention the recorder writes (AmbiX vs FuMa). ambiscape auto-detects from the BWF `zTRK` tags, but downstream tools may not, and a convention mixup silently wrecks all directional analysis.
 - Check the recorder clock against a phone monthly. Clock drift of tens of seconds is invisible until alignment with the outside world matters (train timetables, church clocks, other sensors).
+- On USB power, put the adapter away from the recorder, not on the same table, and note its position. A mains adapter hums at 100 Hz into the room, and some supplies put the 50 Hz grid into the recording through the cable; `ambiscape supply` tells the two apart afterwards, but only the note says where the adapter was.
 - Know where the recorder's self-noise sits. Inexpensive recorders put their noise floor in the high bands, exactly where A-weighting listens, so in a quiet room L90 can measure the microphone rather than the acoustics. After `analyze`, check `floor_suspect` in `summary.json` before trusting low-percentile levels: a flagged band range means the background floor there is the recorder, not the room. One caveat on provenance: the flag's threshold was calibrated on the SINS corpus, so it is a sound default for your own recordings but cannot serve as independent evidence about SINS itself.
 
 ## At every setup (~2 minutes)
@@ -15,13 +16,14 @@ The two-minute discipline that makes a session analysable without detective work
 4. **Calibration claps.** Snap or clap once from 2–3 known positions (window, door, dominant machine) in a noted order, which gives direction ground truth *inside* the recording, immune to lost notes.
 5. **Room impulse.** One balloon pop (or loud clap) ≥ 2 m from the mic with 5 s of stillness before and after gives a clean T60 via `ambiscape.analysis.decay_time`. Movement immediately after a clap truncates the usable decay to a fraction of a second. For a deliberate measurement, play a swept sine instead (`ambiscape sweep` / `ambiscape impulse`—see the [impulse guide](https://fourms.github.io/ambiscape/guide/impulse/)).
 
-## Session notes (5 lines, in the session folder)
+## Session notes (6 lines, in the session folder)
 
 ```
 place:    <city, building, room>
 position: <mic location; height; X+ bearing ° magnetic>
 time:     <timezone; recorder-vs-phone offset s>
 state:    <windows; HVAC/machines on-off + any toggles made>
+power:    <batteries | power bank | USB adapter, and where it stands>
 context:  <weather; who is present; expected sources>
 ```
 

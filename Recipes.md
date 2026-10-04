@@ -21,6 +21,16 @@ The taxonomy step renders the two annotation layers side by side:
 ![Schaeffer map of annotated sound objects on the mass–facture grid (documentation demo scene).](img/schaeffer_map.png)
 ![Schafer timeline: one lane per object, keynote bars, signal and soundmark markers (documentation demo scene).](img/schafer_timeline.png)
 
+## One folder per recording
+
+```bash
+ambiscape init SESSION/          # session.json skeleton: place, lat/lon, notes, handling_s, listen
+ambiscape run SESSION/           # analyze ... iso, tags, post, and REPORT.md from REPORT.template.md
+ambiscape run SESSION/ --stage post --stage report     # after editing the template
+```
+
+Everything lands in the folder, so a recording made today is a unit you can move, copy and deposit. Write the report as `REPORT.template.md` with `{{file.json:key.path}}` placeholders into `analysis/`: a missing value stops the build, so no number in it is typed. Set `handling_s` to at least 15 for a short handheld clip, since `resolve` drops a state under 30 s. A recorder abroad on its home clock needs `clock_offset_s` in `calibration.json` before the run, or every time in the report is out by the time difference. Run a night as a capped service; it takes about an hour. Details: [one folder per recording](https://fourms.github.io/ambiscape/guide/run/).
+
 ## Verify a B-format file's channel convention
 
 ```python
@@ -228,6 +238,15 @@ enf.enf_summary(tr)
 Do not read `coverage` as a location proxy. It is tempting — mains hum means mains nearby, so more hum should mean more indoors — and it does not work. Over 365 daily recordings in seven kinds of place the group medians ran 0.590 to 0.475, a range of 0.115 against a within-group interquartile width of 0.260, with Kruskal–Wallis at H = 3.7, p = 0.72; outdoor and semi-open ranked sixth of seven, in among the indoor groups. The measurement itself was healthy over the same year (the grid recovered on 364 of 365 days at a median 49.9913 Hz), which is what makes it the durable kind of error: a good measurement of the wrong thing. Coverage tracks the recording — gain, wind, the recorder's own floor — and it is a fraction of windows clearing a threshold, so two coverages compare only where `win_s`, `step_s` and `min_rise_db` all match.
 
 Beware impostors: a rotor just under synchronous speed puts a stable line at 49.7–49.9 Hz that looks like mains in coarse spectra. The grid line agrees across harmonics to ~1 mHz and stays inside ±50 mHz of 50.000; a mechanical line does neither. Forensic bonus: matched against public grid-frequency archives, the trace timestamps the recording to the second (cross-check for `clock_offset_s`).
+
+## Tell power-supply pickup from hum in the air
+
+```bash
+ambiscape supply SESSION/ --bearing 100
+# 261001_005.WAV: pickup (line 16.8 dB in W, direction ratio -15.1 dB vs surround)
+```
+
+A recorder on USB can take the mains in through the cable. That hum passes every ENF test, because it is the grid, so the frequency cannot tell cable from room; the channels can. Pickup reaches all capsules in phase and sits in W alone, while hum in the air fills X, Y and Z too. The verdict is `pickup` when the 50 Hz line stands at least 6 dB out and its direction ratio sits at or below −10 dB relative to the noise beside it. The threshold comes from one overnight session (−15.1 to −18.5 dB) against 45 files without pickup (−5.5 to +3.7 dB), so read the ratio, not only the verdict. `--bearing 100` points at a transformer humming at twice the mains frequency; in that night it was the USB adapter on the table, 14° below the capsules, not moving all night. Keep the adapter away from the recorder and note where it stands.
 
 ## Report a multi-state session honestly
 
