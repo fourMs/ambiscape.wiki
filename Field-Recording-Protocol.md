@@ -27,6 +27,29 @@ power:    <batteries | power bank | USB adapter, and where it stands>
 context:  <weather; who is present; expected sources>
 ```
 
+## Cable or air: a power-supply study
+
+A recorder on mains power can take the 50 Hz grid in through its cable, and the power adapter can hum at 100 Hz into the room. Both look like a building's electrical keynote, and only the first passes every ENF test while saying nothing about the room. One hour in one quiet room separates the two, and the result decides how far a night recorded on mains power can speak about the room's hum.
+
+Keep everything else constant: one recorder, the same position, height and orientation (tape arrow, compass bearing noted), the same gain, other machines in the room switched off where you can. Record 3 to 5 minutes per condition, and say the condition aloud in the first seconds ("battery, adapter in the wall at half a metre, not connected"). Measure each distance with a tape from the recorder's centre to the adapter, and photograph each setup.
+
+| # | Recorder powered by | Adapter | Distances | What it isolates |
+|---|---|---|---|---|
+| 1 | internal batteries | not in the room | – | the baseline: no supply at all |
+| 2 | internal batteries | in the wall socket, cable not connected | 0.1, 0.5, 1, 2 m | the adapter's hum in the air alone |
+| 3 | wall adapter | connected | 0.1, 0.5, 1, 2 m | cable and air together |
+| 4 | power bank | connected | 0.1, 0.5, 1, 2 m | a DC supply: no grid in the cable |
+| 5 | wall adapter | connected, 1 m | another socket; another adapter if you have one | whether the socket or the adapter decides |
+
+Then put each condition in its own session folder and run `ambiscape run`, or `ambiscape supply --bearing 100` on its own. For each condition, read the 50 Hz line's prominence in W and its direction ratio, and the 100 Hz line's prominence and bearing.
+
+What the two explanations predict:
+
+- Hum in the air comes from the adapter's direction and falls with distance, by about 6 dB per doubling in a room that is not too reverberant. Condition 2 should show it with no cable at all.
+- Pickup through the cable sits in W, with a direction ratio far below its surround. It should not change with distance, and it may change with the socket or the adapter. It should be absent in conditions 1, 2 and 4.
+
+Write down which adapter, cable and socket each condition used. If pickup turns out to depend on the socket, the house's wiring belongs in the session notes of every night recorded on mains power.
+
 ## Stage transitions deliberately
 
 Toggling a machine (ventilation off for ten minutes, fridge unplugged for an hour, window opened) is the cheapest acoustic experiment there is. The transition separates source from room, reveals what the steady state masks, and gives every analysis a labelled event. Note the exact time of every toggle.
