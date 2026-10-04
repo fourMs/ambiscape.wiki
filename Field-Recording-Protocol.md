@@ -50,6 +50,23 @@ What the two explanations predict:
 
 Write down which adapter, cable and socket each condition used. If pickup turns out to depend on the socket, the house's wiring belongs in the session notes of every night recorded on mains power.
 
+### Second session: what the building does
+
+One charger gave no detectable pickup in one building, pickup at about -11.5 dB direction ratio in a second and -14 to -19 dB in a third, so the socket and the wiring decide as much as the charger. The likely route, not yet measured: a two-pin switch-mode charger bridges its mains side and its USB side with a small capacitor, which lets a small 50 Hz current through and leaves the recorder's circuit floating at a fraction of the mains voltage; the preamps pass that into every capsule alike, so it lands in W. How much flows depends on which way round the plug sits, how the building is earthed, and what else touches the recorder.
+
+Same room, same recorder position and gain, charger connected throughout unless the condition says otherwise; 3 minutes each, the condition spoken in the first seconds:
+
+| # | Condition | What it isolates |
+|---|---|---|
+| 6 | plug in the wall socket one way round | the reference for this session |
+| 7 | the same plug turned 180° in the same socket | live and neutral swapped against the charger's capacitor |
+| 8 | a socket with an earth contact, and one without, if the house has both | the building's earth |
+| 9 | the charger through an extension lead or power strip | the wiring between socket and charger |
+| 10 | a hand resting on the recorder, then hands off | a path to earth through the body |
+| 11 | a USB isolator between charger and recorder, if you have one | the mechanism itself: pickup that disappears here came through the USB ground |
+
+Note the country, the building and its age, the socket type (Schuko F, French E, or other) and whether it has an earth contact, the plug orientation (mark one side of the plug), and the charger's model. If turning the plug alone switches the pickup on and off, the fix for every night on mains power is that turn, checked by listening at 50 Hz before leaving the recorder.
+
 ## Stage transitions deliberately
 
 Toggling a machine (ventilation off for ten minutes, fridge unplugged for an hour, window opened) is the cheapest acoustic experiment there is. The transition separates source from room, reveals what the steady state masks, and gives every analysis a labelled event. Note the exact time of every toggle.
