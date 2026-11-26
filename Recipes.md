@@ -193,6 +193,25 @@ Interpreting `rhythm.json`:
 
 Worked example: [[Case Study Haarlem Damiaatjes]].
 
+## Ask whether a room's periods nest (metre or not)
+
+Metre needs periods in small whole-number ratios. To ask whether a room's machines keep time with
+each other, collect one period per source first, then compare them:
+
+```python
+from ambiscape import analysis
+r = analysis.period_ratios([fridge_s, pump_s, ventilation_s])
+r["n_commensurate"], r["n_pairs"], r["chance_per_pair"]
+```
+
+Each pair gets the nearest ratio built from 2 and 3 and a relative deviation from it. Compare the
+share of commensurate pairs with `chance_per_pair` (about a quarter at the default 3 %), not with
+zero. Take the periods from separate sources: each machine's on/off cycle (the recipe below), a
+band-limited level or a direction. `dominant_cycles` alone will not do, because it keeps one period
+per band and drops whole-number multiples as harmonics, and a periodicity needs about two and a
+half repetitions in the recording before it is a period at all: a twelve-hour night does not
+measure a day.
+
 ## Segment a machine's on/off states and fingerprint it
 
 Developed on the Haarlem-loft case study ([[Case Study Haarlem Loft]]):
