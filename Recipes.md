@@ -90,6 +90,22 @@ distribution per octave band, and the IQR says how far to trust the median. Dens
 material biases it upward (few clean decays), so prefer the sparse passages --- applause, the
 announcements, the pauses --- and treat the number as coarse. A measured sweep replaces it.
 
+## T60 from a wind player's note releases
+
+```bash
+ambiscape releases practice.wav --json releases.json
+#   1000-2000 Hz: T60 0.91 s (90% interval 0.84-0.94, n 64), shortest tenth 0.69 s   (the synthetic room of the tests, true 0.85 s)
+```
+
+```python
+import ambiscape as asc, soundfile as sf
+x, fs = sf.read("practice.wav", always_2d=True)
+out = asc.decay_from_releases(x.mean(1), fs)
+out["bands"]["1000-2000"]["T60_median"], out["refused"]["1000-2000"]
+```
+
+A trombone, a flute or a voice that stops is the interrupted source of ISO 3382: the room decays freely until the next note. The function finds releases after a sustained note, fits a 20 dB range of each band's decay below any taper, and reports the median with a bootstrap interval. Most releases are refused, by reason (next note too soon, bent decay, too little range), and a dry recording returns nothing. Phones process the quiet tail this method reads; check a phone against a plain recorder on the same releases (`releases=`) before trusting it. Details: [Room acoustics](https://fourms.github.io/ambiscape/guide/acoustics/).
+
 ## Tag a whole recording frame by frame (music / speech / applause)
 
 ```python
