@@ -1,4 +1,4 @@
-Task-oriented walkthroughs. Commands assume `pip install "ambiscape[iso,ml]"`. Definitions and full flag lists live on the [documentation site](https://fourms.github.io/ambiscape/).
+The recipes below run single tasks from the command line or in Python. Commands assume `pip install "ambiscape[iso,ml]"`. Definitions and full flag lists live on the [documentation site](https://fourms.github.io/ambiscape/).
 
 ## Analyse an overnight home session end-to-end
 
@@ -29,7 +29,7 @@ ambiscape run SESSION/           # analyze ... iso, tags, post, and REPORT.md fr
 ambiscape run SESSION/ --stage post --stage report     # after editing the template
 ```
 
-Everything lands in the folder, so a recording made today is a unit you can move, copy and deposit. Write the report as `REPORT.template.md` with `{{file.json:key.path}}` placeholders into `analysis/`: a missing value stops the build, so no number in it is typed. Set `handling_s` to at least 15 for a short handheld clip, since `resolve` drops a state under 30 s. A recorder abroad on its home clock needs `clock_offset_s` in `calibration.json` before the run, or every time in the report is out by the time difference. Run a night as a capped service; it takes about an hour. Details: [one folder per recording](https://fourms.github.io/ambiscape/guide/run/).
+Everything lands in the folder, so a recording is a unit to move, copy and deposit. Write the report as `REPORT.template.md` with `{{file.json:key.path}}` placeholders into `analysis/`: a missing value stops the build, so no number in it is typed. Set `handling_s` to at least 15 for a short handheld clip, since `resolve` drops a state under 30 s. A recorder abroad on its home clock needs `clock_offset_s` in `calibration.json` before the run, or every time in the report is out by the time difference. Run a night as a capped service, since it takes about an hour. Details: [one folder per recording](https://fourms.github.io/ambiscape/guide/run/).
 
 ## Verify a B-format file's channel convention
 
@@ -39,11 +39,11 @@ sess = asc.open_session("FOLDER")
 [t.order for t in sess.takes]      # 'ambix' | 'fuma', from the zTRK tags
 ```
 
-No tags? Compute an azimuth histogram: a distribution hugging 0°/180° across varied content means the horizontal decode is getting a vertical channel, so the map is wrong.
+Without tags, compute an azimuth histogram: a distribution hugging 0°/180° across varied content means the horizontal decode is getting a vertical channel, so the map is wrong.
 
-That histogram catches a gross error and nothing subtler. A wrong convention does not produce noise; it produces a bearing series that is smooth, plausible and wrong, and nothing downstream will object to it. Two independent re-decodes of one year of the same recordings differed by a median of about 48 degrees per day and gave year-long directional concentrations of 0.815 and 0.393 — same audio, same nominal convention, both series entirely presentable — and which of them was faithful to the field the microphone saw was never settled. A decode is not validated by producing a sensible-looking result. Validate it against something outside the file: a source at a known bearing, a pass-by whose direction of travel you know, or an independent heading (below).
+That histogram catches a gross error and nothing subtler. A wrong convention produces a bearing series that is smooth, plausible and wrong, and nothing downstream will object to it. Two independent re-decodes of one year of the same recordings differed by a median of about 48 degrees per day and gave year-long directional concentrations of 0.815 and 0.393. The audio and the nominal convention were the same, both series were entirely presentable, and which of them was faithful to the field the microphone saw was never settled. A decode is not validated by producing a sensible-looking result. Validate it against something outside the file: a source at a known bearing, a pass-by with a known direction of travel, or an independent heading (below).
 
-Orientation is a separate question from channel order and needs the same treatment. A recorder inverted, or set to its upside-down mode and then "corrected" a second time, mirrors the horizontal plane. A mirror is not a rotation, so no alignment search over offsets will find it — the search reports a poor fit rather than a fault.
+Orientation is a separate question from channel order and needs the same treatment. A recorder inverted, or set to its upside-down mode and then "corrected" a second time, mirrors the horizontal plane. A mirror is not a rotation, so no alignment search over offsets will find it. The search reports a poor fit, not a fault.
 
 ## Ask whether a bearing belongs to the room or to the recorder
 
@@ -60,9 +60,9 @@ spatial.frame_reference_test(
 # {'R_rig': 0.81, 'R_world': 0.27, 'ratio': 3.0, 'R_chance': 0.06, 'frame': 'rig'}
 ```
 
-`'rig'` means the quantity is a property of the recorder and will read the same in every room it visits; `'world'` means a real direction out there and a recorder that happened to turn. `R_chance` is `1/sqrt(n)`, the resultant of that many random angles — below it nothing has been shown. Pass the control: without one, `'rig'` cannot be told apart from a method that answers `'rig'` whatever it is given.
+`'rig'` means the quantity is a property of the recorder and will read the same in every room it visits; `'world'` means a real direction out there and a recorder that happened to turn. `R_chance` is `1/sqrt(n)`, the resultant of that many random angles. Below it nothing has been shown. Pass the control: without one, `'rig'` cannot be told apart from a method that answers `'rig'` whatever it is given.
 
-This applies to any recorder that travels with its subject — worn, carried, or in a vehicle — and no correction to the decode changes the answer.
+This applies to any recorder that travels, whether worn, carried or in a vehicle, and no correction to the decode changes the answer.
 
 ## T60 from a clap
 
@@ -73,7 +73,7 @@ x, fs = asc.read_span(sess, t0=CLAP_TIME - 2, dur=6)
 print(asc.decay_time(x[:, 0], fs))   # {band: (T60, dynamic_range_dB)}
 ```
 
-Trust bands with ≥ 30 dB dynamic range where T20/T30-style fits agree. Remember the field rule: 5 s of stillness around the clap. For a deliberate measurement with far more dynamic range (plus STI, IACC, and auralisation), use the swept-sine chain: `ambiscape sweep`, play and record it, then `ambiscape impulse recording.wav`. With a binaural (ear-signal) IR, `impulse` also reports **IACC_E3** — the mean of the 500/1k/2k octave bands, which is what concert-hall studies publish. Compare rooms against that literature using IACC_E3, never the broadband IACC: they are different quantities.
+Trust bands with ≥ 30 dB dynamic range where T20/T30-style fits agree. The field rule is 5 s of stillness around the clap. For a deliberate measurement with far more dynamic range (plus STI, IACC, and auralisation), use the swept-sine chain: `ambiscape sweep`, play and record it, then `ambiscape impulse recording.wav`. With a binaural (ear-signal) IR, `impulse` also reports IACC_E3, the mean of the 500/1k/2k octave bands, which is what concert-hall studies publish. Compare rooms against that literature using IACC_E3, never the broadband IACC: they are different quantities.
 
 ## T60 from the music itself (no clap, no sweep)
 
@@ -85,10 +85,10 @@ print(out["T60_mid"], out["n_mid"], out["T60_iqr"])
 # 0.43  178  {'500-1000': 0.55, '1000-2000': 0.46, ...}
 ```
 
-The sharpest onsets in the recording each get a 2 s excerpt through `decay_time`; the result is a
+The sharpest onsets in the recording each get a 2 s excerpt through `decay_time`. The result is a
 distribution per octave band, and the IQR says how far to trust the median. Dense, continuous
-material biases it upward (few clean decays), so prefer the sparse passages --- applause, the
-announcements, the pauses --- and treat the number as coarse. A measured sweep replaces it.
+material biases it upward (few clean decays), so prefer the sparse passages (applause, the
+announcements, the pauses) and treat the number as coarse. A measured sweep replaces it.
 
 ## T60 from a wind player's note releases
 
@@ -104,7 +104,7 @@ out = asc.decay_from_releases(x.mean(1), fs)
 out["bands"]["1000-2000"]["T60_median"], out["refused"]["1000-2000"]
 ```
 
-A trombone, a flute or a voice that stops is the interrupted source of ISO 3382: the room decays freely until the next note. The function finds releases after a sustained note, fits a 20 dB range of each band's decay below any taper, and reports the median with a bootstrap interval. Most releases are refused, by reason (next note too soon, bent decay, too little range), and a dry recording returns nothing. Phones process the quiet tail this method reads; check a phone against a plain recorder on the same releases (`releases=`) before trusting it. Details: [Room acoustics](https://fourms.github.io/ambiscape/guide/acoustics/).
+A trombone, a flute or a voice that stops is the interrupted source of ISO 3382: the room decays freely until the next note. The function finds releases after a sustained note, fits a 20 dB range of each band's decay below any taper, and reports the median with a bootstrap interval. Most releases are refused, by reason (next note too soon, bent decay, too little range), and a dry recording returns nothing. Phones process the quiet tail this method reads. Check a phone against a plain recorder on the same releases (`releases=`) before trusting it. Details: [Room acoustics](https://fourms.github.io/ambiscape/guide/acoustics/).
 
 ## Tag a whole recording frame by frame (music / speech / applause)
 
@@ -118,8 +118,8 @@ t, P, names = ml.tag_frames(x[:, 0], fs, win_s=4.0, hop_s=2.0,
 # t: window centres (s); P: (n_windows, 4) AudioSet posteriors; compare columns against each other, not against 0.5
 ```
 
-`tag_window` answers for one event; `tag_frames` tiles the recording and batches the
-windows, which is the array a segmenter wants. `ml.PANNS_DEVICE` sets the default device
+`tag_window` answers for one event. `tag_frames` tiles the recording and batches the
+windows into the array a segmenter needs. `ml.PANNS_DEVICE` sets the default device
 for a session. On a laptop GPU a 90-minute concert takes about a minute; on CPU, half an
 hour. `musiscape.tagging` turns this array into music / applause / talk spans.
 
@@ -132,7 +132,7 @@ ambiscape scenes CONTRIB/Microphone_1/            # one summary per WAV
 ambiscape catalog CONTRIB/Microphone_1/analysis/scenes/   # compare them
 ```
 
-Each scene becomes a catalogue-ready mini-session keyed by its filename; `catalog` and `longitudinal` then work across them unchanged. In Python, `asc.open_recording(path)` opens a single file as a one-take session.
+Each scene becomes a catalogue-ready mini-session keyed by its filename. `catalog` and `longitudinal` then work across them unchanged. In Python, `asc.open_recording(path)` opens a single file as a one-take session.
 
 ## Run an always-on room logger (edge capture)
 
@@ -144,7 +144,7 @@ ambiscape capture --list-devices
 ambiscape capture /data/room --device 2 --block-seconds 3600
 ```
 
-Each block is captured to a transient WAV, extracted, and the audio deleted; each midnight rolls up a per-day `summary.json`. Point `longitudinal` at the root for the year view. A soundfield (A-format) mic needs `aformat_matrix=<4x4>` (library call). Full Raspberry Pi hardware and setup (with an optional light sensor) is in the companion ambient-pi repo.
+Each block is captured to a transient WAV and extracted, and the audio is deleted. At midnight the blocks roll up into a per-day `summary.json`. Point `longitudinal` at the root for the year view. A soundfield (A-format) microphone needs `aformat_matrix=<4x4>` (library call). Full Raspberry Pi hardware and setup (with an optional light sensor) is in the companion ambient-pi repo.
 
 ## Track a place across a year (longitudinal)
 
@@ -155,11 +155,11 @@ ambiscape longitudinal CORPUS/ --key ndsi --key bird_active_minute_fraction
 # per-descriptor trend/yr, seasonal amplitude, peak month + figures
 ```
 
-`analyze` writes the recording date into `summary.json`; the decomposition splits each descriptor into trend + monthly-seasonal + residual. A year is 365 tiny summary rows, so this is out-of-core however large the audio was. This is the supported path for year-scale study (segment a continuous capture into per-day sessions first).
+`analyze` writes the recording date into `summary.json`, and the decomposition splits each descriptor into trend + monthly-seasonal + residual. A year is 365 tiny summary rows, so this is out-of-core however large the audio was. This is the supported path for year-scale study (segment a continuous capture into per-day sessions first).
 
 ## Compare many sessions
 
-Every `analyze` writes `analysis/summary.json`. Aggregate the whole corpus with one command:
+`analyze` writes `analysis/summary.json`. Aggregate the whole corpus with one command:
 
 ```bash
 ambiscape catalog CORPUS/ --sort diffuseness_median
@@ -175,12 +175,12 @@ catalog.rank(col, "ndsi")                    # sessions by any descriptor
 catalog.outliers(col, "azimuth_R", z=1.5)    # what stands out, as z-scores
 ```
 
-Re-run `analyze` after upgrading ambiscape so every session carries the same descriptor set before cataloguing. For two or more sessions of the *same place*, `ambiscape compare` renders clock-aligned timelines, per-state LTAS, and azimuth roses.
+Re-run `analyze` after upgrading ambiscape so all sessions carry the same descriptor set before cataloguing. For two or more sessions of the *same place*, `ambiscape compare` renders clock-aligned timelines, per-state LTAS, and azimuth roses.
 
 ## Prepare excerpts for publication (e.g., Freesound)
 
 1. `asc.pick_segments(F)` or choose by ear; cut with `asc.export_segment(sess, t0, dur, "seg.wav")` (bit-exact, keeps the source PCM subtype) and make listenable previews with `asc.stereo_preview` (ffmpeg `-c copy` works too).
-2. `ambiscape speechgate SEGMENTS/`—every file must PASS.
+2. `ambiscape speechgate SEGMENTS/`. Every file must PASS.
 3. Convert to FLAC (`ffmpeg -i seg.wav -c:a flac seg.flac`), which is lossless, half the size, and keeps all channels.
 4. Tag `ambisonic b-format ambix` (Freesound detects 4-channel B-format and provides the binaural spatial player); one pack per location; coarse geotags for home locations; CC licence chosen once for the series.
 5. Choose a Broad Sound Taxonomy category. Freesound has required one on every upload since April 2025 and uses it as a search facet, so it decides whether anyone finds the file. `ambiscape background SESSION/ --excerpt 600 --bst ss-i --tags "ambisonic,room-tone"` writes `<excerpt>.wav.freesound.json` beside the excerpt, carrying the category, the licence, the tags and the excerpt's own provenance, so the choice is reproducible across a pack instead of retyped into a web form. A whole-room recording is a soundscape, so only the `ss-*` categories are accepted unless `--any-bst` is passed: `ss-i` indoors, `ss-u` for streets and transit halls, `ss-n` where an open window has handed the room over to the outside, `ss-s` for synthesised ambiences.
@@ -204,7 +204,7 @@ ambiscape rhythm  SESSION/               # sources, periods, phase, variation
 Interpreting `rhythm.json`:
 
 - one entry per source: its partials, cycle period, phase clusters (strike positions within the cycle), azimuth;
-- `cycle`: per position—hit rate, timing SD, slow wander vs cycle-to-cycle jitter, lag-1 autocorrelation. Shared wander across positions = a common clock; independent scatter = free clapper/mechanism;
+- `cycle`: per position, hit rate, timing SD, slow wander vs cycle-to-cycle jitter, lag-1 autocorrelation. Shared wander across positions = a common clock; independent scatter = free clapper/mechanism;
 - `crosstalk_suspects`: phase clusters that coincide with another source's strikes. Verify with `rhythm.rise_spectrum`, where the artefact's rise spectrum shows the *other* source's partials.
 
 Worked example: [[Case Study Haarlem Damiaatjes]].
@@ -224,8 +224,8 @@ Each pair gets the nearest ratio built from 2 and 3 and a relative deviation fro
 share of commensurate pairs with `chance_per_pair` (about a quarter at the default 3 %), not with
 zero. Take the periods from separate sources: each machine's on/off cycle (the recipe below), a
 band-limited level or a direction. `dominant_cycles` alone will not do, because it keeps one period
-per band and drops whole-number multiples as harmonics, and a periodicity needs about two and a
-half repetitions in the recording before it is a period at all: a twelve-hour night does not
+per band and drops whole-number multiples as harmonics. A periodicity also needs about two and a
+half repetitions in the recording before it is a period at all, so a twelve-hour night does not
 measure a day.
 
 ## Segment a machine's on/off states and fingerprint it
@@ -260,7 +260,7 @@ Then quantify what the machine hides with `background.masking_index`, and scan f
 
 ## Read the grid frequency (ENF) from mains hum
 
-Indoor recordings hum at 50 Hz + harmonics; the grid's actual frequency wanders ±tens of mHz and the recording logs it:
+Indoor recordings hum at 50 Hz and its harmonics. The grid's actual frequency wanders by ±tens of mHz, and the recording logs it:
 
 ```python
 from ambiscape import enf
@@ -270,9 +270,9 @@ enf.enf_summary(tr)
 # harmonic_agreement_mhz ~1 => genuinely the grid, not a machine
 ```
 
-Do not read `coverage` as a location proxy. It is tempting — mains hum means mains nearby, so more hum should mean more indoors — and it does not work. Over 365 daily recordings in seven kinds of place the group medians ran 0.590 to 0.475, a range of 0.115 against a within-group interquartile width of 0.260, with Kruskal–Wallis at H = 3.7, p = 0.72; outdoor and semi-open ranked sixth of seven, in among the indoor groups. The measurement itself was healthy over the same year (the grid recovered on 364 of 365 days at a median 49.9913 Hz), which is what makes it the durable kind of error: a good measurement of the wrong thing. Coverage tracks the recording — gain, wind, the recorder's own floor — and it is a fraction of windows clearing a threshold, so two coverages compare only where `win_s`, `step_s` and `min_rise_db` all match.
+Do not read `coverage` as a location proxy. Mains hum means mains nearby, but more hum does not mean more indoors. Over 365 daily recordings in seven kinds of place the group medians ran 0.590 to 0.475, a range of 0.115 against a within-group interquartile width of 0.260, with Kruskal–Wallis at H = 3.7, p = 0.72. Outdoor and semi-open ranked sixth of seven, in among the indoor groups. The measurement itself was healthy over the same year (the grid recovered on 364 of 365 days at a median 49.9913 Hz), so the error is a good measurement of the wrong thing. Coverage tracks the recording (gain, wind, the recorder's own floor). It is a fraction of windows clearing a threshold, so two coverages compare only where `win_s`, `step_s` and `min_rise_db` all match.
 
-Beware impostors: a rotor just under synchronous speed puts a stable line at 49.7–49.9 Hz that looks like mains in coarse spectra. The grid line agrees across harmonics to ~1 mHz and stays inside ±50 mHz of 50.000; a mechanical line does neither. Forensic bonus: matched against public grid-frequency archives, the trace timestamps the recording to the second (cross-check for `clock_offset_s`).
+A rotor just under synchronous speed puts a stable line at 49.7–49.9 Hz that looks like mains in coarse spectra. The grid line agrees across harmonics to ~1 mHz and stays inside ±50 mHz of 50.000; a mechanical line does neither. Matched against public grid-frequency archives, the trace also timestamps the recording to the second (a cross-check for `clock_offset_s`).
 
 ## Tell power-supply pickup from hum in the air
 
@@ -281,20 +281,20 @@ ambiscape supply SESSION/ --bearing 100
 # 261001_005.WAV: pickup (line 16.8 dB in W, direction ratio -15.1 dB vs surround)
 ```
 
-A recorder on USB can take the mains in through the cable. That hum passes every ENF test, because it is the grid, so the frequency cannot tell cable from room; the channels can. Pickup reaches all capsules in phase and sits in W alone, while hum in the air fills X, Y and Z too. The verdict is `pickup` when the 50 Hz line stands at least 6 dB out and its direction ratio sits at or below −10 dB relative to the noise beside it. The threshold comes from one overnight session (−15.1 to −18.5 dB) against 45 files without pickup (−5.5 to +3.7 dB), so read the ratio, not only the verdict. `--bearing 100` points at a transformer humming at twice the mains frequency; in that night it was the USB adapter on the table, 14° below the capsules, not moving all night. Keep the adapter away from the recorder and note where it stands.
+A recorder on USB can take the mains in through the cable. That hum passes every ENF test, because it is the grid, so the frequency cannot tell cable from room. The channels can. Pickup reaches all capsules in phase and sits in W alone, while hum in the air fills X, Y and Z too. The verdict is `pickup` when the 50 Hz line stands at least 6 dB out and its direction ratio sits at or below −10 dB relative to the noise beside it. The threshold comes from one overnight session (−15.1 to −18.5 dB) against 45 files without pickup (−5.5 to +3.7 dB), so read the ratio, not only the verdict. `--bearing 100` points at a transformer humming at twice the mains frequency. In that night it was the USB adapter on the table, 14° below the capsules, which stayed in place all night. Keep the adapter away from the recorder and note where it stands.
 
 ## Report a multi-state session honestly
 
-A pooled descriptor row averages states that never coexisted; split them:
+A pooled descriptor row averages states that never coexisted. Split them:
 
 ```bash
 ambiscape resolve SESSION/ --by machine --band 250,1000   # on/off states
 ambiscape resolve SESSION/ --by diel   --night 22,6       # day/night
 ```
 
-`ambiscape analyze` already does this automatically for genuinely two-state sessions (writing `states.json` + a README table); the explicit command is for a specific band or day/night. Aggregate the states across a corpus with `ambiscape catalog CORPUS/ --states`.
+`ambiscape analyze` does this automatically for two-state sessions (writing `states.json` + a README table). The explicit command is for a specific band or day/night. Aggregate the states across a corpus with `ambiscape catalog CORPUS/ --states`.
 
-Writes `analysis/states.json` with the full descriptor set per state. In Python, states can be any intervals (from a switch-off time, a schedule, or taxonomy annotations):
+`resolve` writes `analysis/states.json` with the full descriptor set per state. In Python, states can be any intervals (from a switch-off time, a schedule, or taxonomy annotations):
 
 ```python
 from ambiscape import resolve
@@ -302,11 +302,11 @@ res = resolve.resolve(F, {"night": [(t0, t_switchoff)],
                           "morning": [(t_switchoff, t_end)]})
 ```
 
-Keep the pooled row for the cross-session catalogue; use the states for interpretation.
+Keep the pooled row for the cross-session catalogue, and use the states for interpretation.
 
 ## Check whether an energy average is driven by a few frames
 
-Leq and LAeq are means of squared pressure, so the loudest frames of a span decide them. In a quiet room that is not a marginal effect: one slammed door can outweigh the hour of background it interrupts, and 0.02 % of the frames of a week-long recording can move its LAeq by several decibels while every percentile stays unchanged. Before quoting an energy average, find out which of the two it is describing.
+Leq and LAeq are means of squared pressure, so the loudest frames of a span decide them. In a quiet room one slammed door can outweigh the hour of background it interrupts, and 0.02 % of the frames of a week-long recording can move its LAeq by several decibels while every percentile stays unchanged. Before quoting an energy average, find out which of the two it is describing.
 
 The cheap check is three numbers already in `summary.json` (and in the session README table):
 
@@ -334,7 +334,7 @@ F["t_fast"][order[:20]]                        # when the loudest frames happene
 la.max()                                       # a frame at 0 dBFS is clipped, not loud
 ```
 
-A quiet room in which a fraction of a percent of frames carries half the energy is an event space, and its energy average is a statement about its events. Then:
+A quiet room in which a fraction of a percent of frames carries half the energy is an event space, and its energy average describes its events. For such a room:
 
 - **Report LAeq beside the trimmed level or a percentile**, never alone. Where they agree, one number will do; where they diverge, both belong in the table.
 - **Make L50, L90 and the dynamic range L10−L90 the primary descriptors** of a quiet space, with LAeq as the supporting figure. Day/night, weekday/weekend and room-to-room contrasts are stable on percentiles and can swing several decibels on energy means for reasons unrelated to the contrast.
@@ -356,7 +356,7 @@ spec_on = iso.background_octaves_db({k: F[k][on_mask] for k in ("oct_pow",)},
 iso.room_criteria(spec_on)   # -> NR / NC / RC + rumble/hiss class
 ```
 
-Absolute ratings need `dbfs_to_dbspl` in `calibration.json`; without it the numbers compare rooms recorded with one recorder+gain setup only.
+Absolute ratings need `dbfs_to_dbspl` in `calibration.json`. Without it the numbers compare rooms recorded with one recorder+gain setup only.
 
 ## Find and identify birds (biophony)
 
@@ -367,7 +367,7 @@ from ambiscape import biophony
 biophony.summarize_biophony(F)   # narrowband/temporal/spatial descriptors
 ```
 
-Read them as a *combination*: biophony is narrowband and bursty (low `bird_temporal_entropy`) and from many elevated bearings (high `bird_directional_entropy` + `bird_above_horizon_fraction`). A steady machine tone is narrowband but fails the temporal and spatial tests, which is why the peak count alone does not separate them.
+Read them as a *combination*: biophony is narrowband and bursty (low `bird_temporal_entropy`) and from many elevated bearings (high `bird_directional_entropy` + `bird_above_horizon_fraction`). A steady machine tone is narrowband but fails the temporal and spatial tests, so the peak count alone does not separate them.
 
 Then species, only where birds are legible:
 
@@ -375,14 +375,14 @@ Then species, only where birds are legible:
 ambiscape birdnet SESSION/ --lat 52.38 --lon 4.64 --hifi-max-diffuse 0.75
 ```
 
-`--hifi-max-diffuse` skips masked windows (a running drone), so BirdNET runs on the hi-fi periods a switch-off exposes; `--lat/--lon` enable its location/season species filter.
+`--hifi-max-diffuse` skips masked windows (a running drone), so BirdNET runs on the hi-fi periods a switch-off exposes. `--lat/--lon` enable its location/season species filter.
 
-Then validate the list, because none of the above makes it a list of findings. Two checks that cost minutes:
+Then validate the list, since none of the above makes it a list of findings. Two checks take minutes:
 
-- **Read the rate, not the entry.** A regionally unremarkable species becomes an artefact at an implausible rate. In one corpus a Long-eared Owl appeared in 24 of 37 sessions — 65 per cent, in daylight, in a city, across spring and summer. Owls do live there; they are not in 24 different places in the middle of the day.
+- **Read the rate, not the entry.** A regionally unremarkable species becomes an artefact at an implausible rate. In one corpus a Long-eared Owl appeared in 24 of 37 sessions (65 per cent), in daylight, in a city, across spring and summer. Owls do live there, but they are not in 24 different places in the middle of the day.
 - **Check the calendar against the range.** The same list held a Common Swift in October, and swifts leave Norway by the end of August. One detection out of season disqualifies itself on a fact nothing acoustic can rescue.
 
-And run a control rather than raising the threshold: the same settings, the same recorder, over recordings that certainly contain no birds, then report what the control removed instead of quietly reporting the remainder. Include *quiet* controls. The obvious story is that a classifier manufactures low-frequency species out of machinery — a corridor returned eight Great Bitterns at up to 0.87 confidence, and bitterns boom where ventilation plant lives. It is one route and not the route. In the owl corpus the association ran the other way: median mechanical index 0.066 where the owl appeared against 0.292 where it did not, a factor of 4.5 at Mann–Whitney p = 0.00039. Those false detections lived in the quiet, where a low noise floor lets faint and ambiguous material through.
+Run a control instead of raising the threshold: the same settings, the same recorder, over recordings that certainly contain no birds. Report what the control removed, not only the remainder. Include *quiet* controls. A classifier can manufacture low-frequency species out of machinery: a corridor returned eight Great Bitterns at up to 0.87 confidence, and bitterns boom where ventilation plant lives. That is one route, not the only one. In the owl corpus the association ran the other way: median mechanical index 0.066 where the owl appeared against 0.292 where it did not, a factor of 4.5 at Mann–Whitney p = 0.00039. Those false detections lived in the quiet, where a low noise floor lets faint and ambiguous material through.
 
 ## Fix a wrong recorder clock
 
@@ -394,7 +394,7 @@ Recorder clocks drift. Calibrate against any event of known wall-clock time capt
  "method": "town bells end 21:30:00 sharp; last strike at file t=1266 s"}
 ```
 
-Positive = the clock was slow. Applied on `open_session`, so re-running `analyze`/`taxonomy`/`iso` re-labels every figure and report with corrected time. (Delete `analysis/features/*.npz` first, since cached features store the uncorrected start.)
+A positive offset means the clock was slow. It is applied on `open_session`, so re-running `analyze`/`taxonomy`/`iso` re-labels every figure and report with corrected time. (Delete `analysis/features/*.npz` first, since cached features store the uncorrected start.)
 
 ## Extract a background bed (foreground removed)
 
@@ -404,7 +404,7 @@ ambiscape background SESSION/                 # keynote bed: ticking-type
 ambiscape background SESSION/ --margin-db 3   # strict continuous bed
 ```
 
-Caps every time-frequency cell at the recording's minimum-statistics background surface + margin, so chimes, speech, and doors flatten into the bed while the continuous floor passes untouched. Long recordings render in bounded memory (chunked). Read the margin as the Schafer layer boundary: ~3 dB keeps only the continuous background, ~12 dB also keeps quiet iterative keynotes like a clock's tick. Note that loud passages are capped rather than reconstructed, since the true background masked beneath a chime is unrecoverable. Details: the [background bed & excerpt guide](https://fourms.github.io/ambiscape/guide/background-render/).
+`background` caps every time-frequency cell at the recording's minimum-statistics background surface + margin, so chimes, speech, and doors flatten into the bed while the continuous floor passes untouched. Long recordings render in bounded memory (chunked). Read the margin as the Schafer layer boundary: ~3 dB keeps only the continuous background, ~12 dB also keeps quiet iterative keynotes like a clock's tick. Loud passages are capped, not reconstructed, since the true background masked beneath a chime is unrecoverable. Details: the [background bed & excerpt guide](https://fourms.github.io/ambiscape/guide/background-render/).
 
 ## Cut a one-minute soundscape thumbnail
 
@@ -413,7 +413,7 @@ ambiscape analyze SESSION/                    # once, for the features
 ambiscape background SESSION/ --excerpt 60
 ```
 
-Exports the bit-exact original minute whose spectrum sits closest to the session's background profile with the fewest events—a compact, artefact-free summary of what the place sounds like. Batch a corpus:
+The excerpt is the bit-exact original minute whose spectrum sits closest to the session's background profile with the fewest events, a compact, artefact-free summary of what the place sounds like. Batch a corpus:
 
 ```bash
 for d in CORPUS/*/; do
@@ -434,12 +434,11 @@ ambiscape speechgate session/clip.wav   # babble scores 0% speech; only followab
 
 Verified on a 78 s stereo phone recording (2026-08-29): the session
 pipeline runs end-to-end and the level/spectral/event/diffuseness
-descriptors and figures are all usable. What the flags mean at this
-length: ACI is a *hard* refusal (needs a 300 s chunk, so it is undefined,
-not unreliable); NDSI, BI, AEI, the fluctuation index and
-`mech_periodicity_*` come back with *soft* flags (values exist but had
-not converged in the length study — report them only with the caveat, or
-not at all). The DIN 45681 tone pass is duration-honest and useful even
+descriptors and figures are all usable. At this length, ACI is a *hard*
+refusal: it needs a 300 s chunk, so it is undefined, not unreliable. NDSI,
+BI, AEI, the fluctuation index and `mech_periodicity_*` come back with
+*soft* flags. Their values exist but had not converged in the length study,
+so report them only with the caveat, or not at all. The DIN 45681 tone pass is duration-honest and useful even
 this short: a crowded room with ventilation can legitimately return zero
 prominent tones (broadband rumble ≠ pitched whine). On stereo input,
 azimuth/diffuseness are the lateral-cue reductions the README documents,
@@ -458,19 +457,18 @@ ambiscape taxonomy WALK/          # Schafer timeline + Schaeffer map
 
 Walk mode segments the recording into sub-soundscape zones from the cached
 1 Hz features, describes each zone as a short stationary session, tracks
-step cadence (steps/min is a walking-speed proxy; salience says how much of
-a zone's foreground is your own feet), and labels each zone's figure–ground
+step cadence (steps/min is a walking-speed proxy, and salience says how much of
+a zone's foreground is the walker's own feet), and labels each zone's figure–ground
 regime (`own-steps` / `external-events` / `bed-only` / `mixed`). A
 multi-regime session's README warns that session-level descriptors average
-over different places; treat between-zone comparisons within one walk and
-one rig as the defensible use, and ignore session-level ecoacoustic indices
-entirely on a walk. Zones with clear gait also report a gated level
+over different places. Between-zone comparisons within one walk and one rig
+are the defensible use, and session-level ecoacoustic indices should be
+ignored entirely on a walk. Zones with clear gait also report a gated level
 (`leq_gated_dbfs`) with the walker's own footfalls and wind gusts masked
-out — on the Blindern reference walk the walking group was 2–4 dB of its
+out. On the Blindern reference walk the walking group was 2–4 dB of its
 own quiet zones.
 
-Two things that already existed and are easy to miss: a wrong recorder
-clock is fixed with `calibration.json` → `"clock_offset_s": <seconds>`
-(positive = clock was slow) — no need to live with fictional figure
-clocks — and compressed input (`.m4a` etc.) is decoded automatically via
-ffmpeg into `.ambiscape_decoded/`, so there is no manual conversion step.
+A wrong recorder clock is fixed with `calibration.json` →
+`"clock_offset_s": <seconds>` (positive = clock was slow). Compressed input
+(`.m4a` etc.) is decoded automatically via ffmpeg into `.ambiscape_decoded/`,
+so there is no manual conversion step.

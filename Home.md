@@ -1,4 +1,4 @@
-ambiscape is a toolbox for analysing soundscapes—sonic ambiences—from any recording: mono, stereo, binaural, or first-order ambisonic. The [README](https://github.com/fourMs/ambiscape#readme) covers installation and a first session; the [documentation site](https://fourms.github.io/ambiscape/) defines every method and command. This wiki holds the material around the tool: how to record, worked examples, and the reasoning and research behind the design.
+ambiscape is a toolbox for analysing soundscapes, the sonic ambiences of places, from any recording: mono, stereo, binaural, or first-order ambisonic. The [README](https://github.com/fourMs/ambiscape#readme) covers installation and a first session; the [documentation site](https://fourms.github.io/ambiscape/) defines every method and command. This wiki holds the material around the tool: how to record, worked examples, and the reasoning and research behind the design.
 
 ## Where to find what
 
@@ -17,11 +17,11 @@ ambiscape is a toolbox for analysing soundscapes—sonic ambiences—from any re
 
 ## The ecosystem in one paragraph
 
-ambiscape is developed in the [AMBIENT project](https://www.uio.no/ritmo/english/projects/ambient/index.html) at [fourMs / RITMO](https://www.uio.no/ritmo/english/) (University of Oslo), as the streaming companion to [ambiviz](https://github.com/fisheggg/ambiviz). ambiviz renders rich spatial visuals (AEM, anglegram, directogram) from audio it can load whole; ambiscape summarises sessions of hours to nights and selects the excerpts worth rendering. ambiviz needs first-order AmbiX B-format; ambiscape analyses that richest case but also mono, stereo, and binaural recordings, using whatever spatial information each carries.
+ambiscape is developed in the [AMBIENT project](https://www.uio.no/ritmo/english/projects/ambient/index.html) at [fourMs / RITMO](https://www.uio.no/ritmo/english/) (University of Oslo), as the streaming companion to [ambiviz](https://github.com/fisheggg/ambiviz). ambiviz renders rich spatial visuals (AEM, anglegram, directogram) from audio it can load whole; ambiscape summarises sessions of hours to nights and selects the excerpts worth rendering. ambiviz needs first-order AmbiX B-format. ambiscape analyses that case and also mono, stereo, and binaural recordings, using the spatial information each carries.
 
 ## The other fourMs toolboxes
 
-Separate packages with separate release cycles. Each runs on its own, and ambiscape imports none of them. Where a measure appears in more than one it has a single owner, so the same measure computed in two of them agrees; circular statistics belong to `micromotion`.
+Separate packages with separate release cycles. Each runs on its own, and ambiscape imports none of them. Where a measure appears in more than one it has a single owner, so the same measure computed in two of them agrees. Circular statistics belong to `micromotion`.
 
 Where they hand audio to one another they do it as files, named with a leading `YYYYMMDD_HHMMSS` wall-clock stamp so the receiving toolbox can place the material on a real clock. `io.export_segment` writes that stamp, and `open_session` reads it.
 
@@ -37,10 +37,10 @@ Where they hand audio to one another they do it as files, named with a leading `
 The package is archived on Zenodo. Cite the CONCEPT DOI, which always resolves to the newest
 version: [10.5281/zenodo.21948997](https://doi.org/10.5281/zenodo.21948997).
 
-Where the exact behaviour matters, add the version you ran; every release has its own DOI, listed
+Where the exact behaviour matters, add the version used. Every release has its own DOI, listed
 on the Zenodo record. `CITATION.cff` in the repository carries the same information in
 machine-readable form.
 
 ## Reuse and boundaries
 
-The README lists the parts of this toolbox that work on their own, under "What you can reuse", and states what the toolbox does not do, with the packages that do it. When you combine it with a toolbox outside the fourMs family, convert at the boundary: a pandas DataFrame is the common currency, and Kinetics Toolkit's `TimeSeries` and MNE's `Raw` both convert to and from one.
+The README lists the parts of this toolbox that work on their own, under "What can be reused", and states what the toolbox does not do, with the packages that do it. To combine it with a toolbox outside the fourMs family, convert at the boundary. A pandas DataFrame is the common currency, and Kinetics Toolkit's `TimeSeries` and MNE's `Raw` both convert to and from one.
