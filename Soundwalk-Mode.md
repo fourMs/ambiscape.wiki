@@ -84,7 +84,6 @@ fixed-sensor indices at session level would occupy both.
 
 ## Reference case
 
-`Undervisning/2026h/MUS2640/week2/soundwalk/` (Dropbox): the Blindern
-walk, `soundwalk-report.md` with the nine-zone segmentation, the full
-verified reference list, hand-curated `annotations.json`, and
-`analysis/segment.py` (the prototype segmenter).
+A soundwalk on the Blindern campus, recorded for the course MUS2640, with a report of its
+9-zone segmentation, a verified reference list, hand-curated annotations and the prototype
+segmenter. The material is not public.
