@@ -465,8 +465,8 @@ over different places. Between-zone comparisons within one walk and one rig
 are the defensible use, and session-level ecoacoustic indices should be
 ignored entirely on a walk. Zones with clear gait also report a gated level
 (`leq_gated_dbfs`) with the walker's own footfalls and wind gusts masked
-out. On the Blindern reference walk the walking group was 2–4 dB of its
-own quiet zones.
+out. On the Blindern reference walk, gating lowered the level of the zones
+with clear gait by 2–4 dB, the walking group's own footfalls and wind.
 
 A wrong recorder clock is fixed with `calibration.json` →
 `"clock_offset_s": <seconds>` (positive = clock was slow). Compressed input

@@ -1,13 +1,11 @@
-## Soundwalk mode: a design proposal
+## Soundwalk mode: the design record
 
-*Drafted 2026-08-29 from the first soundwalk analysed with ambiscape (a
-12.8-minute walk across Blindern campus, MUS2640 week 2) and a verified
-literature sweep. Status: released. Walk mode shipped in ambiscape
-0.46.0 and GPS support plus wind/footstep gating in 0.47.0 (both
-2026-08-30). The docs' "Soundwalks (walk mode)" guide page is the
-user-facing reference, and this page is the design record. Everything proposed
-below is implemented except distance-indexed resampling of the route
-profile and ASC-model segmentation, which remain future options.*
+*Walk mode as designed from the first soundwalk analysed
+with ambiscape (a 12.8-minute walk across Blindern campus, MUS2640 week 2)
+and a verified literature sweep. The docs' "Soundwalks (walk mode)" guide
+page is the user-facing reference. Everything proposed below is implemented
+except distance-indexed resampling of the route profile and ASC-model
+segmentation, which remain future options.*
 
 ## Why the current pipeline is the wrong shape for a walk
 

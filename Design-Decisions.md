@@ -283,8 +283,6 @@ Two consequences shaped `iacc_e3` (0.28.0):
 
 ## A bearing is fixed to something, and the audio cannot say to what
 
-Added 2026-08-13, from a year of daily recordings made on a recorder that travelled with its owner.
-
 An ambisonic decode gives a direction of arrival in the recorder's own frame. That is the only frame the audio knows about. Where the recorder sits on a shelf, its frame and the room's frame are the same thing and the direction describes the room. Where the recorder is worn, carried, or bolted into a vehicle, the two frames come apart, and every directional descriptor in the toolbox changes what it describes.
 
 A body-worn first-order recorder was used once a day for a year, across seven kinds of place (corridors, living rooms, an auditorium, a train). Its loudest bearing had a circular concentration of 0.813 in the recorder's own frame against 0.268 in compass coordinates, chance for that many days being 0.058. The seven kinds of place had mean bearings only 18 degrees apart. A corridor, a lecture hall and a moving train do not share an acoustic geometry, so a measurement that returns one bearing in all of them is measuring the rig.
@@ -295,11 +293,9 @@ Three further checks make this more than an anecdote.
 - **The decode does not rescue it.** These recordings had also been decoded with the wrong channel convention. Re-decoding correctly softened the numbers to 0.393 against 0.144 and widened the group spread to 45 degrees, in a physically sensible order. So a wrong decode makes this worse and is not the cause of it. Ask the frame question before interpreting any bearing. No decode answers it.
 - **The chance floor is worth quoting.** The resultant of n uniformly random angles is about `1/sqrt(n)`. Any R below that means nothing, and R values from short records look impressive until they are put beside it.
 
-`spatial.frame_reference_test` (0.42.0) implements this test. It takes bearings, headings and an optional control, and returns the two concentrations, their ratio, the chance floor and a label. `azimuth_organization` and `directional_entropy` name the limit in their own docstrings, because "how many directions does this place sound from" is the claim that fails first.
+`spatial.frame_reference_test` implements this test. It takes bearings, headings and an optional control, and returns the two concentrations, their ratio, the chance floor and a label. `azimuth_organization` and `directional_entropy` name the limit in their own docstrings, because "how many directions does this place sound from" is the claim that fails first.
 
 ## A reflection is not a rotation, and a rotation search cannot see one
-
-Added 2026-08-13.
 
 Invert an ambisonic microphone and it writes Y inverted; the horizontal bearing `atan2(Y, X)` becomes `atan2(-Y, X)`, which is the mirror image of the plane, not a rotation of it. This has two consequences, and the second is the more dangerous.
 
@@ -311,8 +307,6 @@ This generalises past ambisonics: whenever a method searches rotations or lags t
 In the case above the mirror turned out not to apply: the recorder had been set to its upside-down mode, so what it wrote to disk was already orientation-corrected, and flipping it again would have inverted a field that was upright. Tested over 90 days, the mirrored profile was worse on every measure (median r −0.058 against −0.023). The test cost an afternoon, and believing either answer without it would have cost the result.
 
 ## The maximum over an alignment search is positive by construction
-
-Added 2026-08-13.
 
 A correlation reported as "the best over all shifts" is the largest of however many draws the search took, so it grows with the number of alignments tried and with how smooth the two series are, and it comes out positive whether or not anything is there.
 

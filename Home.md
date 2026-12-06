@@ -34,8 +34,8 @@ Where they hand audio to one another they do it as files, named with a leading `
 
 ## Citing ambiscape
 
-The package is archived on Zenodo. Cite the CONCEPT DOI, which always resolves to the newest
-version: [10.5281/zenodo.21948997](https://doi.org/10.5281/zenodo.21948997).
+The package is archived on Zenodo. Cite the concept DOI, which always resolves to the newest
+version: [10.5281/zenodo.21965234](https://doi.org/10.5281/zenodo.21965234).
 
 Where the exact behaviour matters, add the version used. Every release has its own DOI, listed
 on the Zenodo record. `CITATION.cff` in the repository carries the same information in
@@ -43,4 +43,4 @@ machine-readable form.
 
 ## Reuse and boundaries
 
-The README lists the parts of this toolbox that work on their own, under "What can be reused", and states what the toolbox does not do, with the packages that do it. To combine it with a toolbox outside the fourMs family, convert at the boundary. A pandas DataFrame is the common currency, and Kinetics Toolkit's `TimeSeries` and MNE's `Raw` both convert to and from one.
+The README lists the parts of this toolbox that work on their own, under "Reusable parts", and states what the toolbox does not do, with the packages that do it. To combine it with a toolbox outside the fourMs family, convert at the boundary. A pandas DataFrame is the common currency, and Kinetics Toolkit's `TimeSeries` and MNE's `Raw` both convert to and from one.
