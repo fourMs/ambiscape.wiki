@@ -15,7 +15,7 @@ ambiscape analyze house/bedroom
 ambiscape network house
 ```
 
-![Acoustic network of a three-room test house: kitchen and hall coupled with a 0.5 s lag, the bedroom separate; below, edge density falling to zero when activity stops (documentation demo data).](img/network.png)
+![Acoustic network of a three-room test house: kitchen and hall coupled with a 0.5 s lag, the bedroom separate; below, edge density falling to zero when activity stops (documentation demo data).](https://raw.githubusercontent.com/fourMs/ambiscape/main/docs/img/network.png)
 
 The result reads as follows:
 

@@ -14,12 +14,12 @@ ambiscape taxonomy NIGHT/                # Schaeffer map + Schafer timeline
 ambiscape iso     NIGHT/                 # loudness/sharpness/roughness
 ```
 
-![Session overview: level timeline, spectrogram, anglegram, and diffuseness lane on one clock (documentation demo scene).](img/overview.png)
+![Session overview: level timeline, spectrogram, anglegram, and diffuseness lane on one clock (documentation demo scene).](https://raw.githubusercontent.com/fourMs/ambiscape/main/docs/img/overview.png)
 
 The taxonomy step renders the two annotation layers side by side:
 
-![Schaeffer map of annotated sound objects on the mass–facture grid (documentation demo scene).](img/schaeffer_map.png)
-![Schafer timeline: one lane per object, keynote bars, signal and soundmark markers (documentation demo scene).](img/schafer_timeline.png)
+![Schaeffer map of annotated sound objects on the mass–facture grid (documentation demo scene).](https://raw.githubusercontent.com/fourMs/ambiscape/main/docs/img/schaeffer_map.png)
+![Schafer timeline: one lane per object, keynote bars, signal and soundmark markers (documentation demo scene).](https://raw.githubusercontent.com/fourMs/ambiscape/main/docs/img/schafer_timeline.png)
 
 ## One folder per recording
 
@@ -157,6 +157,8 @@ ambiscape longitudinal CORPUS/ --key ndsi --key bird_active_minute_fraction
 
 `analyze` writes the recording date into `summary.json`, and the decomposition splits each descriptor into trend + monthly-seasonal + residual. A year is 365 tiny summary rows, so this is out-of-core however large the audio was. This is the supported path for year-scale study (segment a continuous capture into per-day sessions first).
 
+![Longitudinal figure for one descriptor: daily NDSI values over two years with the 365-day rolling trend (left) and the monthly seasonal component, highest in summer (right), from seeded synthetic daily summaries.](https://raw.githubusercontent.com/fourMs/ambiscape/main/docs/img/longitudinal_ndsi.png)
+
 ## Compare many sessions
 
 `analyze` writes `analysis/summary.json`. Aggregate the whole corpus with one command:
@@ -208,6 +210,8 @@ Interpreting `rhythm.json`:
 - `crosstalk_suspects`: phase clusters that coincide with another source's strikes. Verify with `rhythm.rise_spectrum`, where the artefact's rise spectrum shows the *other* source's partials.
 
 Worked example: [[Case Study Haarlem Damiaatjes]].
+
+![Rhythm overview from `ambiscape rhythm` for two synthetic swinging bells: each bell's strikes within its cycle and their timing variation (documentation demo data).](https://raw.githubusercontent.com/fourMs/ambiscape/main/docs/img/rhythm_overview.png)
 
 ## Ask whether a room's periods nest (metre or not)
 
@@ -273,6 +277,8 @@ enf.enf_summary(tr)
 Do not read `coverage` as a location proxy. Mains hum means mains nearby, but more hum does not mean more indoors. Over 365 daily recordings in seven kinds of place the group medians ran 0.590 to 0.475, a range of 0.115 against a within-group interquartile width of 0.260, with Kruskal–Wallis at H = 3.7, p = 0.72. Outdoor and semi-open ranked sixth of seven, in among the indoor groups. The measurement itself was healthy over the same year (the grid recovered on 364 of 365 days at a median 49.9913 Hz), so the error is a good measurement of the wrong thing. Coverage tracks the recording (gain, wind, the recorder's own floor). It is a fraction of windows clearing a threshold, so two coverages compare only where `win_s`, `step_s` and `min_rise_db` all match.
 
 A rotor just under synchronous speed puts a stable line at 49.7–49.9 Hz that looks like mains in coarse spectra. The grid line agrees across harmonics to ~1 mHz and stays inside ±50 mHz of 50.000; a mechanical line does neither. Matched against public grid-frequency archives, the trace also timestamps the recording to the second (a cross-check for `clock_offset_s`).
+
+![The electric network frequency tracked by `ambiscape enf` over an hour of synthetic mains hum: the grid's wander of a few tens of millihertz around the nominal 50 Hz (documentation demo data).](https://raw.githubusercontent.com/fourMs/ambiscape/main/docs/img/enf.png)
 
 ## Tell power-supply pickup from hum in the air
 
@@ -472,3 +478,5 @@ A wrong recorder clock is fixed with `calibration.json` →
 `"clock_offset_s": <seconds>` (positive = clock was slow). Compressed input
 (`.m4a` etc.) is decoded automatically via ffmpeg into `.ambiscape_decoded/`,
 so there is no manual conversion step.
+
+![Route profile from `ambiscape walk` for a five-minute synthetic walk past a road, through a park and into a courtyard: spectrogram, level, step cadence and diffuseness, with the two detected zone boundaries as vertical lines (documentation demo data).](https://raw.githubusercontent.com/fourMs/ambiscape/main/docs/img/route_profile.png)

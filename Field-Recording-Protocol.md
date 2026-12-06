@@ -122,6 +122,6 @@ All scales 1–5 (PAQ: 1 = strongly disagree … 5 = strongly agree; dominance: 
 
 For analysis, put the eight PAQ values (one CSV row per report) through `ambiscape survey SESSION/ --responses responses.csv`, which projects them onto the ISO 12913-3 circumplex and folds `srv_` keys into the session summary. The two perceptual numbers then sit next to Leq, ψ, and R in the corpus catalogue, where measured-vs-perceived analysis starts. See the [survey guide](https://fourms.github.io/ambiscape/guide/survey/).
 
-![The survey circumplex rendered by ambiscape survey: one point per respondent, mean, and 95% ellipse (documentation demo data).](img/survey.png)
+![The survey circumplex rendered by ambiscape survey: one point per respondent, mean, and 95% ellipse (documentation demo data).](https://raw.githubusercontent.com/fourMs/ambiscape/main/docs/img/survey.png)
 
 Record this caveat once, not per session. A single-rater self-report is not the multi-participant survey the standard envisions, so *"12913-informed self-report"* is the accurate label. Consistent rater identity is itself a longitudinal asset, with one perceiver across many rooms, as in the StillStanding model.

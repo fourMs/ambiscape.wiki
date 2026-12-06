@@ -7,6 +7,8 @@ page is the user-facing reference. Everything proposed below is implemented
 except distance-indexed resampling of the route profile and ASC-model
 segmentation, which remain future options.*
 
+![Route profile from `ambiscape walk` for a five-minute synthetic walk past a road, through a park and into a courtyard: spectrogram, level, step cadence and diffuseness, with the two detected zone boundaries as vertical lines (documentation demo data).](https://raw.githubusercontent.com/fourMs/ambiscape/main/docs/img/route_profile.png)
+
 ## Why the current pipeline is the wrong shape for a walk
 
 ambiscape assumes one microphone, one place, one soundscape whose
