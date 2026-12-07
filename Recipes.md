@@ -104,7 +104,7 @@ out = asc.decay_from_releases(x.mean(1), fs)
 out["bands"]["1000-2000"]["T60_median"], out["refused"]["1000-2000"]
 ```
 
-A trombone, a flute or a voice that stops is the interrupted source of ISO 3382: the room decays freely until the next note. The function finds releases after a sustained note, fits a 20 dB range of each band's decay below any taper, and reports the median with a bootstrap interval. Most releases are refused, by reason (next note too soon, bent decay, too little range), and a dry recording returns nothing. Phones process the quiet tail this method reads. Check a phone against a plain recorder on the same releases (`releases=`) before trusting it. Details: [Room acoustics](https://fourms.github.io/ambiscape/guide/acoustics/).
+A trombone, a flute or a voice that stops is the interrupted source of ISO 3382: the room decays freely until the next note. The function finds releases after a sustained note, fits a 20 dB range of each band's decay below any taper, and reports the median with a bootstrap interval. Most releases are refused, by reason (next note too soon, bent decay, too little range), and a dry recording returns nothing. Phones process the quiet tail this method reads. Check a phone against a plain recorder on the same releases (`releases=`) before trusting it. Details: [Reverberation](https://fourms.github.io/ambiscape/guide/reverberation/#reverberation-from-note-releases-decay_from_releases).
 
 ## Tag a whole recording frame by frame (music / speech / applause)
 

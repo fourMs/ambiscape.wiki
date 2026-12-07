@@ -79,7 +79,7 @@ One SPL-meter reading of a steady source (running HVAC works well) next to the m
 ambiscape calibrate SESSION/ --spl 62.5 --t0 0 --dur 60 --method "SPL app on bench"
 ```
 
-Multi-device sessions get per-take offsets with `--take <filename>`. See the [acoustics guide](https://fourms.github.io/ambiscape/guide/acoustics/).
+Multi-device sessions get per-take offsets with `--take <filename>`. See the [calibration guide](https://fourms.github.io/ambiscape/guide/calibration/#deriving-the-offset-in-the-field-ambiscape-calibrate).
 
 ## The ISO 12913 self-report (structured)
 
