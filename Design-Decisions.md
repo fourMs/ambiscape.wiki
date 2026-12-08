@@ -34,6 +34,12 @@ The typo-morphology grid—mass against facture—is a grid for objects. Asking 
 
 ambiscape therefore builds the two figures from two different units. The Schafer timeline takes regimes and spans on the session clock. The Schaeffer map takes detected events—the 125 ms fast level rising 8 dB above its running background—filtered to the object window of 0.2–8 s and typed on both axes from each object's own spectral and temporal signature. Neither figure borrows the other's unit, and the map shows no regimes at all.
 
+### Sustainment is held energy, and a clip is several objects
+
+Two further decisions follow from the same principle. First, `object_facture` judges sustainment by how long the energy stays within 10 dB of its peak, not by how long the object lasts. A strike in a tiled room or on a resonant pot decays for seconds after its energy has arrived; the tail lengthens the object without sustaining it, and listeners still hear an impulse. The attack is measured above the quietest point before the peak, so a recording with a noisy floor does not turn every strike into a slow swell.
+
+Second, a clip of one deliberate action is not one object. It holds quiet before and after, the decay, and often the action repeated. `clip_facture` splits the clip into units on its own quiet floor before typing, and calls a clip iterative when its units form a series (five or more, at most a second apart). The two numbers behind that typing, the unit hold time and the interval between units, place a clip on two axes: a continuum from impulsive to sustained, and repetition as a separate dimension. Repetition of short units at the right rate is heard as iteration; a held sound repeated or modulated stays sustained.
+
 ### A worked example
 
 One day from node 2 of the SINS domestic corpus, a single living room recorded continuously:
