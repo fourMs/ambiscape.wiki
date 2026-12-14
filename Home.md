@@ -1,3 +1,5 @@
+![Header collage of ambiscape outputs made from synthetic and public example sound: a long-term log-frequency spectrogram, an anglegram of source azimuth, the level curve with its running background, percentile long-term spectra, a synthetic two-year longitudinal trend, and a modulation spectrum.](https://raw.githubusercontent.com/fourMs/ambiscape/main/docs/img/ambiscape_readme.png)
+
 ambiscape is a toolbox for analysing soundscapes, the sonic ambiences of places, from any recording: mono, stereo, binaural, or first-order ambisonic. The [README](https://github.com/fourMs/ambiscape#readme) covers installation and a first session; the [documentation site](https://fourms.github.io/ambiscape/) defines every method and command. This wiki holds the material around the tool: how to record, worked examples, and the reasoning and research behind the design.
 
 ## Where to find what
